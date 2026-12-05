@@ -710,6 +710,10 @@ html[lang=th] .tbh b{letter-spacing:.04em}
 .restrict.one{padding:16px 22px}
 #acctBtn{width:auto;padding:0 12px;gap:7px;display:inline-flex;align-items:center;max-width:150px}
 #acctBtn[hidden]{display:none}
+#refBtn[hidden]{display:none}
+.idw{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(8,16,28,.55);backdrop-filter:blur(3px)}
+.idw .idwb{max-width:360px;width:100%;margin:0;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+.idw h2{margin:0 0 8px;font-size:18px} .idw p{margin:0 0 14px;line-height:1.45} .idw .idwc{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;margin:0 0 16px;color:#2a9d8f} #refBtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:38px;padding:0 9px;font-variant-numeric:tabular-nums} #refBtn.cool{opacity:.55;cursor:default;font-size:12px} #refBtn.spin svg{animation:ptrs .8s linear infinite}
 #acctBtn .an{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500}
 .acctpop{position:fixed;top:64px;right:12px;z-index:60;min-width:170px;background:linear-gradient(180deg,#fff,#f1f5fa);border:1px solid #cfdae8;border-radius:14px;box-shadow:0 18px 32px -14px rgba(10,24,44,.5);padding:8px;font-family:inherit}
 .acctpop .ap-n{font-size:12.5px;font-weight:600;color:#1b3453;padding:6px 10px 8px;border-bottom:1px solid #dbe4ef;margin-bottom:4px}
@@ -1471,6 +1475,14 @@ body[data-sec=black] .banner p{color:#b4c0cf}
 :root:not([data-theme=dark]) .cell.s-done i{color:#d9f5c8}
 :root:not([data-theme=dark]) .cell.plain{color:#ffffff;background:linear-gradient(180deg,#2a9d8f,#23897d);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 #145a51}
 }
+
+/* v4.03 QC: header fits small phones now that it has 5 buttons. The title keeps its width; the status dot and gaps give way. */
+header.hd .hin .ht{flex-shrink:0}
+header.hd .hin #conn{flex-shrink:1;min-width:10px}
+header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
+@media (max-width:440px){header.hd .hin{gap:5px} header.hd .hin .langbtn{min-width:34px;width:auto;height:34px;padding:0 7px;font-size:12.5px} header.hd #searchBtn,header.hd #acctBtn,header.hd #refBtn{width:34px;min-width:34px;padding:0} header.hd #refBtn.cool{font-size:10.5px}}
+@media (max-width:385px){header.hd .hin{gap:4px;padding-left:10px;padding-right:10px} header.hd .hin .langbtn{min-width:31px;height:31px;padding:0 5px} header.hd #searchBtn,header.hd #acctBtn,header.hd #refBtn{width:31px;min-width:31px} header.hd .logo svg{width:34px;height:34px} header.hd .ht h1{font-size:15.5px} header.hd .ht .sub{font-size:10px}}
+@media (max-width:340px){header.hd .hin .ht{display:none}}
 </style>
 </head>
 <body data-sec="teal">
@@ -1479,17 +1491,18 @@ body[data-sec=black] .banner p{color:#b4c0cf}
   <div class="gridbg"></div><div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v4.00</div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v4.05</div></div>
     <span id="conn">...</span>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
+    <button class="langbtn" id="refBtn" onclick="refreshNow()" aria-label="Refresh" title="Refresh" hidden></button>
     <button class="langbtn" id="themeBtn" onclick="toggleTheme()" aria-label="Light or dark mode" title="Light or dark mode"></button>
     <button class="langbtn" id="langBtn" onclick="toggleLang()">ไทย</button>
   </div>
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; v4.00</footer>
+<footer class="appfoot">OPS Terminal &middot; v4.05</footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -1507,7 +1520,7 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-const APP_VERSION = '4.00';
+const APP_VERSION = '4.05';
 const CFG = {
   divOrder: ['Manager/FO','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG'],
   // Signature blocks used in the reminder email and the PDF report (edit here if the official wording differs)
@@ -1648,31 +1661,102 @@ const GP = { cand: null, drag: null, over: null, raf: 0, sheetKey: '' };
 const AZ = { active: false, cur: null, pid: null, skip: 0 };
 let me = null, myFilter = 'pending';   // signed-in staff (kept in memory; a short-lived copy is saved on the device for 3 hours after sign-in, see SESS below)
 /* ---- v3.93: everyone, including CT and Super Admin, must sign in again 3 hours after signing in (hard limit, not reset by using the app) ---- */
-const SESS_KEY = 'ackSess', SESS_MS = 3 * 60 * 60 * 1000;
+const SESS_KEY = 'ackSess', SESS_MS = 3 * 60 * 60 * 1000, IDLE_MS = 30 * 60 * 1000;
 Object.assign(I.en, { sess_end: 'Your session ended after 3 hours. Please sign in again.' });
 Object.assign(I.th, { sess_end: 'เซสชันสิ้นสุดลงหลังผ่านไป 3 ชั่วโมง กรุณาเข้าสู่ระบบอีกครั้ง' });
 let sessStart = 0;   // sessStart = the moment of the sign-in (kept when a saved session is restored)
-function sessExpired(){
-  if(me && sessStart && Date.now() - sessStart > SESS_MS){ sessStart = 0; sessClear(); meSignOut(); try { toast(t('sess_end'), 'error'); } catch(e) {} return true; }
-  return false;
+/* v4.02: lastAct = the last tap, click, key, wheel or touch (touch covers swiping). Automatic refreshes do not count. SOUT = why the person was signed out ('hard' or 'idle'), shown on the sign-in screen. */
+let lastAct = Date.now(), lastActSaved = 0, SOUT = '';
+Object.assign(I.en, { sess_idle: 'You were signed out because the app was not used for 30 minutes. Please sign in again.' });
+Object.assign(I.th, { sess_idle: 'ระบบออกจากระบบให้อัตโนมัติ เนื่องจากไม่มีการใช้งานเกิน 30 นาที กรุณาเข้าสู่ระบบอีกครั้ง' });
+function sessLastAct(){
+  let la = lastAct;
+  try { const o = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); if(o && me && String(o.id) === String(me.id) && o.la && o.la <= Date.now() + 60000) la = Math.max(la, o.la); } catch(e) {}
+  return la;   // the latest activity in any open tab of this browser
 }
-function sessSave(){ try { if(me) localStorage.setItem(SESS_KEY, JSON.stringify({ id: me.id, pin: me.pin, ts: sessStart || (sessStart = Date.now()) })); } catch(e) {} }
-function sessClear(){ try { localStorage.removeItem(SESS_KEY); } catch(e) {} }
+function markAct(e){
+  if(me && sessExpired()) return;          // check first: the first tap after a long gap must not count as activity
+  lastAct = Date.now();
+  if(!(e && e.target && e.target.closest && e.target.closest('#idleWarn'))) idleWarnHide();   // a tap on the warning must not fall through to the page below
+  if(me && lastAct - lastActSaved > 15000){ lastActSaved = lastAct; sessSave(); }
+}
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function(ev){ window.addEventListener(ev, markAct, { passive: true, capture: true }); });
+/* v4.03: 2-minute warning before the idle sign-out, only when a form has typed text or a pop-up is open. */
+const IDLE_WARN_MS = 2 * 60 * 1000;
+let IDW_T = null;
+Object.assign(I.en, { idw_t: 'Still there?', idw_b: 'You have not used the app for a while. To keep what you typed, tap Stay signed in.', idw_ok: 'Stay signed in' });
+Object.assign(I.th, { idw_t: 'ยังใช้งานอยู่หรือไม่', idw_b: 'ไม่มีการใช้งานแอปมาสักระยะ หากต้องการเก็บข้อมูลที่พิมพ์ไว้ กรุณาแตะ ใช้งานต่อ', idw_ok: 'ใช้งานต่อ' });
+function formDirty(){
+  if($('modalRoot') && $('modalRoot').firstChild) return true;
+  return Array.prototype.some.call(document.querySelectorAll('#view textarea, #view input:not([type=checkbox]):not([type=radio]):not(.lsq):not(.sfq):not(.audq), #amB, #amP'), function(e){ return e.value !== ''; });
+}
+function idleWarnHide(){ const w = $('idleWarn'); if(w) w.remove(); if(IDW_T){ clearInterval(IDW_T); IDW_T = null; } }
+function idleWarnPaint(){
+  if(!me){ idleWarnHide(); return; }
+  const left = IDLE_MS - (Date.now() - sessLastAct());
+  if(left > IDLE_WARN_MS){ idleWarnHide(); return; }            // used again (here or in another tab)
+  if(left <= 0){ idleWarnHide(); sessExpired(); return; }
+  const c = $('idwC'); if(c) c.textContent = refClock(left);
+}
+function idleWarnCheck(){
+  if(!me || $('idleWarn')) return;
+  const left = IDLE_MS - (Date.now() - sessLastAct());
+  if(left > IDLE_WARN_MS || left <= 0 || !formDirty()) return;
+  const w = document.createElement('div'); w.className = 'idw'; w.id = 'idleWarn'; w.setAttribute('role', 'alertdialog'); w.setAttribute('aria-modal', 'true');
+  w.innerHTML = '<div class="card idwb"><h2>' + esc(t('idw_t')) + '</h2><p>' + esc(t('idw_b')) + '</p><div class="idwc" id="idwC">' + refClock(left) + '</div><button class="btn wide" onclick="markAct();idleWarnHide()">' + esc(t('idw_ok')) + '</button></div>';
+  document.body.appendChild(w);
+  IDW_T = setInterval(idleWarnPaint, 1000);
+}
+function sessExpired(){
+  if(!me) return false;
+  const now = Date.now(), why = (sessStart && now - sessStart > SESS_MS) ? 'hard' : (now - sessLastAct() > IDLE_MS ? 'idle' : '');
+  if(!why) return false;
+  sessStart = 0; SOUT = why; idleWarnHide(); sessClear(); meSignOut();
+  try { toast(t(why === 'hard' ? 'sess_end' : 'sess_idle'), 'error'); } catch(e) {}
+  return true;
+}
+function sessSave(){ try { if(me) localStorage.setItem(SESS_KEY, JSON.stringify({ id: me.id, pin: me.pin, ts: sessStart || (sessStart = Date.now()), la: lastAct })); } catch(e) {} }
+function sessClear(){ if(SESS_KEEP) return; try { localStorage.removeItem(SESS_KEY); } catch(e) {} }
+/* v4.05: all tabs of the app in one browser share one sign-in.
+   Signed out in another tab -> sign out here too. A different person signed in -> sign out here, but keep their new sign-in. */
+let SESS_KEEP = false;
+Object.assign(I.en, { sess_other: 'You signed out in another tab.', sess_switch: 'Someone else signed in on this browser, so this tab was signed out.' });
+Object.assign(I.th, { sess_other: 'คุณออกจากระบบในแท็บอื่นแล้ว', sess_switch: 'มีผู้อื่นเข้าสู่ระบบในเบราว์เซอร์นี้ แท็บนี้จึงออกจากระบบให้อัตโนมัติ' });
+function sessSignOutHere(why, keepStored){
+  sessStart = 0; SOUT = why; idleWarnHide();
+  SESS_KEEP = !!keepStored;
+  try { meSignOut(); } finally { SESS_KEEP = false; }
+  try { toast(t(why === 'switch' ? 'sess_switch' : 'sess_other'), 'error'); } catch(e) {}
+}
+window.addEventListener('storage', function(e){
+  if(!me || (e.key !== SESS_KEY && e.key !== null)) return;   // key null = all saved data was cleared
+  let o = null;
+  if(e.key !== null){ try { o = JSON.parse(e.newValue || 'null'); } catch(x) { o = null; } }
+  if(!o){
+    if(sessExpired()) return;                                // this tab's own 3-hour or idle limit has the clearer message
+    sessSignOutHere('other', false);
+  } else if(String(o.id) !== String(me.id)){
+    sessSignOutHere('switch', true);
+  }
+});
 function sessRead(){
   try {
     const o = JSON.parse(localStorage.getItem(SESS_KEY) || 'null');
     if(!o || !o.id || !/^\d{4}$/.test(String(o.pin)) || !o.ts) return null;
-    if(Date.now() - o.ts > SESS_MS || o.ts - Date.now() > 60000){ sessClear(); return null; }
+    if(o.ts - Date.now() > 60000){ sessClear(); return null; }
+    if(Date.now() - o.ts > SESS_MS){ sessClear(); SOUT = 'hard'; return null; }
+    if(Date.now() - (o.la || o.ts) > IDLE_MS){ sessClear(); SOUT = 'idle'; return null; }
     return o;
   } catch(e) { return null; }
 }
 function sessLeave(){ if(me) sessSave(); }
 function sessReturn(){
   if(sessExpired()) return;
+  idleWarnCheck();
   if(me) sessSave();
 }
 async function sessRestore(){
-  const o = sessRead(); if(!o || me) return;
+  const o = sessRead(); if(!o){ if(SOUT && !me) renderSignin(); return; } if(me) return;
   if(pubError || !staffList || !staffList.length) return;   // could not load the staff list: keep the saved session
   const sel = staffList.find(function(x){ return String(x.id) === String(o.id); });
   if(!sel || !sel.has_pin){ sessClear(); return; }
@@ -1681,7 +1765,7 @@ async function sessRestore(){
   if(!r.data || !r.data.ok){ sessClear(); return; }
   if(me) return;
   head = null; headAuto = null;
-  sessStart = o.ts;
+  sessStart = o.ts; lastAct = Math.max(lastAct, o.la || o.ts); SOUT = '';
   me = { id: sel.id, name: sel.name, division: sel.division, pin: String(o.pin), list: r.data.bulletins, roles: r.data.roles || {} };
   await loadExtra();
   await loadGates();
@@ -1882,7 +1966,7 @@ async function loadAdmin(silent){
   if(!isCT()) return false;
   const r = await rpc('ack_admin_data', { p_staff_id: me.id, p_pin: me.pin });
   if(r.error){ if(!silent) toast(t('unavailable'), 'error'); return false; }
-  if(!r.data.ok){ if(r.data.error === 'forbidden'){ me.roles = { ct: false, super: false, go: me.roles && me.roles.go, head_of: me.roles && me.roles.head_of }; admin = null; comp = null; } else meSignOut(); return false; }
+  if(!r.data.ok){ if(r.data.error === 'forbidden'){ me.roles = { ct: false, super: false, go: me.roles && me.roles.go, head_of: me.roles && me.roles.head_of }; admin = null; comp = null; } else if(r.data.error !== 'empty') meSignOut(); return false; }   // 'empty' = no reply: keep the person signed in
   setAdmin(r.data);
   return true;
 }
@@ -1892,10 +1976,11 @@ async function loadSuper(){
   if(r.error || !r.data.ok) return false;
   superData = r.data; return true;
 }
-/* Everything the signed-in person can see is re-read in one go, after a save and every 2 minutes while the page is open.
+/* Everything the signed-in person can see is re-read in one go, after a save, when the app is opened again, on the Refresh button, and every 2 minutes while someone is signed in.
    A change is shown only when something really changed, and never while someone is typing in a form. */
-let lastSig = '', refreshBusy = false;
+let lastSig = '', refreshBusy = false, LASTFETCH = 0;
 async function fetchAll(withStaff){
+  LASTFETCH = Date.now();
   const o = {}, jobs = [];
   jobs.push(rpc('ack_public_overview').then(function(r){ o.pub = r; }));
   jobs.push(softRpc('ack_banner_get').then(function(r){ o.banner = r; }));
@@ -1928,12 +2013,12 @@ function applyAll(o){
   if(me && o.admin && !o.admin.error && o.admin.data){
     if(o.admin.data.ok) setAdmin(o.admin.data);
     else if(o.admin.data.error === 'forbidden'){ me.roles = { ct: false, super: false, go: me.roles && me.roles.go, head_of: me.roles && me.roles.head_of }; admin = null; comp = null; }
-    else { meSignOut(); return false; }
+    else if(o.admin.data.error !== 'empty'){ meSignOut(); return false; }
   }
   if(me && o.sup && !o.sup.error && o.sup.data && o.sup.data.ok) superData = o.sup.data;
   if(me && head && o.head && !o.head.error && o.head.data){
-    if(o.head.data.ok){ head.division = o.head.data.head.division; head.raw = o.head.data; head.comp = computeAdmin(o.head.data, bkkToday()); }
-    else { meSignOut(); return false; }
+    if(o.head.data.ok && o.head.data.head){ head.division = o.head.data.head.division; head.raw = o.head.data; head.comp = computeAdmin(o.head.data, bkkToday()); }
+    else if(!o.head.data.ok && o.head.data.error !== 'empty'){ meSignOut(); return false; }
   }
   return true;
 }
@@ -1956,18 +2041,26 @@ async function liveRefresh(){
     const o = await fetchAll(false);
     if(o.pub && o.pub.error) return;
     const sig = sigOf(o);
-    if(sig === lastSig) return;
+    if(sig === lastSig){ LASTUP = Date.now(); try { stampPaint(); } catch(e) {} return; }
     if(userIsEditing()) return;                  // try again at the next check
     if(applyAll(o)){ lastSig = sig; render(); }
   } catch(e) {} finally { refreshBusy = false; }
 }
 let liveTimer = null;
+const POLL_MS = 2 * 60 * 1000, RET_MS = 60 * 1000;
+function returnRefresh(){ if(Date.now() - LASTFETCH >= RET_MS) liveRefresh(); }
 function liveStart(){
   if(liveTimer) clearInterval(liveTimer);
-  liveTimer = setInterval(function(){ if(sessExpired()) return; if(me && document.visibilityState === 'visible') sessSave(); liveRefresh(); }, 120000);
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ sessReturn(); liveRefresh(); } else sessLeave(); });
+  /* v4.02: everyone signed in gets a refresh every 2 minutes, on every page, while the app is on screen.
+     The 15-second tick also checks the 3-hour limit and the 30-minute idle sign-out. */
+  liveTimer = setInterval(function(){
+    if(sessExpired()) return;
+    idleWarnCheck();
+    if(me && Date.now() - LASTFETCH >= POLL_MS) liveRefresh();
+  }, 15000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ sessReturn(); returnRefresh(); } else sessLeave(); });
   window.addEventListener('pagehide', sessLeave);
-  window.addEventListener('focus', function(){ liveRefresh(); });
+  window.addEventListener('focus', returnRefresh);
 }
 
 /* ====================== ADMIN COMPUTATION ====================== */
@@ -2080,7 +2173,7 @@ function render(){
   $('appTitle').textContent = t('app_title');
   $('langBtn').textContent = lang === 'th' ? 'English' : 'ไทย';
   document.title = t('app_title');
-  acctSync();
+  acctSync(); refSync();
   renderTabs();
   renderView();
   roLock();
@@ -2185,7 +2278,7 @@ function signinHTML(note){
 function renderSignin(){
   const el = $('signinForm'); if(!el) return;
   const idn = identityHTML(signin, { div: 'siDiv', name: 'siName', pin: 'siPin', enter: 'siGo', id: 'si', nameHTML: siNameHTML });
-  let h = idn.html;
+  let h = (SOUT ? '<div class="msg info" style="margin:0 0 12px">' + ico('lock', 15) + ' ' + esc(t({ hard: 'sess_end', idle: 'sess_idle', other: 'sess_other', 'switch': 'sess_switch' }[SOUT] || 'sess_idle')) + '</div>' : '') + idn.html;
   if(signin.msg) h += '<div class="msg ' + signin.msg.kind + '">' + esc(signin.msg.text) + '</div>';
   h += '<button class="btn wide" id="siBtn" onclick="siGo()" disabled>' + esc(signin.busy ? t('wait') : t('si_btn')) + '</button>';
   if(!(idn.sel && !idn.sel.has_pin)) h += '<div class="innote">' + ico('lock', 13) + ' ' + esc(t('internal_note')) + '</div>';
@@ -2240,7 +2333,7 @@ async function siGo(){
   if(isCT()) await loadAdmin(true);
   signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
   try { localStorage.setItem('ackStaff', String(sel.id)); } catch(e) {}
-  sessStart = Date.now(); sessSave();
+  sessStart = Date.now(); lastAct = Date.now(); SOUT = ''; sessSave();
   myFilter = 'pending'; deepApply(); render();
 }
 async function loadMine(){
@@ -2481,7 +2574,7 @@ function viewGeneral(){
     if(!L.length) return '<div class="hint">' + esc(t('ls_none')) + '</div>';
     return L.map(function(b){ return glItem(b, today); }).join('');
   };
-  let list = '<div class="card">' + '<div class="row" style="margin-bottom:10px"><span class="grow"></span><button class="btn ghost sm" onclick="retryLoad()">' + ico('refresh', 14) + esc(t('refresh')) + '</button></div>' +
+  let list = '<div class="card">' + '<div class="row" style="margin-bottom:10px"><span class="grow"></span><button class="btn ghost sm" onclick="if(me) refreshNow(); else retryLoad()">' + ico('refresh', 14) + esc(t('refresh')) + '</button></div>' +
     lsBar('gl', { ph: t('ls_filter'), def: 'newest', sortLabel: t('ls_sort'), sorts: [['newest', t('s_newest')], ['oldest', t('s_oldest')], ['deadline', t('s_deadline')], ['progress', t('s_progress')], ['status', t('s_status')]],
       filters: [{ key: 'status', label: t('f_status_all'), options: [['overdue', t('st_overdue')], ['progress', t('st_progress')], ['done', t('st_done')]] }] }) + '<div id="gl_body">' + LR.gl() + '</div>';
   h += grp('g-teal', 'file', t('m_total'), '', list + '</div>');
@@ -3525,6 +3618,7 @@ async function autoHead(){
   if(!me) return;
   if(r.error){ headAuto = 'err'; }
   else if(!r.data.ok){ headAuto = r.data.error === 'not_head' ? 'no' : 'err'; }
+  else if(!r.data.head){ headAuto = 'err'; }   // v4.03 QC: incomplete reply shows Try again, not a blank page
   else { head = { id: me.id, name: r.data.head.name, division: r.data.head.division, pin: me.pin, raw: r.data, comp: computeAdmin(r.data, bkkToday()) }; headAuto = 'ok'; }
   render();
 }
@@ -3533,7 +3627,7 @@ async function headRefresh(){
   if(head.view){ loadAdmin(true).then(render); return; }
   const r = await rpc('ack_head_data', { p_staff_id: head.id, p_pin: head.pin });
   if(r.error){ toast(t('unavailable'), 'error'); return; }
-  if(!r.data.ok){ meSignOut(); return; }
+  if(!r.data.ok || !r.data.head){ if(r.data.ok || r.data.error === 'empty') toast(t('unavailable'), 'error'); else meSignOut(); return; }
   head.division = r.data.head.division; head.raw = r.data; head.comp = computeAdmin(r.data, bkkToday()); render();
 }
 
@@ -5053,7 +5147,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "4.00", "date": "5 Dec 2026", "items": ["Terminal runway: every visit now starts with a night or clear night take-off (picked at random). The scenes then rotate as before, changing every 4 take-offs."]}, {"v": "3.99", "date": "5 Dec 2026", "items": ["Terminal runway: a more realistic scene. The aircraft has rounded shading, a shine line, a detailed engine with fan and spinner, a red anti-collision beacon and heat shimmer behind the engine on the take-off roll, with a soft shadow. The airport has distant hills and haze, a shaded terminal with glass and a jet bridge, a shaded tower, and runway markings and tyre marks.", "Light mode: the letter tiles on My bulletin status are raised deep teal tiles with white letters."]}, {"v": "3.98", "date": "5 Dec 2026", "items": ["Light mode: the Gates sign board, the occasion banner and the rolling text share one slate tone, a little lighter than in dark mode, so they still read as airport signs. The chosen text colour is shown slightly brighter on it.", "Light mode: the month picker on the Acting OPS Manager calendar is readable again, and the letter tiles on My bulletin status are clearer.", "Terminal: the rolling text sits directly under My bulletin status again, above the Acting Manager card.", "The app no longer stops at sign-in if the server sends back an empty answer."]}, {"v": "3.97", "date": "5 Dec 2026", "items": ["Light mode: the Terminal cards are now light too. The welcome and Acting Manager cards are sky blue, the My bulletin status board is soft teal, with gentle gradients, soft shadows and a slight tilt. Dark mode is unchanged."]}, {"v": "3.96", "date": "5 Dec 2026", "items": ["Live refresh now runs every 2 minutes (was 5). It still refreshes at once when you come back to the app."]}, {"v": "3.95", "date": "5 Dec 2026", "items": ["Live refresh now runs every 5 minutes (was 90 seconds). It still refreshes at once when you come back to the app."]}, {"v": "3.94", "date": "5 Dec 2026", "items": ["Live refresh now runs every 90 seconds (was 40). It still refreshes at once when you come back to the app."]}, {"v": "3.93", "date": "5 Dec 2026", "items": ["Sign-in: everyone, including CT and Super Admin, now stays signed in for 3 hours at most (was 24 hours after the last visit). Using the app does not extend it. After 3 hours you are signed out and sign in again with your PIN."]}, {"v": "3.92", "date": "5 Dec 2026", "items": ["Terminal: the rolling text under My bulletin status now starts with Good morning, Good afternoon or Good evening and your first name, then one of 8 friendly phrases picked at random each time you sign in. The usual status message follows."]}, {"v": "3.91", "date": "29 Nov 2026", "items": ["Terminal runway: the tap-to-request-clearance step and the captain's call are removed. Each aircraft holds briefly and takes off by itself again, as before."]}, {"v": "3.90", "date": "28 Nov 2026", "items": ["Terminal runway: each aircraft now waits 10 seconds (was 6) for a tap before the clearance call is made automatically."]}, {"v": "3.89", "date": "28 Nov 2026", "items": ["Terminal: a separate Acting Manager card with the Monday to Sunday tiles now sits under My bulletin status. The week strip is no longer in the welcome card.", "Terminal runway: tap the waiting aircraft to request take-off clearance. The captain calls out the clearance in a speech bubble and the aircraft then takes off. Every active staff member gets a turn as the call sign (first name and 3 digits) before anyone repeats. If nobody taps, the call is made automatically after a few seconds.", "Terminal runway: yellow runway signs along the grass (2 on a phone, 3 on a wide screen)."]}, {"v": "3.88", "date": "28 Nov 2026", "items": ["Terminal runway: floodlight poles removed; night scenes are now lit by runway centreline lights, PAPI lights, a green threshold bar and a red end bar", "Terminal runway: the clear night scene now appears 40% of the time"]}, {"v": "3.87", "date": "28 Nov 2026", "items": ["Terminal runway: a fifth scene, a clear night with a glowing runway, taxiway lights, lit terminal, tower beacon, apron floodlights and a moon. Dusk and night now glow in the same way.","Terminal runway: the green wingtip light now blinks in every scene."]},{"v": "3.86", "date": "28 Nov 2026", "items": ["Terminal runway: four new aircraft colours join the take-offs (red, purple, yellow and blue, each with white). Each take-off picks a different colour."]},{"v": "3.85", "date": "28 Nov 2026", "items": ["Occasion banner: the text can now run to as many lines as it needs, up to 240 characters per message (SQL update 13).", "Saturday and Sunday show in a lighter, greyer tone in the acting calendar, the week strip on the welcome card, and the day-of-week chart."]},{"v": "3.83", "date": "28 Nov 2026", "items": ["You now stay signed in on your device for longer after you leave the app."]},{"v": "3.81", "date": "28 Nov 2026", "items": ["Terminal: the LOA reservations pill on the welcome card is always shown, also when you have none (it then reads 0)."]},{"v": "3.80", "date": "28 Nov 2026", "items": ["One name picker everywhere in Settings: type to narrow the list or tap the arrow to see everyone, and a clear button resets the field. It replaces the long drop-downs in Super admins, CT access, OPS Managers, GO and Set acknowledgment time, and the search list in Acting OPS Managers."]},{"v": "3.79", "date": "28 Nov 2026", "items": ["Occasion banner: the text is white on every animation and can run to 2 lines. In Super Admin the preview now sits directly under the Animation field."]},{"v": "3.78", "date": "28 Nov 2026", "items": ["PINs can no longer be viewed by anyone, including Super Admins. The Data Pins list is gone and the backup no longer contains PINs (SQL update 12). People still set and change their own PIN, and CT and Super Admins can still reset a PIN or issue a one-time code under the same rules."]},{"v": "3.77", "date": "28 Nov 2026", "items": ["Gate text colour: click the dot to open the colours on every device (press and hold is gone). Instruction text removed or shortened across the app.","Super Admin: black headers with a smooth gradient so the page is easy to tell apart. The Acting OPS Managers list now sits directly under OPS Managers. The audit log and the change log are collapsed until opened.","Terminal: when you have no bulletins yet, the board shows one tidy line on a phone."]},{"v": "3.76", "date": "28 Nov 2026", "items": ["Terminal: a new navy welcome card with a Monday to Sunday week strip showing who acts as OPS Manager each day, one acting line, a link to the calendar and status pills. The separate Acting OPS Manager widget below the gates is gone.","Terminal: the event banner now sits right under the runway animation.","Gate text colour: one dot. Click it on a computer, or press and hold it on a phone, then pick a colour. The colour of the whole Terminal page follows.","Login: after the first sign-in the screen offers Sign in as your name. Not you? opens a search by name or initials with division buttons.","Super Admin: a list of the people who may be Acting OPS Manager (SQL update 11). The calendar only offers those names.","Super Admin: Acknowledge several at once is now a switch on each row of the staff list. Only the Super Admin can change it.","Super Admin: the health check shows a short summary and its details can be hidden. The backup includes the new list automatically."]},{"v": "3.75", "date": "27 Nov 2026", "items": ["Terminal: a My day card (bulletins due, when you are acting, LOA reservations you hold) and a last-updated time. Pull down on a phone to refresh.","Shortcut links (Terminal, Acknowledge, Acting OPS Manager, LOA) that can be added to the phone home screen.","Acting OPS Manager: hand-over notes on acting days (needs SQL update 10).","Sign board: occasion banner with 8 animations, set by Super Admin (needs SQL update 10).","Super Admin: audit log filters and Excel download, health check, and a universal backup (JSON and Excel)."]}, {"v": "3.74", "date": "27 Nov 2026", "items": ["Acting OPS Manager page: the \"Someone else...\" button is now \"Assign Acting OPS Manager\"."]}, {"v": "3.73", "date": "27 Nov 2026", "items": ["The red for the Gate text colour is now a true red instead of a pink-looking red. If you had picked the old red, it switches to the new one automatically.", "Dark mode is now the default for everyone who has not chosen a theme yet. The sun/moon button still switches to light, and your choice is remembered on that device."]}, {"v": "3.72", "date": "27 Nov 2026", "items": ["New page: Acting OPS Manager (a new gate on the Terminal). A calendar shows this month and the next 12 months, with each person who acts on behalf of the OPS Manager in their own colour. Everyone signed in can look at it.", "New group: GO. Members of GO (and Super Admins) can edit the calendar: tap days to select them (on a computer you can also drag across days or hold Shift to select a range), then choose who is acting. A Super Admin gives or removes GO under Settings (Super Admin).", "Terminal: a new box under the Gates shows who is acting for the next 7 days. Tap it to open the calendar.", "Terminal: the Text colour drop-down is now a row of small dots. Move the mouse over a dot and it grows while the sign board below shows that colour at once. Click or tap to keep it.", "Dark mode: the main buttons (for example Reserve, Add, Save) are now a darker blue so the white text is easier to read.", "Needs SQL update 9 (ops_bulletin_9_update.sql) in Supabase before the new page works."]}, {"v": "3.71", "date": "27 Nov 2026", "items": ["LOA Reservation: the list is now A to Z with a letter header (and count) for each letter. Applicants sit under their own letter.", "New letter strip. On a phone it floats above the tab bar: press a letter, slide your finger left or right (a magnifying bubble follows) and let go to jump. On desktop it sits at the top, the letters magnify under the mouse, and a click jumps.", "Layout: 3 operators per row on desktop, 2 per row on phones and tablets, so more fit on screen.", "The filters and the search hide empty letters and dim them in the strip."]}, {"v": "3.70", "date": "26 Nov 2026", "items": ["LOA Reservation: the Reserve button is now a compact button at the right of each card instead of full width.", "Gate positions: tiles are laid out so tool names no longer break in the middle of a word on phones.", "Small colour fixes for grey text on the new screens."]}, {"v": "3.69", "date": "26 Nov 2026", "items": ["LOA Reservation: a new tool on the Terminal. Any signed-in member can reserve an air operator's LOA with a tentative issue date and optional remarks. Only the person who reserved it, CT or a Super Admin can edit or clear it.", "A reservation stays until it is cleared. After the tentative date it shows Past issue date. CT and Super Admin can open the full reservation history.", "Settings (CT): a new Air operators list holds the 26 AOC holders and 3 applicants. Add, edit or hide an operator. Hidden operators are not shown to staff. An operator with reservation history cannot be deleted.", "Settings (Super Admin): new Gate positions grid. Press and hold a tool (or drag with a mouse) and drop it on another gate. If the gate is taken you are asked before the two tools swap, and an Undo button appears for 10 seconds. Tap a tool to choose its gate from a list instead.", "Acknowledge can now be moved too, with a warning first.", "Needs SQL update 8 (ops_bulletin_8_update.sql) in Supabase before the new screens work."]}, {"v": "3.68", "date": "26 Nov 2026", "items": ["Bulletins: when adding or editing a bulletin, a new \"Reset to standard deadline\" link under the deadline date brings the date back to today plus the standard number of days."]}, {"v": "3.67", "date": "25 Nov 2026", "items": ["The main colour of the app is now blue (header, Acknowledge section, buttons, chips and charts). Green stays for completed items, the Team and Manage Bulletins sections, the Terminal board and some accents.", "Terminal gates: the panel colour choice is removed (the panels are navy). The text colour choice is now a small drop-down menu.", "Terminal gates: the six flip tiles now sit after the gates.", "Terminal gates: a very long gate name or description now wraps inside its row instead of making the page scroll sideways.", "Terminal: on tablets and narrow computer windows the bulletin board now uses the compact layout, so the page no longer scrolls sideways."]}, {"v": "3.66", "date": "25 Nov 2026", "items": ["Terminal: the gates are now an airport sign board. A wayfinding sign at the top flips to the next sign each time you tap it, six flip tiles sit under it, and the gates are grouped by letter on dark panels. The gates still come from the Super Admin settings (letters A to D, up to 25 for each letter).", "The signs cover 39 airport signs with a pictogram and an arrow (departures, arrivals, immigration with an officer pictogram, customs, baggage claim, taxi and more), shown in English and Thai.", "Text colour and panel colour can be changed on the Terminal page. The choice is saved on the device you use.", "No SQL update is needed for this version."]}, {"v": "3.65", "date": "24 Nov 2026", "items": ["Terminal: the \"Opens in a new tab\" note is removed from the gate cards. Gates that lead to another site still open in a new tab."]}, {"v": "3.64", "date": "24 Nov 2026", "items": ["Gates are no longer built into the app. A Super Admin adds, edits and removes them on the Super Admin page (Gates): up to 25 for each letter A to D, each with a name, an address and an optional short description in English and Thai. Gate A1 (Bulletin Acknowledgement) stays built in. The gates that were built in (A2, B1, C1, C2, D1) are copied in as the starting list. Needs SQL update 7."]}, {"v": "3.63", "date": "24 Nov 2026", "items": ["Sign-in: the Sign in button turns green once the PIN is filled in.", "Sign-in: leaving the app (for another app, a gate, or the phone lock screen) and coming back within 60 minutes keeps you signed in. After 60 minutes you sign in again. Sign out clears it at once."]}, {"v": "3.62", "date": "24 Nov 2026", "items": ["Terminal: new gate D1 (Airport Defense)."]}, {"v": "3.61", "date": "24 Nov 2026", "items": ["Terminal: the AOC Fee Calculator and OPS NC Calculator gates now open at the new web address (opsterminal.github.io)."]}, {"v": "3.60", "date": "24 Nov 2026", "items": ["Terminal banner: the extra sun or moon in the upper sky is removed, so only the one in the runway scene remains."]}, {"v": "3.59", "date": "24 Nov 2026", "items": ["Sign-in: the PIN is now described as the PIN for the OPS Terminal app (it no longer says it is used for every bulletin).", "Sign-in: the 'First time here?' message now has a light blue background with dark blue text, and a dark red notice that the app is for internal use only and the app and PIN must not be shared outside the organization. Returning users see the same notice in dark grey under the Sign in button.", "Terminal: new gates C1 (OPS Gateway) and C2 (CAAT Website).", "Seeing every division in My Team is now for Super Admin only, and that bar is labelled Head of CT View. OPS Manager no longer has the division picker."]}, {"v": "3.58", "date": "23 Nov 2026", "items": ["Terminal runway: the blinking white strobe on the tail fin is removed. At dusk and night every aircraft now has a tail logo light that washes the fin (brightest at the base, fading toward the top), with a small lamp at the tailplane. The green wingtip light stays."]}, {"v": "3.57", "date": "23 Nov 2026", "items": ["Terminal runway: every aircraft now shows a blinking white strobe on the tail fin and a steady green light on the right wingtip, in all four skies.", "Terminal runway: the control tower is now thicker and 1.5 times bigger, with a lit cab window."]}, {"v": "3.56", "date": "23 Nov 2026", "items": ["Terminal: the runway is now a side view of a twin-engine airliner. Four different aircraft liveries take off one after another (taxi in, standby for clearance, takeoff roll, rotate, lift-off, climb). The runway scene changes through dawn, day, dusk and night every four takeoffs, and the order of the four aircraft is shuffled each time."]}, {"v": "3.55", "date": "23 Nov 2026", "items": ["New role: OPS Manager (view only). Can open Settings (CT) and Detailed (CT); everything that cannot be edited is greyed out; no Super Admin access. A Super Admin gives or removes it (Super Admin page or Staff list). Needs SQL update 6.", "My Team: an OPS Manager View picker lets an OPS Manager or Super Admin choose which division to see.", "Search: the bottom sheet can now be swiped down, tapped outside, or closed with its handle.", "Terminal: gate tiles are flat navy with a turquoise bar (no shine).", "Terminal: the hero sky follows Bangkok time (dawn, day, dusk, night) with twinkling stars and shooting stars after dark."]}, {"v": "3.54", "date": "23 Nov 2026", "items": ["Live refresh now runs every 40 seconds (was 20)."]}, {"v": "3.53", "date": "23 Nov 2026", "items": ["One simple sign-in card titled OPS Terminal (Name, PIN, Sign in). Page titles are one word.", "My Team now sits inside Overview (General | Detailed | My team). Sign out and Change PIN are in the header name button.", "Medium font weight and darker grey text.", "Leaner Terminal and Acknowledge pages: fewer repeated buttons and lines."]}, {"v": "3.52", "date": "23 Nov 2026", "items": ["Terminal board: the empty message is no longer cut off (it now reads NO BULLETINS FOR YOU YET over two lines).", "Terminal board: bulletin codes with a revision (for example OPSM 11/25 R12) and long day counts (for example -99+ DAYS) now fit in full.", "Terminal board: a title that is too long for the board ends with a dot instead of being cut mid-word."]}, {"v": "3.51", "date": "23 Nov 2026", "items": ["Version numbers now count in smaller steps (3.51, 3.52, 3.53 ...) so every revision is easy to tell apart."]}, {"v": "3.5", "date": "23 Nov 2026", "items": ["PIN list on the Super Admin page is now a quiet link, shown as (Data Controls | Data Pins) at the bottom."]}, {"v": "3.4", "date": "23 Nov 2026", "items": ["Light / dark mode button added in the header. The choice is remembered on that device.", "Runway aircraft outline is now white.", "Terminal board shows bulletin codes as OPSM (for example OPSM 05/26).", "Default deadline (number of days) can now be set by a Super Admin under Settings > Super Admin. Default stays 7 days. Needs SQL update 5.", "Year filter now allows several years at once, or all years, on every page that shows dashboards and charts."]}, {"v": "3.3", "date": "23 Nov 2026", "items": ["Runway aircraft redrawn as a smooth outline jet, with wingtip, strobe, beacon, wing and landing lights kept."]}, {"v": "3.2", "date": "23 Nov 2026", "items": ["Runway aircraft made 30% smaller."]}, {"v": "3.1", "date": "23 Nov 2026", "items": ["OPS Terminal is now the first page on open, on phone and desktop. Links to a specific bulletin still open that bulletin.", "My bulletin status lists every open bulletin (up to 10) with days left. Click a row to acknowledge it. More than 10 shows a \"more\" note and the Open my bulletins button.", "Departures board removed. The Gates cards stay.", "Gate letters and numbers glow with a shine effect.", "Signed-in name and last-name initial shown under the date in the top banner.", "New runway scene with a detailed aircraft, runway lights, wing and aircraft lights.", "Version label now counts each revision automatically. Change log added to this page."]}, {"v": "3.0", "date": "Nov 2026", "items": ["Renamed to OPS Terminal with a new logo. File name is ops_terminal.html.", "OPS Terminal page opens only after PIN sign-in.", "New tab order: Terminal, Acknowledge, Overview, My Team, Settings.", "Quality-check fixes (SQL update 4): bulletin deletion is Super Admin only and written to the audit log; links must start with https; superseded bulletins no longer count in totals.", "Live demo page with sample data."]}];
+const CHANGELOG = [{"v": "4.05", "date": "5 Dec 2026", "items": ["Signing out in one tab now signs out every other tab of the app in the same browser within a second. The other tabs show: You signed out in another tab.", "If a different person signs in on the same browser, tabs still signed in as the previous person sign out instead of staying open under the old name.", "A tab that is signed out can no longer save the old sign-in again.", "Phones, other computers and other browsers are not affected; each keeps its own sign-in."]}, {"v": "4.04", "date": "5 Dec 2026", "items": ["Quality check fixes before deployment.", "An empty reply from the server no longer signs the person out (LOA, Acting calendar, Head of Division and admin data). The page shows a load error instead and the next refresh tries again.", "Head of Division dashboard: an incomplete reply shows Try again instead of a blank page.", "Super Admin, Acting OPS Managers list: no longer stops if a name is missing.", "Top bar fits small phones (320 to 430 wide) without the buttons covering the title. Account and Refresh buttons now match the other buttons on desktop.", "Idle warning: a tap on the warning no longer falls through to the page behind it, and the app scrolling by itself no longer counts as use."]}, {"v": "4.03", "date": "5 Dec 2026", "items": ["Idle warning: if a form has typed text (or a pop-up is open) and the app has not been used for 28 minutes, a warning with a 2-minute countdown appears. Stay signed in resets the 30-minute timer; any other tap does the same.", "With nothing typed there is no warning; the 30-minute idle sign-out works as in 4.02.", "The warning cannot appear while the phone is locked or the app is in the background."]}, {"v": "4.02", "date": "5 Dec 2026", "items": ["Automatic refresh every 2 minutes for everyone who is signed in, on every page, while the app is on screen.", "Automatic sign-out after 30 minutes without use (no tap, click, key or scroll). The sign-in screen explains why. Reopening the app after 30 minutes also needs a new sign-in.", "The 3-hour limit from sign-in stays. Whichever comes first signs the person out.", "The Refresh button with its 1-minute wait, the refresh on return and the Acting calendar check before saving stay as in 4.01."]}, {"v": "4.01", "date": "5 Dec 2026", "items": ["Refresh: staff no longer refresh every 2 minutes. The app refreshes when it is opened or brought back to the screen (if the data is more than 1 minute old).", "Division heads, CT Admins and Super Admin: automatic refresh every 5 minutes while a dashboard page (Overview, Team, Admin) is open.", "New Refresh button in the top bar for everyone signed in, with a 1-minute wait between taps. Pull down to refresh and the Updated button share the same wait.", "Acting OPS Manager calendar: the calendar is reloaded just before a save, so the replace warning uses the latest assignments.", "The 3-hour sign-out check stays and uses no server calls."]}, {"v": "4.00", "date": "5 Dec 2026", "items": ["Terminal runway: every visit now starts with a night or clear night take-off (picked at random). The scenes then rotate as before, changing every 4 take-offs."]}, {"v": "3.99", "date": "5 Dec 2026", "items": ["Terminal runway: a more realistic scene. The aircraft has rounded shading, a shine line, a detailed engine with fan and spinner, a red anti-collision beacon and heat shimmer behind the engine on the take-off roll, with a soft shadow. The airport has distant hills and haze, a shaded terminal with glass and a jet bridge, a shaded tower, and runway markings and tyre marks.", "Light mode: the letter tiles on My bulletin status are raised deep teal tiles with white letters."]}, {"v": "3.98", "date": "5 Dec 2026", "items": ["Light mode: the Gates sign board, the occasion banner and the rolling text share one slate tone, a little lighter than in dark mode, so they still read as airport signs. The chosen text colour is shown slightly brighter on it.", "Light mode: the month picker on the Acting OPS Manager calendar is readable again, and the letter tiles on My bulletin status are clearer.", "Terminal: the rolling text sits directly under My bulletin status again, above the Acting Manager card.", "The app no longer stops at sign-in if the server sends back an empty answer."]}, {"v": "3.97", "date": "5 Dec 2026", "items": ["Light mode: the Terminal cards are now light too. The welcome and Acting Manager cards are sky blue, the My bulletin status board is soft teal, with gentle gradients, soft shadows and a slight tilt. Dark mode is unchanged."]}, {"v": "3.96", "date": "5 Dec 2026", "items": ["Live refresh now runs every 2 minutes (was 5). It still refreshes at once when you come back to the app."]}, {"v": "3.95", "date": "5 Dec 2026", "items": ["Live refresh now runs every 5 minutes (was 90 seconds). It still refreshes at once when you come back to the app."]}, {"v": "3.94", "date": "5 Dec 2026", "items": ["Live refresh now runs every 90 seconds (was 40). It still refreshes at once when you come back to the app."]}, {"v": "3.93", "date": "5 Dec 2026", "items": ["Sign-in: everyone, including CT and Super Admin, now stays signed in for 3 hours at most (was 24 hours after the last visit). Using the app does not extend it. After 3 hours you are signed out and sign in again with your PIN."]}, {"v": "3.92", "date": "5 Dec 2026", "items": ["Terminal: the rolling text under My bulletin status now starts with Good morning, Good afternoon or Good evening and your first name, then one of 8 friendly phrases picked at random each time you sign in. The usual status message follows."]}, {"v": "3.91", "date": "29 Nov 2026", "items": ["Terminal runway: the tap-to-request-clearance step and the captain's call are removed. Each aircraft holds briefly and takes off by itself again, as before."]}, {"v": "3.90", "date": "28 Nov 2026", "items": ["Terminal runway: each aircraft now waits 10 seconds (was 6) for a tap before the clearance call is made automatically."]}, {"v": "3.89", "date": "28 Nov 2026", "items": ["Terminal: a separate Acting Manager card with the Monday to Sunday tiles now sits under My bulletin status. The week strip is no longer in the welcome card.", "Terminal runway: tap the waiting aircraft to request take-off clearance. The captain calls out the clearance in a speech bubble and the aircraft then takes off. Every active staff member gets a turn as the call sign (first name and 3 digits) before anyone repeats. If nobody taps, the call is made automatically after a few seconds.", "Terminal runway: yellow runway signs along the grass (2 on a phone, 3 on a wide screen)."]}, {"v": "3.88", "date": "28 Nov 2026", "items": ["Terminal runway: floodlight poles removed; night scenes are now lit by runway centreline lights, PAPI lights, a green threshold bar and a red end bar", "Terminal runway: the clear night scene now appears 40% of the time"]}, {"v": "3.87", "date": "28 Nov 2026", "items": ["Terminal runway: a fifth scene, a clear night with a glowing runway, taxiway lights, lit terminal, tower beacon, apron floodlights and a moon. Dusk and night now glow in the same way.","Terminal runway: the green wingtip light now blinks in every scene."]},{"v": "3.86", "date": "28 Nov 2026", "items": ["Terminal runway: four new aircraft colours join the take-offs (red, purple, yellow and blue, each with white). Each take-off picks a different colour."]},{"v": "3.85", "date": "28 Nov 2026", "items": ["Occasion banner: the text can now run to as many lines as it needs, up to 240 characters per message (SQL update 13).", "Saturday and Sunday show in a lighter, greyer tone in the acting calendar, the week strip on the welcome card, and the day-of-week chart."]},{"v": "3.83", "date": "28 Nov 2026", "items": ["You now stay signed in on your device for longer after you leave the app."]},{"v": "3.81", "date": "28 Nov 2026", "items": ["Terminal: the LOA reservations pill on the welcome card is always shown, also when you have none (it then reads 0)."]},{"v": "3.80", "date": "28 Nov 2026", "items": ["One name picker everywhere in Settings: type to narrow the list or tap the arrow to see everyone, and a clear button resets the field. It replaces the long drop-downs in Super admins, CT access, OPS Managers, GO and Set acknowledgment time, and the search list in Acting OPS Managers."]},{"v": "3.79", "date": "28 Nov 2026", "items": ["Occasion banner: the text is white on every animation and can run to 2 lines. In Super Admin the preview now sits directly under the Animation field."]},{"v": "3.78", "date": "28 Nov 2026", "items": ["PINs can no longer be viewed by anyone, including Super Admins. The Data Pins list is gone and the backup no longer contains PINs (SQL update 12). People still set and change their own PIN, and CT and Super Admins can still reset a PIN or issue a one-time code under the same rules."]},{"v": "3.77", "date": "28 Nov 2026", "items": ["Gate text colour: click the dot to open the colours on every device (press and hold is gone). Instruction text removed or shortened across the app.","Super Admin: black headers with a smooth gradient so the page is easy to tell apart. The Acting OPS Managers list now sits directly under OPS Managers. The audit log and the change log are collapsed until opened.","Terminal: when you have no bulletins yet, the board shows one tidy line on a phone."]},{"v": "3.76", "date": "28 Nov 2026", "items": ["Terminal: a new navy welcome card with a Monday to Sunday week strip showing who acts as OPS Manager each day, one acting line, a link to the calendar and status pills. The separate Acting OPS Manager widget below the gates is gone.","Terminal: the event banner now sits right under the runway animation.","Gate text colour: one dot. Click it on a computer, or press and hold it on a phone, then pick a colour. The colour of the whole Terminal page follows.","Login: after the first sign-in the screen offers Sign in as your name. Not you? opens a search by name or initials with division buttons.","Super Admin: a list of the people who may be Acting OPS Manager (SQL update 11). The calendar only offers those names.","Super Admin: Acknowledge several at once is now a switch on each row of the staff list. Only the Super Admin can change it.","Super Admin: the health check shows a short summary and its details can be hidden. The backup includes the new list automatically."]},{"v": "3.75", "date": "27 Nov 2026", "items": ["Terminal: a My day card (bulletins due, when you are acting, LOA reservations you hold) and a last-updated time. Pull down on a phone to refresh.","Shortcut links (Terminal, Acknowledge, Acting OPS Manager, LOA) that can be added to the phone home screen.","Acting OPS Manager: hand-over notes on acting days (needs SQL update 10).","Sign board: occasion banner with 8 animations, set by Super Admin (needs SQL update 10).","Super Admin: audit log filters and Excel download, health check, and a universal backup (JSON and Excel)."]}, {"v": "3.74", "date": "27 Nov 2026", "items": ["Acting OPS Manager page: the \"Someone else...\" button is now \"Assign Acting OPS Manager\"."]}, {"v": "3.73", "date": "27 Nov 2026", "items": ["The red for the Gate text colour is now a true red instead of a pink-looking red. If you had picked the old red, it switches to the new one automatically.", "Dark mode is now the default for everyone who has not chosen a theme yet. The sun/moon button still switches to light, and your choice is remembered on that device."]}, {"v": "3.72", "date": "27 Nov 2026", "items": ["New page: Acting OPS Manager (a new gate on the Terminal). A calendar shows this month and the next 12 months, with each person who acts on behalf of the OPS Manager in their own colour. Everyone signed in can look at it.", "New group: GO. Members of GO (and Super Admins) can edit the calendar: tap days to select them (on a computer you can also drag across days or hold Shift to select a range), then choose who is acting. A Super Admin gives or removes GO under Settings (Super Admin).", "Terminal: a new box under the Gates shows who is acting for the next 7 days. Tap it to open the calendar.", "Terminal: the Text colour drop-down is now a row of small dots. Move the mouse over a dot and it grows while the sign board below shows that colour at once. Click or tap to keep it.", "Dark mode: the main buttons (for example Reserve, Add, Save) are now a darker blue so the white text is easier to read.", "Needs SQL update 9 (ops_bulletin_9_update.sql) in Supabase before the new page works."]}, {"v": "3.71", "date": "27 Nov 2026", "items": ["LOA Reservation: the list is now A to Z with a letter header (and count) for each letter. Applicants sit under their own letter.", "New letter strip. On a phone it floats above the tab bar: press a letter, slide your finger left or right (a magnifying bubble follows) and let go to jump. On desktop it sits at the top, the letters magnify under the mouse, and a click jumps.", "Layout: 3 operators per row on desktop, 2 per row on phones and tablets, so more fit on screen.", "The filters and the search hide empty letters and dim them in the strip."]}, {"v": "3.70", "date": "26 Nov 2026", "items": ["LOA Reservation: the Reserve button is now a compact button at the right of each card instead of full width.", "Gate positions: tiles are laid out so tool names no longer break in the middle of a word on phones.", "Small colour fixes for grey text on the new screens."]}, {"v": "3.69", "date": "26 Nov 2026", "items": ["LOA Reservation: a new tool on the Terminal. Any signed-in member can reserve an air operator's LOA with a tentative issue date and optional remarks. Only the person who reserved it, CT or a Super Admin can edit or clear it.", "A reservation stays until it is cleared. After the tentative date it shows Past issue date. CT and Super Admin can open the full reservation history.", "Settings (CT): a new Air operators list holds the 26 AOC holders and 3 applicants. Add, edit or hide an operator. Hidden operators are not shown to staff. An operator with reservation history cannot be deleted.", "Settings (Super Admin): new Gate positions grid. Press and hold a tool (or drag with a mouse) and drop it on another gate. If the gate is taken you are asked before the two tools swap, and an Undo button appears for 10 seconds. Tap a tool to choose its gate from a list instead.", "Acknowledge can now be moved too, with a warning first.", "Needs SQL update 8 (ops_bulletin_8_update.sql) in Supabase before the new screens work."]}, {"v": "3.68", "date": "26 Nov 2026", "items": ["Bulletins: when adding or editing a bulletin, a new \"Reset to standard deadline\" link under the deadline date brings the date back to today plus the standard number of days."]}, {"v": "3.67", "date": "25 Nov 2026", "items": ["The main colour of the app is now blue (header, Acknowledge section, buttons, chips and charts). Green stays for completed items, the Team and Manage Bulletins sections, the Terminal board and some accents.", "Terminal gates: the panel colour choice is removed (the panels are navy). The text colour choice is now a small drop-down menu.", "Terminal gates: the six flip tiles now sit after the gates.", "Terminal gates: a very long gate name or description now wraps inside its row instead of making the page scroll sideways.", "Terminal: on tablets and narrow computer windows the bulletin board now uses the compact layout, so the page no longer scrolls sideways."]}, {"v": "3.66", "date": "25 Nov 2026", "items": ["Terminal: the gates are now an airport sign board. A wayfinding sign at the top flips to the next sign each time you tap it, six flip tiles sit under it, and the gates are grouped by letter on dark panels. The gates still come from the Super Admin settings (letters A to D, up to 25 for each letter).", "The signs cover 39 airport signs with a pictogram and an arrow (departures, arrivals, immigration with an officer pictogram, customs, baggage claim, taxi and more), shown in English and Thai.", "Text colour and panel colour can be changed on the Terminal page. The choice is saved on the device you use.", "No SQL update is needed for this version."]}, {"v": "3.65", "date": "24 Nov 2026", "items": ["Terminal: the \"Opens in a new tab\" note is removed from the gate cards. Gates that lead to another site still open in a new tab."]}, {"v": "3.64", "date": "24 Nov 2026", "items": ["Gates are no longer built into the app. A Super Admin adds, edits and removes them on the Super Admin page (Gates): up to 25 for each letter A to D, each with a name, an address and an optional short description in English and Thai. Gate A1 (Bulletin Acknowledgement) stays built in. The gates that were built in (A2, B1, C1, C2, D1) are copied in as the starting list. Needs SQL update 7."]}, {"v": "3.63", "date": "24 Nov 2026", "items": ["Sign-in: the Sign in button turns green once the PIN is filled in.", "Sign-in: leaving the app (for another app, a gate, or the phone lock screen) and coming back within 60 minutes keeps you signed in. After 60 minutes you sign in again. Sign out clears it at once."]}, {"v": "3.62", "date": "24 Nov 2026", "items": ["Terminal: new gate D1 (Airport Defense)."]}, {"v": "3.61", "date": "24 Nov 2026", "items": ["Terminal: the AOC Fee Calculator and OPS NC Calculator gates now open at the new web address (opsterminal.github.io)."]}, {"v": "3.60", "date": "24 Nov 2026", "items": ["Terminal banner: the extra sun or moon in the upper sky is removed, so only the one in the runway scene remains."]}, {"v": "3.59", "date": "24 Nov 2026", "items": ["Sign-in: the PIN is now described as the PIN for the OPS Terminal app (it no longer says it is used for every bulletin).", "Sign-in: the 'First time here?' message now has a light blue background with dark blue text, and a dark red notice that the app is for internal use only and the app and PIN must not be shared outside the organization. Returning users see the same notice in dark grey under the Sign in button.", "Terminal: new gates C1 (OPS Gateway) and C2 (CAAT Website).", "Seeing every division in My Team is now for Super Admin only, and that bar is labelled Head of CT View. OPS Manager no longer has the division picker."]}, {"v": "3.58", "date": "23 Nov 2026", "items": ["Terminal runway: the blinking white strobe on the tail fin is removed. At dusk and night every aircraft now has a tail logo light that washes the fin (brightest at the base, fading toward the top), with a small lamp at the tailplane. The green wingtip light stays."]}, {"v": "3.57", "date": "23 Nov 2026", "items": ["Terminal runway: every aircraft now shows a blinking white strobe on the tail fin and a steady green light on the right wingtip, in all four skies.", "Terminal runway: the control tower is now thicker and 1.5 times bigger, with a lit cab window."]}, {"v": "3.56", "date": "23 Nov 2026", "items": ["Terminal: the runway is now a side view of a twin-engine airliner. Four different aircraft liveries take off one after another (taxi in, standby for clearance, takeoff roll, rotate, lift-off, climb). The runway scene changes through dawn, day, dusk and night every four takeoffs, and the order of the four aircraft is shuffled each time."]}, {"v": "3.55", "date": "23 Nov 2026", "items": ["New role: OPS Manager (view only). Can open Settings (CT) and Detailed (CT); everything that cannot be edited is greyed out; no Super Admin access. A Super Admin gives or removes it (Super Admin page or Staff list). Needs SQL update 6.", "My Team: an OPS Manager View picker lets an OPS Manager or Super Admin choose which division to see.", "Search: the bottom sheet can now be swiped down, tapped outside, or closed with its handle.", "Terminal: gate tiles are flat navy with a turquoise bar (no shine).", "Terminal: the hero sky follows Bangkok time (dawn, day, dusk, night) with twinkling stars and shooting stars after dark."]}, {"v": "3.54", "date": "23 Nov 2026", "items": ["Live refresh now runs every 40 seconds (was 20)."]}, {"v": "3.53", "date": "23 Nov 2026", "items": ["One simple sign-in card titled OPS Terminal (Name, PIN, Sign in). Page titles are one word.", "My Team now sits inside Overview (General | Detailed | My team). Sign out and Change PIN are in the header name button.", "Medium font weight and darker grey text.", "Leaner Terminal and Acknowledge pages: fewer repeated buttons and lines."]}, {"v": "3.52", "date": "23 Nov 2026", "items": ["Terminal board: the empty message is no longer cut off (it now reads NO BULLETINS FOR YOU YET over two lines).", "Terminal board: bulletin codes with a revision (for example OPSM 11/25 R12) and long day counts (for example -99+ DAYS) now fit in full.", "Terminal board: a title that is too long for the board ends with a dot instead of being cut mid-word."]}, {"v": "3.51", "date": "23 Nov 2026", "items": ["Version numbers now count in smaller steps (3.51, 3.52, 3.53 ...) so every revision is easy to tell apart."]}, {"v": "3.5", "date": "23 Nov 2026", "items": ["PIN list on the Super Admin page is now a quiet link, shown as (Data Controls | Data Pins) at the bottom."]}, {"v": "3.4", "date": "23 Nov 2026", "items": ["Light / dark mode button added in the header. The choice is remembered on that device.", "Runway aircraft outline is now white.", "Terminal board shows bulletin codes as OPSM (for example OPSM 05/26).", "Default deadline (number of days) can now be set by a Super Admin under Settings > Super Admin. Default stays 7 days. Needs SQL update 5.", "Year filter now allows several years at once, or all years, on every page that shows dashboards and charts."]}, {"v": "3.3", "date": "23 Nov 2026", "items": ["Runway aircraft redrawn as a smooth outline jet, with wingtip, strobe, beacon, wing and landing lights kept."]}, {"v": "3.2", "date": "23 Nov 2026", "items": ["Runway aircraft made 30% smaller."]}, {"v": "3.1", "date": "23 Nov 2026", "items": ["OPS Terminal is now the first page on open, on phone and desktop. Links to a specific bulletin still open that bulletin.", "My bulletin status lists every open bulletin (up to 10) with days left. Click a row to acknowledge it. More than 10 shows a \"more\" note and the Open my bulletins button.", "Departures board removed. The Gates cards stay.", "Gate letters and numbers glow with a shine effect.", "Signed-in name and last-name initial shown under the date in the top banner.", "New runway scene with a detailed aircraft, runway lights, wing and aircraft lights.", "Version label now counts each revision automatically. Change log added to this page."]}, {"v": "3.0", "date": "Nov 2026", "items": ["Renamed to OPS Terminal with a new logo. File name is ops_terminal.html.", "OPS Terminal page opens only after PIN sign-in.", "New tab order: Terminal, Acknowledge, Overview, My Team, Settings.", "Quality-check fixes (SQL update 4): bulletin deletion is Super Admin only and written to the audit log; links must start with https; superseded bulletins no longer count in totals.", "Live demo page with sample data."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -5882,7 +5976,7 @@ async function loadLoa(){
   if(!me) return;
   const r = await softRpc('ack_loa_list', { p_staff_id: me.id, p_pin: me.pin });
   if(r.error){ if(LOA.state !== 'ok') LOA.state = r.missing ? 'missing' : 'error'; return; }
-  if(!r.data || !r.data.ok){ meSignOut(); return; }
+  if(!r.data || !r.data.ok){ if(!r.data || r.data.error === 'empty'){ if(LOA.state !== 'ok') LOA.state = 'error'; return; } meSignOut(); return; }
   loaApply(r.data);
 }
 /* The first time a page needs the list and nothing has asked for it yet, ask once. */
@@ -6475,7 +6569,7 @@ async function loadActing(){
   if(!me) return;
   const r = await softRpc('ack_acting_list', { p_staff_id: me.id, p_pin: me.pin });
   if(r.error){ if(ACT.state !== 'ok') ACT.state = r.missing ? 'missing' : 'error'; return; }
-  if(!r.data || !r.data.ok){ meSignOut(); return; }
+  if(!r.data || !r.data.ok){ if(!r.data || r.data.error === 'empty'){ if(ACT.state !== 'ok') ACT.state = 'error'; return; } meSignOut(); return; }
   actApply(r.data);
 }
 function actKick(){
@@ -6589,6 +6683,8 @@ function actMount(){
 /* ---------- assigning ---------- */
 async function actAssign(target){
   const days = Object.keys(ACT.sel).sort(); if(!days.length || ACT.busy) return;
+  ACT.busy = true; try { await loadActing(); } catch(e) {} ACT.busy = false;   // v4.01: check against the latest calendar
+  if(!me || !ACT.canEdit) return;
   const filled = days.filter(function(d){ return ACT.days[d]; }).length;
   if(target === null){
     if(!filled){ toast(t('act_nothing'), 'error'); return; }
@@ -6650,7 +6746,7 @@ Object.assign(I.en, {
   md_due: 'Bulletins', md_allok: 'All acknowledged', md_pend: '{n} pending', md_od: '{n} overdue', md_next: 'Next deadline {d}',
   md_acting: 'Acting OPS Manager', md_act_today: 'You are acting today', md_act_on: 'You are acting {r}', md_act_none: 'You are not acting in the next 14 days',
   md_loa: 'LOA reservations', md_loa_n: '{n} reserved by you', md_loa_0: 'None reserved by you',
-  md_upd: 'Updated {t}', md_tap: 'Tap to refresh',
+  md_upd: 'Updated {t}', md_tap: 'Tap to refresh', ref_wait: 'Refresh again in {t}',
   md_close: 'Close', md_sc: 'Add a shortcut', md_sc_b: 'Open a link in Safari, tap Share, then Add to Home Screen. The icon opens that page directly.',
   md_sc_term: 'Terminal', md_sc_ack: 'Acknowledge', md_sc_act: 'Acting OPS Manager', md_sc_loa: 'LOA Reservation', md_copy: 'Copy link', md_copied: 'Link copied',
   ptr_pull: 'Pull to refresh', ptr_rel: 'Release to refresh', ptr_ing: 'Refreshing',
@@ -6665,7 +6761,7 @@ Object.assign(I.th, {
   md_due: 'ประกาศ', md_allok: 'รับทราบครบแล้ว', md_pend: 'ค้าง {n} รายการ', md_od: 'เลยกำหนด {n}', md_next: 'ครบกำหนดถัดไป {d}',
   md_acting: 'ผู้ปฏิบัติหน้าที่แทน ผจก.OPS', md_act_today: 'วันนี้คุณปฏิบัติหน้าที่แทน', md_act_on: 'คุณปฏิบัติหน้าที่แทน {r}', md_act_none: 'ใน 14 วันข้างหน้าคุณไม่ได้ปฏิบัติหน้าที่แทน',
   md_loa: 'การจอง LOA', md_loa_n: 'คุณจองไว้ {n} รายการ', md_loa_0: 'คุณยังไม่ได้จอง',
-  md_upd: 'อัปเดตเมื่อ {t}', md_tap: 'แตะเพื่อรีเฟรช',
+  md_upd: 'อัปเดตเมื่อ {t}', md_tap: 'แตะเพื่อรีเฟรช', ref_wait: 'รีเฟรชได้อีกครั้งใน {t}',
   md_close: 'ปิด', md_sc: 'เพิ่มทางลัด', md_sc_b: 'เปิดลิงก์ใน Safari แตะปุ่มแชร์ แล้วเลือกเพิ่มไปยังหน้าจอโฮม ไอคอนจะเปิดหน้านั้นโดยตรง',
   md_sc_term: 'Terminal', md_sc_ack: 'รับทราบประกาศ', md_sc_act: 'ผู้ปฏิบัติหน้าที่แทน ผจก.OPS', md_sc_loa: 'จอง LOA', md_copy: 'คัดลอกลิงก์', md_copied: 'คัดลอกลิงก์แล้ว',
   ptr_pull: 'ดึงลงเพื่อรีเฟรช', ptr_rel: 'ปล่อยเพื่อรีเฟรช', ptr_ing: 'กำลังรีเฟรช',
@@ -6685,10 +6781,27 @@ function stampPaint(){
   const e = $('ftUpd'); if(e) e.textContent = '· ' + stampTxt();
   Array.prototype.forEach.call(document.querySelectorAll('.mydu'), function(x){ x.textContent = stampTxt(); });
 }
-let REFBUSY = false;
+let REFBUSY = false, REFAT = 0, REFTICK = null;
+const REF_WAIT = 60 * 1000;
+function refLeft(){ return Math.max(0, REF_WAIT - (Date.now() - REFAT)); }
+function refClock(ms){ const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function refSync(){
+  const b = $('refBtn'); if(!b) return;
+  if(!me){ b.hidden = true; return; }
+  b.hidden = false;
+  const left = refLeft();
+  b.classList.toggle('spin', REFBUSY); b.classList.toggle('cool', !REFBUSY && left > 0);
+  if(!REFBUSY && left > 0){ b.textContent = refClock(left); b.title = t('ref_wait', { t: refClock(left) }); b.setAttribute('aria-label', b.title); }
+  else { b.innerHTML = ico('refresh', 16); b.title = t('refresh') + ' · ' + stampTxt(); b.setAttribute('aria-label', b.title); }
+  if(left > 0 && !REFTICK) REFTICK = setInterval(function(){ refSync(); if(refLeft() <= 0){ clearInterval(REFTICK); REFTICK = null; refSync(); } }, 1000);
+}
 async function refreshNow(){
-  if(REFBUSY) return; REFBUSY = true;
-  try { await reloadAll(); } catch(e) {} finally { REFBUSY = false; stampPaint(); }
+  if(REFBUSY) return false;
+  const left = refLeft();
+  if(left > 0){ toast(t('ref_wait', { t: refClock(left) }), 'error'); return false; }
+  REFBUSY = true; REFAT = Date.now(); refSync();
+  try { await reloadAll(); } catch(e) {} finally { REFBUSY = false; stampPaint(); refSync(); }
+  return true;
 }
 const PTR = { y0: 0, dy: 0, on: false, busy: false };
 function ptrShow(y, txt, go){
@@ -6717,7 +6830,8 @@ function ptrInit(){
   }, { passive: true });
   function end(){
     if(!PTR.on) return; PTR.on = false;
-    if(PTR.dy >= 90){
+    if(PTR.dy >= 90 && refLeft() > 0){ ptrShow(0, ''); refreshNow(); }
+    else if(PTR.dy >= 90){
       PTR.busy = true; ptrShow(48, t('ptr_ing'), true);
       refreshNow().then(function(){ PTR.busy = false; ptrShow(0, ''); }, function(){ PTR.busy = false; ptrShow(0, ''); });
     } else ptrShow(0, '');
@@ -7206,7 +7320,7 @@ function actEligCardHTML(){
   let h = '<div class="card acl2" id="aclCard">' + ch('calendar', 'Acting OPS Managers') + '<p class="muted" style="margin-top:-4px">Only these people can be chosen as Acting OPS Manager. Removing a name keeps days already assigned.</p>';
   if(ACT.state === 'missing' || (ACT.state === 'ok' && !ACT.eligOk)) return h + '<div class="msg error">This list needs SQL update 11. Run it in the Supabase SQL Editor, then reload this page.</div></div>';
   if(ACT.state !== 'ok') return h + (ACT.state === 'error' ? '<div class="msg error">The list could not be loaded.</div>' : spinner()) + '</div>';
-  const el = (ACT.elig || []).slice().sort(function(a, b){ return a.name.localeCompare(b.name); });
+  const el = (ACT.elig || []).filter(function(x){ return x && x.id; }).slice().sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || '')); });
   h += el.length ? '<div class="tablewrap"><table><thead><tr><th>Name</th><th>Division</th><th></th></tr></thead><tbody>' + el.map(function(x){
     return '<tr><td><b>' + esc(x.name) + '</b></td><td>' + divTag(x.division) + '</td><td><button class="btn sm c-red" onclick="aclSet(' + x.id + ',false)">Remove</button></td></tr>';
   }).join('') + '</tbody></table></div>' : '<div class="hint">Nobody is on the list yet. Add a name below.</div>';
