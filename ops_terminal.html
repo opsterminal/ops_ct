@@ -1540,6 +1540,71 @@ header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
 :root:not([data-theme=dark]) .tb.tbb .blx.cn i{background:linear-gradient(180deg,#61728a,#3f4c60)}
 :root:not([data-theme=dark]) .tb.tbb .blsk .blx{background:var(--bl-sk);box-shadow:none;transform:none}
 }
+/* v4.08: PIN by email */
+.prl{display:block;width:100%;background:none;border:0;padding:10px 4px 0;font:inherit;font-size:14px;font-weight:600;text-align:center;text-decoration:underline;cursor:pointer;color:#1d5f94}
+.prh{font-size:18px;font-weight:700;margin-bottom:4px}
+.prwho{font-weight:600}.prwho span{font-weight:500;color:var(--grey-mid)}
+.prnote{margin:8px 0 12px;font-size:14px;color:var(--grey-mid);line-height:1.45}
+.emc .emrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.emc .emrow .grow{flex:1;min-width:0}
+.emsw{width:48px;height:28px;border-radius:16px;border:0;padding:0;position:relative;flex:none;cursor:pointer;background:#8a9aab}
+.emsw::after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.emsw.on{background:#1c7069}.emsw.on::after{left:23px}
+.emh{font-size:14px;font-weight:700;margin:18px 0 6px}
+.emn{font-size:13px;color:var(--grey-mid);line-height:1.45;margin:2px 0 6px}
+.emc input.emin{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:12px 14px;font:inherit;font-size:16px;border-radius:12px;border:1px solid #8a9aab;background:#fff;color:#14263d}
+:root[data-theme=dark] .emc input.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .emc input.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}}
+.emres{margin-top:10px}
+.emline{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(128,150,175,.3)}
+.emline>div{flex:1;min-width:0;word-break:break-all}.emline small{display:block;color:var(--grey-mid)}
+.emtg{font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.emtg.ok{background:#d9efe5;color:#1f5c41}.emtg.up{background:#dbeaf6;color:#17496f}.emtg.no{background:#f4dfe1;color:#7d2731}
+.emnone{margin-top:12px}.emnone summary{cursor:pointer;font-weight:600}.emnone span{display:inline-block;font-size:13px;margin:6px 10px 0 0}
+:root[data-theme=dark] .prl{color:#8cc4f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .prl{color:#8cc4f0}}
+
+/* v4.12: email notifications */
+.ntg{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-mid);margin:16px 0 0}
+.nth{font-size:15px;font-weight:700;margin:20px 0 4px;color:#14655e}
+.ntrow{display:flex;gap:12px;align-items:center;border-bottom:1px solid rgba(128,150,175,.3);padding:10px 0}
+.ntrow .grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.ntrow b{display:block;font-weight:600;line-height:1.35}
+.ntrow small{display:block;font-size:12.5px;color:var(--grey-mid);margin-top:2px}
+.ntrow small.warn{color:#8a5a00}
+.ntlater{font-size:12px;font-weight:700;color:var(--grey-mid);border:1px solid #8a9aab;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.ntrow .stadd{padding:6px 0}
+.emc select.emin{display:block;box-sizing:border-box;width:100%;margin-top:8px;padding:12px 14px;font:inherit;font-size:16px;border-radius:12px;border:1px solid #8a9aab;background:#fff;color:#14263d}
+:root[data-theme=dark] .emc select.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}
+:root[data-theme=dark] .nth{color:#7fd8ce}
+:root[data-theme=dark] .ntrow small.warn{color:#f0c674}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .emc select.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}:root:not([data-theme=light]) .nth{color:#7fd8ce}:root:not([data-theme=light]) .ntrow small.warn{color:#f0c674}}
+
+/* v4.09: email in Manage Staff */
+.stmail{font-size:12.5px;color:var(--grey-mid);word-break:break-all;margin-top:2px}
+.stadd{background:none;border:0;padding:6px 0 2px;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;color:#1d5f94}
+:root[data-theme=dark] .stadd{color:#8cc4f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stadd{color:#8cc4f0}}
+.modal input.emin{display:block;box-sizing:border-box;width:100%;padding:12px 14px;font:inherit;font-size:16px;border-radius:12px;border:1px solid #8a9aab;background:#fff;color:#14263d}
+:root[data-theme=dark] .modal input.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modal input.emin{background:#101f33;color:#eef4fb;border-color:#4a6584}}
+.phx,.stsort,.rmi button.phonly{display:none}
+@media (max-width:640px){
+  .stfT .stc{display:none}
+  .stfT{width:100%}
+  .stfT th,.stfT td{padding-left:6px;padding-right:6px}
+  span.phx{display:inline-block}
+  div.phx,.rmi button.phonly{display:block}
+  .stwas{font-size:11.5px}
+  .stx,.stpin{margin-top:4px}
+  .stsort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--grey-mid)}
+  .stfT .chip{font-size:12px;padding-left:8px;padding-right:8px}
+  .stfT .btn.sm{padding-left:10px;padding-right:10px}
+  .stfT .rmn{display:block;margin:6px 0 0;text-align:center}
+  .stfT td:last-child{white-space:normal!important}
+  .stmail{overflow-wrap:anywhere}
+  .stsort button{font:inherit;font-weight:600;background:none;color:inherit;border:1px solid #8a9aab;border-radius:10px;padding:6px 10px;cursor:pointer}
+}
 </style>
 </head>
 <body data-sec="teal">
@@ -1548,7 +1613,7 @@ header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
   <div class="gridbg"></div><div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v4.07</div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v4.12</div></div>
     <span id="conn">...</span>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -1559,7 +1624,7 @@ header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; v4.07</footer>
+<footer class="appfoot">OPS Terminal &middot; v4.12</footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -1577,7 +1642,7 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON);
 
-const APP_VERSION = '4.07';
+const APP_VERSION = '4.12';
 const CFG = {
   divOrder: ['Manager/FO','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG'],
   // Signature blocks used in the reminder email and the PDF report (edit here if the official wording differs)
@@ -2370,6 +2435,7 @@ async function siGo(){
       else if(r1.data.error === 'wrong_code'){ signin.code = ''; signin.msg = { kind: 'error', text: t('err_wrong_code') }; }
       else if(r1.data.error === 'code_expired') signin.msg = { kind: 'error', text: t('err_code_expired') };
       else if(r1.data.error === 'locked') signin.msg = { kind: 'error', text: t('err_locked') };
+      else if(r1.data.error === 'use_email'){ PR.on = true; signin.pin = ''; signin.pin2 = ''; signin.msg = { kind: 'info', text: t('pr_new') }; }
       else signin.msg = { kind: 'error', text: t('err_generic') };
       renderSignin(); return;
     }
@@ -2550,6 +2616,7 @@ async function onAckClick(){
       if(r1.data.error === 'already_set'){ sel.has_pin = true; form.pin = ''; form.pin2 = ''; form.msg = { kind: 'error', text: t('err_already_set') }; }
       else if(r1.data.error === 'wrong_code'){ form.code = ''; form.msg = { kind: 'error', text: t('err_wrong_code') }; }
       else if(r1.data.error === 'code_expired') form.msg = { kind: 'error', text: t('err_code_expired') };
+      else if(r1.data.error === 'use_email'){ PR.on = true; form.msg = { kind: 'info', text: t('pr_new') }; }
       else form.msg = { kind: 'error', text: t('err_generic') };
       renderAckForm(); return;
     }
@@ -2915,7 +2982,7 @@ function viewAdmin(){
   else h += adSuperHTML();
   return h;
 }
-function setAd(k){ adTab = k; render(); if(k === 'super' && isSuper()){ loadSuper().then(render); } if(k === 'operators'){ loadLoa().then(function(){ if(tab === 'admin' && adTab === 'operators') render(); }); } }
+function setAd(k){ adTab = k; if(k === 'staff' && SE.state !== 'loading') SE.state = 'idle'; render(); if(k === 'super' && isSuper()){ loadSuper().then(render); } if(k === 'operators'){ loadLoa().then(function(){ if(tab === 'admin' && adTab === 'operators') render(); }); } }
 
 /* ---------- Reminder script ---------- */
 function remSeg(key, opts){
@@ -3288,14 +3355,15 @@ function sortTh(k, label){ return '<th class="sortable" onclick="setStSort(\'' +
 function staffRows(list, inactive){
   const bOn = batchOnMap();
   return list.map(function(s){
-    return '<tr' + (inactive ? ' style="opacity:.8"' : '') + '><td><b>' + esc(s.name) + '</b>' + leaveChip(s.id) + '</td><td>' + divTag(s.division) + (s.prev_divisions && s.prev_divisions.length ? '<div class="muted" style="font-size:11.5px">was ' + esc(s.prev_divisions.join(', ')) + '</div>' : '') + '</td><td>' + roleChip(s) + '</td>' +
-      '<td>' + (s.head_of ? '<span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '<span class="muted">-</span>') + '</td>' +
-      '<td>' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + '</td>' +
-      '<td>' + pinChip(s) + (s.locked ? ' <span class="chip red">locked</span>' : '') + '</td>' +
-      batchTd(s, bOn) + '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adEditStaff(' + s.id + ')">Edit</button> ' + rmMenu([['Leave', 'adLeave(' + s.id + ')']].concat(s.locked && (isSuper() || !s.is_super) ? [['Unlock', 'adUnlock(' + s.id + ')']] : [], [[s.has_pin ? 'Reset PIN' : 'Issue code', 'adResetPin(' + s.id + ')']], (isSuper() && s.active && !s.is_super && !s.is_ct) ? [[s.is_manager ? 'Remove OPS Manager' : 'Make OPS Manager', 'adSetRole(' + s.id + ",'manager'," + (s.is_manager ? 'false' : 'true') + ')']] : [])) + '</td></tr>';
+    return '<tr' + (inactive ? ' style="opacity:.8"' : '') + '><td><b>' + esc(s.name) + '</b>' + leaveChip(s.id) + stfPhoneName(s) + '</td><td class="stc">' + divTag(s.division) + (s.prev_divisions && s.prev_divisions.length ? '<div class="muted" style="font-size:11.5px">was ' + esc(s.prev_divisions.join(', ')) + '</div>' : '') + '</td><td class="stc">' + roleChip(s) + '</td>' +
+      '<td class="stc">' + (s.head_of ? '<span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '<span class="muted">-</span>') + '</td>' +
+      '<td>' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + stfPhonePin(s) + '</td>' +
+      '<td class="stc">' + pinChip(s) + (s.locked ? ' <span class="chip red">locked</span>' : '') + '</td>' +
+      batchTd(s, bOn) + '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adEditStaff(' + s.id + ')">Edit</button> ' + rmMenu([['Leave', 'adLeave(' + s.id + ')']].concat(s.locked && (isSuper() || !s.is_super) ? [['Unlock', 'adUnlock(' + s.id + ')']] : [], [[s.has_pin ? 'Reset PIN' : 'Issue code', 'adResetPin(' + s.id + ')']], (isSuper() && s.active && !s.is_super && !s.is_ct) ? [[s.is_manager ? 'Remove OPS Manager' : 'Make OPS Manager', 'adSetRole(' + s.id + ",'manager'," + (s.is_manager ? 'false' : 'true') + ')']] : [], (isSuper() && s.active) ? [[bOn[s.id] ? 'Several at once: turn off' : 'Several at once: turn on', 'adBatchSet([' + s.id + '],' + (bOn[s.id] ? 'false' : 'true') + ')', 'phonly']] : [])) + '</td></tr>';
   }).join('');
 }
 function adStaffHTML(){
+  seEnsure();
   const c = comp;
   const divs = c.divisions.map(function(d){ return d.division; });
   admin.staff.forEach(function(x){ if(divs.indexOf(x.division) < 0) divs.push(x.division); });
@@ -3307,25 +3375,27 @@ function adStaffHTML(){
   const exOn = !!(admin.settings && admin.settings.exclude_prev_division);
   h += '<div class="card">' + ch('refresh', 'Division changes') + '<label class="swrow"><input type="checkbox" id="exPrev"' + (exOn ? ' checked' : '') + ' onchange="adSetExclude(this.checked)"><span><b>Exclude previous-division statistics for staff who changed division</b><br>' +
     '<span class="muted">Off (default): a person\'s history stays under the division they belonged to when each bulletin was issued, and counts there. On: bulletins issued before a person\'s latest move are left out, so scores show only the new division. Nothing is deleted either way.</span></span></label></div>';
-  const head0 = '<thead><tr>' + sortTh('name', 'Name') + sortTh('division', 'Division') + sortTh('role', 'Role') + sortTh('head', 'Head of') + '<th>Status</th>' + sortTh('pin', 'PIN') + '<th>Several at once</th><th></th></tr></thead>';
+  const stc = function(h){ return h.replace('class="sortable"', 'class="sortable stc"'); };
+  const head0 = '<thead><tr>' + sortTh('name', 'Name') + stc(sortTh('division', 'Division')) + stc(sortTh('role', 'Role')) + stc(sortTh('head', 'Head of')) + '<th>Status</th>' + stc(sortTh('pin', 'PIN')) + '<th class="stc">Several at once</th><th></th></tr></thead>';
   LR.stf = function(){
     const st = lsGet('stf', ''), q = st.q.toLowerCase();
     const ok = function(x){
       const role = x.is_super ? 'super' : (x.is_ct ? 'ct' : (x.is_manager ? 'manager' : 'staff')), pin = x.locked ? 'locked' : (x.has_pin ? 'set' : (x.code_pending ? 'code' : 'none'));
-      return (!q || x.name.toLowerCase().indexOf(q) >= 0) && (!st.div || x.division === st.div) && (!st.role || role === st.role) && (!st.pin || pin === st.pin);
+      return (!q || x.name.toLowerCase().indexOf(q) >= 0) && (!st.div || x.division === st.div) && (!st.role || role === st.role) && (!st.pin || pin === st.pin) && (!st.mail || !stfMailOn() || (st.mail === 'has') === !!SE.emails[x.id]);
     };
     const act = admin.staff.filter(function(x){ return x.active && ok(x); }).sort(staffCmp), ina = admin.staff.filter(function(x){ return !x.active && ok(x); }).sort(staffCmp);
     const totA = admin.staff.filter(function(x){ return x.active; }).length, totI = admin.staff.length - totA;
     let o = '<div class="card">' + ch('users', 'Staff list (' + act.length + (act.length === totA ? '' : ' of ' + totA) + ' active)') + '' +
-      (act.length ? '<div class="tablewrap"><table>' + head0 + '<tbody>' + staffRows(act, false) + '</tbody></table></div>' : '<div class="hint">No active staff match this filter.</div>') + '</div>';
-    if(ina.length) o += '<div class="card inactcard"><h2 style="color:#a3392f">Inactive staff (' + ina.length + (ina.length === totI ? '' : ' of ' + totI) + ')</h2><p class="muted" style="margin-top:-4px">People who left or are on hold. Their history is kept and stays in the log and statistics.</p><div class="tablewrap"><table>' + head0 + '<tbody>' + staffRows(ina, true) + '</tbody></table></div></div>';
+      (act.length ? '<div class="tablewrap"><table class="stfT">' + head0 + '<tbody>' + staffRows(act, false) + '</tbody></table></div>' : '<div class="hint">No active staff match this filter.</div>') + '</div>';
+    if(ina.length) o += '<div class="card inactcard"><h2 style="color:#a3392f">Inactive staff (' + ina.length + (ina.length === totI ? '' : ' of ' + totI) + ')</h2><p class="muted" style="margin-top:-4px">People who left or are on hold. Their history is kept and stays in the log and statistics.</p><div class="tablewrap"><table class="stfT">' + head0 + '<tbody>' + staffRows(ina, true) + '</tbody></table></div></div>';
     return o;
   };
   const sdivs = []; admin.staff.forEach(function(x){ if(sdivs.indexOf(x.division) < 0) sdivs.push(x.division); }); sdivs.sort(cmpDiv);
   h += '<div class="card">' + ch('users', 'Find staff') + lsBar('stf', { ph: 'Filter by name', filters: [
       { key: 'div', label: 'All divisions', options: sdivs.map(function(d){ return [d, d]; }) },
       { key: 'role', label: 'All roles', options: [['super', 'Super admin'], ['ct', 'CT'], ['manager', 'OPS Manager'], ['staff', 'Staff']] },
-      { key: 'pin', label: 'Any PIN state', options: [['locked', 'Locked'], ['set', 'PIN set'], ['code', 'Code pending'], ['none', 'No PIN']] }] }) + '</div>' + batchSetCardHTML() + '<div id="stf_body">' + LR.stf() + '</div>';
+      { key: 'pin', label: 'Any PIN state', options: [['locked', 'Locked'], ['set', 'PIN set'], ['code', 'Code pending'], ['none', 'No PIN']] }].concat(stfMailOn() ? [{ key: 'mail', label: 'Any email', options: [['none', 'No email'], ['has', 'Has email']] }] : []) }) +
+    '<div class="stsort">Sort: <button type="button" onclick="setStSort(\'division\')">Division</button> <button type="button" onclick="setStSort(\'name\')">Name</button> <button type="button" onclick="setStSort(\'role\')">Role</button> <button type="button" onclick="setStSort(\'pin\')">PIN</button></div></div>' + batchSetCardHTML() + '<div id="stf_body">' + LR.stf() + '</div>';
   return h;
 }
 async function adSetExclude(on){
@@ -3340,18 +3410,22 @@ async function adAddStaff(){
   if(!adminOk(r)) return;
   toast('Person added', 'success'); await reloadAll();
 }
-function adEditStaff(id){
+function adEditStaff(id, focusMail){
   const s = admin.staff.find(function(x){ return x.id === id; }); if(!s) return;
   openModal('<h2>Edit person</h2><label class="lbl" style="margin-top:0">Name</label><input id="esName" type="text" value="' + esc(s.name) + '">' +
     '<label class="lbl">Division</label><input id="esDiv" type="text" value="' + esc(s.division) + '" list="divList"><div class="muted" style="margin-top:4px;font-size:12.5px">If you change the division, past bulletins stay under the old division in the history.</div>' +
     '<label class="lbl">Head of (this person can see the dashboard for that Division)</label><select id="esHead"><option value="">Not a head</option>' + headDivs().map(function(d){ return '<option value="' + esc(d) + '"' + (s.head_of === d ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>' +
-    '<label class="lbl" style="font-weight:500"><input type="checkbox" id="esActive"' + (s.active ? ' checked' : '') + '> Active (untick when the person leaves; their history is kept)</label>' +
+    '<label class="lbl" style="font-weight:500"><input type="checkbox" id="esActive"' + (s.active ? ' checked' : '') + '> Active (untick when the person leaves; their history is kept)</label>' + stfMailField(s) +
     '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="adSaveStaff(' + id + ')">Save</button></div>');
+  if(focusMail && $('esMail')) $('esMail').focus();
 }
 function headDivs(){ const o = []; admin.staff.forEach(function(x){ if(x.active && o.indexOf(x.division) < 0) o.push(x.division); }); return o.sort(cmpDiv); }
 async function adSaveStaff(id){
   const n = val('esName'), d = val('esDiv'), a = $('esActive').checked;
   if(!n || !d){ toast('Name and division are required', 'error'); return; }
+  const mail = $('esMail') ? $('esMail').value.trim().toLowerCase() : null;
+  const mailWas = mail === null ? '' : (SE.emails[id] || '');
+  if(mail && !/^[a-z0-9._%+-]+@caat\.or\.th$/.test(mail)){ toast('Enter a @caat.or.th address', 'error'); return; }
   const r = await rpc('ack_admin_update_staff', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_name: n, p_division: d, p_active: a });
   if(!adminOk(r)) return;
   const old = admin.staff.find(function(x){ return x.id === id; });
@@ -3360,7 +3434,13 @@ async function adSaveStaff(id){
     const r2 = await rpc('ack_admin_set_head', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_head_of: hv });
     if(!adminOk(r2)) return;
   }
-  closeModal(); toast('Saved', 'success'); await reloadAll();
+  let mailFail = false;
+  if(mail !== null && mail !== mailWas){
+    const r3 = await rpc('ack_staff_email_set', Object.assign(emAuth(), { p_id: id, p_email: mail }));
+    mailFail = !!(r3.error || !r3.data || !r3.data.ok);
+    if(!mailFail){ if(mail) SE.emails[id] = mail; else delete SE.emails[id]; EM.state = 'idle'; }
+  }
+  closeModal(); toast(mailFail ? 'Saved, but the email was not saved. Try again.' : 'Saved', mailFail ? 'error' : 'success'); await reloadAll();
 }
 async function adUnlock(id){
   const s = admin.staff.find(function(x){ return x.id === id; }); if(!s) return;
@@ -5159,7 +5239,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "4.07", "date": "5 Dec 2026", "items": ["Light mode: My bulletin status is light teal again, with gradients and shading on the card, button and calendar tiles. Dark mode is unchanged."]}, {"v": "4.06", "date": "5 Dec 2026", "items": ["New design for My bulletin status on the Terminal page: one tear-off calendar card per bulletin, showing the due date, title and days left. It replaces the flip-tile board.", "Pending bulletins use blue, turquoise and green in turn. Overdue bulletins are muted red.", "Bulletin numbers on this board read OPS Bulletin instead of OPSM.", "All caught up, Nothing for you yet and loading have matching new designs. Light mode uses a pale board."]}, {"v": "4.05", "date": "5 Dec 2026", "items": ["Signing out in one tab now signs out every other tab of the app in the same browser within a second. The other tabs show: You signed out in another tab.", "If a different person signs in on the same browser, tabs still signed in as the previous person sign out instead of staying open under the old name.", "A tab that is signed out can no longer save the old sign-in again.", "Phones, other computers and other browsers are not affected; each keeps its own sign-in."]}, {"v": "4.04", "date": "5 Dec 2026", "items": ["Quality check fixes before deployment.", "An empty reply from the server no longer signs the person out (LOA, Acting calendar, Head of Division and admin data). The page shows a load error instead and the next refresh tries again.", "Head of Division dashboard: an incomplete reply shows Try again instead of a blank page.", "Super Admin, Acting OPS Managers list: no longer stops if a name is missing.", "Top bar fits small phones (320 to 430 wide) without the buttons covering the title. Account and Refresh buttons now match the other buttons on desktop.", "Idle warning: a tap on the warning no longer falls through to the page behind it, and the app scrolling by itself no longer counts as use."]}, {"v": "4.03", "date": "5 Dec 2026", "items": ["Idle warning: if a form has typed text (or a pop-up is open) and the app has not been used for 28 minutes, a warning with a 2-minute countdown appears. Stay signed in resets the 30-minute timer; any other tap does the same.", "With nothing typed there is no warning; the 30-minute idle sign-out works as in 4.02.", "The warning cannot appear while the phone is locked or the app is in the background."]}, {"v": "4.02", "date": "5 Dec 2026", "items": ["Automatic refresh every 2 minutes for everyone who is signed in, on every page, while the app is on screen.", "Automatic sign-out after 30 minutes without use (no tap, click, key or scroll). The sign-in screen explains why. Reopening the app after 30 minutes also needs a new sign-in.", "The 3-hour limit from sign-in stays. Whichever comes first signs the person out.", "The Refresh button with its 1-minute wait, the refresh on return and the Acting calendar check before saving stay as in 4.01."]}, {"v": "4.01", "date": "5 Dec 2026", "items": ["Refresh: staff no longer refresh every 2 minutes. The app refreshes when it is opened or brought back to the screen (if the data is more than 1 minute old).", "Division heads, CT Admins and Super Admin: automatic refresh every 5 minutes while a dashboard page (Overview, Team, Admin) is open.", "New Refresh button in the top bar for everyone signed in, with a 1-minute wait between taps. Pull down to refresh and the Updated button share the same wait.", "Acting OPS Manager calendar: the calendar is reloaded just before a save, so the replace warning uses the latest assignments.", "The 3-hour sign-out check stays and uses no server calls."]}, {"v": "4.00", "date": "5 Dec 2026", "items": ["Terminal runway: every visit now starts with a night or clear night take-off (picked at random). The scenes then rotate as before, changing every 4 take-offs."]}, {"v": "3.99", "date": "5 Dec 2026", "items": ["Terminal runway: a more realistic scene. The aircraft has rounded shading, a shine line, a detailed engine with fan and spinner, a red anti-collision beacon and heat shimmer behind the engine on the take-off roll, with a soft shadow. The airport has distant hills and haze, a shaded terminal with glass and a jet bridge, a shaded tower, and runway markings and tyre marks.", "Light mode: the letter tiles on My bulletin status are raised deep teal tiles with white letters."]}, {"v": "3.98", "date": "5 Dec 2026", "items": ["Light mode: the Gates sign board, the occasion banner and the rolling text share one slate tone, a little lighter than in dark mode, so they still read as airport signs. The chosen text colour is shown slightly brighter on it.", "Light mode: the month picker on the Acting OPS Manager calendar is readable again, and the letter tiles on My bulletin status are clearer.", "Terminal: the rolling text sits directly under My bulletin status again, above the Acting Manager card.", "The app no longer stops at sign-in if the server sends back an empty answer."]}, {"v": "3.97", "date": "5 Dec 2026", "items": ["Light mode: the Terminal cards are now light too. The welcome and Acting Manager cards are sky blue, the My bulletin status board is soft teal, with gentle gradients, soft shadows and a slight tilt. Dark mode is unchanged."]}, {"v": "3.96", "date": "5 Dec 2026", "items": ["Live refresh now runs every 2 minutes (was 5). It still refreshes at once when you come back to the app."]}, {"v": "3.95", "date": "5 Dec 2026", "items": ["Live refresh now runs every 5 minutes (was 90 seconds). It still refreshes at once when you come back to the app."]}, {"v": "3.94", "date": "5 Dec 2026", "items": ["Live refresh now runs every 90 seconds (was 40). It still refreshes at once when you come back to the app."]}, {"v": "3.93", "date": "5 Dec 2026", "items": ["Sign-in: everyone, including CT and Super Admin, now stays signed in for 3 hours at most (was 24 hours after the last visit). Using the app does not extend it. After 3 hours you are signed out and sign in again with your PIN."]}, {"v": "3.92", "date": "5 Dec 2026", "items": ["Terminal: the rolling text under My bulletin status now starts with Good morning, Good afternoon or Good evening and your first name, then one of 8 friendly phrases picked at random each time you sign in. The usual status message follows."]}, {"v": "3.91", "date": "29 Nov 2026", "items": ["Terminal runway: the tap-to-request-clearance step and the captain's call are removed. Each aircraft holds briefly and takes off by itself again, as before."]}, {"v": "3.90", "date": "28 Nov 2026", "items": ["Terminal runway: each aircraft now waits 10 seconds (was 6) for a tap before the clearance call is made automatically."]}, {"v": "3.89", "date": "28 Nov 2026", "items": ["Terminal: a separate Acting Manager card with the Monday to Sunday tiles now sits under My bulletin status. The week strip is no longer in the welcome card.", "Terminal runway: tap the waiting aircraft to request take-off clearance. The captain calls out the clearance in a speech bubble and the aircraft then takes off. Every active staff member gets a turn as the call sign (first name and 3 digits) before anyone repeats. If nobody taps, the call is made automatically after a few seconds.", "Terminal runway: yellow runway signs along the grass (2 on a phone, 3 on a wide screen)."]}, {"v": "3.88", "date": "28 Nov 2026", "items": ["Terminal runway: floodlight poles removed; night scenes are now lit by runway centreline lights, PAPI lights, a green threshold bar and a red end bar", "Terminal runway: the clear night scene now appears 40% of the time"]}, {"v": "3.87", "date": "28 Nov 2026", "items": ["Terminal runway: a fifth scene, a clear night with a glowing runway, taxiway lights, lit terminal, tower beacon, apron floodlights and a moon. Dusk and night now glow in the same way.","Terminal runway: the green wingtip light now blinks in every scene."]},{"v": "3.86", "date": "28 Nov 2026", "items": ["Terminal runway: four new aircraft colours join the take-offs (red, purple, yellow and blue, each with white). Each take-off picks a different colour."]},{"v": "3.85", "date": "28 Nov 2026", "items": ["Occasion banner: the text can now run to as many lines as it needs, up to 240 characters per message (SQL update 13).", "Saturday and Sunday show in a lighter, greyer tone in the acting calendar, the week strip on the welcome card, and the day-of-week chart."]},{"v": "3.83", "date": "28 Nov 2026", "items": ["You now stay signed in on your device for longer after you leave the app."]},{"v": "3.81", "date": "28 Nov 2026", "items": ["Terminal: the LOA reservations pill on the welcome card is always shown, also when you have none (it then reads 0)."]},{"v": "3.80", "date": "28 Nov 2026", "items": ["One name picker everywhere in Settings: type to narrow the list or tap the arrow to see everyone, and a clear button resets the field. It replaces the long drop-downs in Super admins, CT access, OPS Managers, GO and Set acknowledgment time, and the search list in Acting OPS Managers."]},{"v": "3.79", "date": "28 Nov 2026", "items": ["Occasion banner: the text is white on every animation and can run to 2 lines. In Super Admin the preview now sits directly under the Animation field."]},{"v": "3.78", "date": "28 Nov 2026", "items": ["PINs can no longer be viewed by anyone, including Super Admins. The Data Pins list is gone and the backup no longer contains PINs (SQL update 12). People still set and change their own PIN, and CT and Super Admins can still reset a PIN or issue a one-time code under the same rules."]},{"v": "3.77", "date": "28 Nov 2026", "items": ["Gate text colour: click the dot to open the colours on every device (press and hold is gone). Instruction text removed or shortened across the app.","Super Admin: black headers with a smooth gradient so the page is easy to tell apart. The Acting OPS Managers list now sits directly under OPS Managers. The audit log and the change log are collapsed until opened.","Terminal: when you have no bulletins yet, the board shows one tidy line on a phone."]},{"v": "3.76", "date": "28 Nov 2026", "items": ["Terminal: a new navy welcome card with a Monday to Sunday week strip showing who acts as OPS Manager each day, one acting line, a link to the calendar and status pills. The separate Acting OPS Manager widget below the gates is gone.","Terminal: the event banner now sits right under the runway animation.","Gate text colour: one dot. Click it on a computer, or press and hold it on a phone, then pick a colour. The colour of the whole Terminal page follows.","Login: after the first sign-in the screen offers Sign in as your name. Not you? opens a search by name or initials with division buttons.","Super Admin: a list of the people who may be Acting OPS Manager (SQL update 11). The calendar only offers those names.","Super Admin: Acknowledge several at once is now a switch on each row of the staff list. Only the Super Admin can change it.","Super Admin: the health check shows a short summary and its details can be hidden. The backup includes the new list automatically."]},{"v": "3.75", "date": "27 Nov 2026", "items": ["Terminal: a My day card (bulletins due, when you are acting, LOA reservations you hold) and a last-updated time. Pull down on a phone to refresh.","Shortcut links (Terminal, Acknowledge, Acting OPS Manager, LOA) that can be added to the phone home screen.","Acting OPS Manager: hand-over notes on acting days (needs SQL update 10).","Sign board: occasion banner with 8 animations, set by Super Admin (needs SQL update 10).","Super Admin: audit log filters and Excel download, health check, and a universal backup (JSON and Excel)."]}, {"v": "3.74", "date": "27 Nov 2026", "items": ["Acting OPS Manager page: the \"Someone else...\" button is now \"Assign Acting OPS Manager\"."]}, {"v": "3.73", "date": "27 Nov 2026", "items": ["The red for the Gate text colour is now a true red instead of a pink-looking red. If you had picked the old red, it switches to the new one automatically.", "Dark mode is now the default for everyone who has not chosen a theme yet. The sun/moon button still switches to light, and your choice is remembered on that device."]}, {"v": "3.72", "date": "27 Nov 2026", "items": ["New page: Acting OPS Manager (a new gate on the Terminal). A calendar shows this month and the next 12 months, with each person who acts on behalf of the OPS Manager in their own colour. Everyone signed in can look at it.", "New group: GO. Members of GO (and Super Admins) can edit the calendar: tap days to select them (on a computer you can also drag across days or hold Shift to select a range), then choose who is acting. A Super Admin gives or removes GO under Settings (Super Admin).", "Terminal: a new box under the Gates shows who is acting for the next 7 days. Tap it to open the calendar.", "Terminal: the Text colour drop-down is now a row of small dots. Move the mouse over a dot and it grows while the sign board below shows that colour at once. Click or tap to keep it.", "Dark mode: the main buttons (for example Reserve, Add, Save) are now a darker blue so the white text is easier to read.", "Needs SQL update 9 (ops_bulletin_9_update.sql) in Supabase before the new page works."]}, {"v": "3.71", "date": "27 Nov 2026", "items": ["LOA Reservation: the list is now A to Z with a letter header (and count) for each letter. Applicants sit under their own letter.", "New letter strip. On a phone it floats above the tab bar: press a letter, slide your finger left or right (a magnifying bubble follows) and let go to jump. On desktop it sits at the top, the letters magnify under the mouse, and a click jumps.", "Layout: 3 operators per row on desktop, 2 per row on phones and tablets, so more fit on screen.", "The filters and the search hide empty letters and dim them in the strip."]}, {"v": "3.70", "date": "26 Nov 2026", "items": ["LOA Reservation: the Reserve button is now a compact button at the right of each card instead of full width.", "Gate positions: tiles are laid out so tool names no longer break in the middle of a word on phones.", "Small colour fixes for grey text on the new screens."]}, {"v": "3.69", "date": "26 Nov 2026", "items": ["LOA Reservation: a new tool on the Terminal. Any signed-in member can reserve an air operator's LOA with a tentative issue date and optional remarks. Only the person who reserved it, CT or a Super Admin can edit or clear it.", "A reservation stays until it is cleared. After the tentative date it shows Past issue date. CT and Super Admin can open the full reservation history.", "Settings (CT): a new Air operators list holds the 26 AOC holders and 3 applicants. Add, edit or hide an operator. Hidden operators are not shown to staff. An operator with reservation history cannot be deleted.", "Settings (Super Admin): new Gate positions grid. Press and hold a tool (or drag with a mouse) and drop it on another gate. If the gate is taken you are asked before the two tools swap, and an Undo button appears for 10 seconds. Tap a tool to choose its gate from a list instead.", "Acknowledge can now be moved too, with a warning first.", "Needs SQL update 8 (ops_bulletin_8_update.sql) in Supabase before the new screens work."]}, {"v": "3.68", "date": "26 Nov 2026", "items": ["Bulletins: when adding or editing a bulletin, a new \"Reset to standard deadline\" link under the deadline date brings the date back to today plus the standard number of days."]}, {"v": "3.67", "date": "25 Nov 2026", "items": ["The main colour of the app is now blue (header, Acknowledge section, buttons, chips and charts). Green stays for completed items, the Team and Manage Bulletins sections, the Terminal board and some accents.", "Terminal gates: the panel colour choice is removed (the panels are navy). The text colour choice is now a small drop-down menu.", "Terminal gates: the six flip tiles now sit after the gates.", "Terminal gates: a very long gate name or description now wraps inside its row instead of making the page scroll sideways.", "Terminal: on tablets and narrow computer windows the bulletin board now uses the compact layout, so the page no longer scrolls sideways."]}, {"v": "3.66", "date": "25 Nov 2026", "items": ["Terminal: the gates are now an airport sign board. A wayfinding sign at the top flips to the next sign each time you tap it, six flip tiles sit under it, and the gates are grouped by letter on dark panels. The gates still come from the Super Admin settings (letters A to D, up to 25 for each letter).", "The signs cover 39 airport signs with a pictogram and an arrow (departures, arrivals, immigration with an officer pictogram, customs, baggage claim, taxi and more), shown in English and Thai.", "Text colour and panel colour can be changed on the Terminal page. The choice is saved on the device you use.", "No SQL update is needed for this version."]}, {"v": "3.65", "date": "24 Nov 2026", "items": ["Terminal: the \"Opens in a new tab\" note is removed from the gate cards. Gates that lead to another site still open in a new tab."]}, {"v": "3.64", "date": "24 Nov 2026", "items": ["Gates are no longer built into the app. A Super Admin adds, edits and removes them on the Super Admin page (Gates): up to 25 for each letter A to D, each with a name, an address and an optional short description in English and Thai. Gate A1 (Bulletin Acknowledgement) stays built in. The gates that were built in (A2, B1, C1, C2, D1) are copied in as the starting list. Needs SQL update 7."]}, {"v": "3.63", "date": "24 Nov 2026", "items": ["Sign-in: the Sign in button turns green once the PIN is filled in.", "Sign-in: leaving the app (for another app, a gate, or the phone lock screen) and coming back within 60 minutes keeps you signed in. After 60 minutes you sign in again. Sign out clears it at once."]}, {"v": "3.62", "date": "24 Nov 2026", "items": ["Terminal: new gate D1 (Airport Defense)."]}, {"v": "3.61", "date": "24 Nov 2026", "items": ["Terminal: the AOC Fee Calculator and OPS NC Calculator gates now open at the new web address (opsterminal.github.io)."]}, {"v": "3.60", "date": "24 Nov 2026", "items": ["Terminal banner: the extra sun or moon in the upper sky is removed, so only the one in the runway scene remains."]}, {"v": "3.59", "date": "24 Nov 2026", "items": ["Sign-in: the PIN is now described as the PIN for the OPS Terminal app (it no longer says it is used for every bulletin).", "Sign-in: the 'First time here?' message now has a light blue background with dark blue text, and a dark red notice that the app is for internal use only and the app and PIN must not be shared outside the organization. Returning users see the same notice in dark grey under the Sign in button.", "Terminal: new gates C1 (OPS Gateway) and C2 (CAAT Website).", "Seeing every division in My Team is now for Super Admin only, and that bar is labelled Head of CT View. OPS Manager no longer has the division picker."]}, {"v": "3.58", "date": "23 Nov 2026", "items": ["Terminal runway: the blinking white strobe on the tail fin is removed. At dusk and night every aircraft now has a tail logo light that washes the fin (brightest at the base, fading toward the top), with a small lamp at the tailplane. The green wingtip light stays."]}, {"v": "3.57", "date": "23 Nov 2026", "items": ["Terminal runway: every aircraft now shows a blinking white strobe on the tail fin and a steady green light on the right wingtip, in all four skies.", "Terminal runway: the control tower is now thicker and 1.5 times bigger, with a lit cab window."]}, {"v": "3.56", "date": "23 Nov 2026", "items": ["Terminal: the runway is now a side view of a twin-engine airliner. Four different aircraft liveries take off one after another (taxi in, standby for clearance, takeoff roll, rotate, lift-off, climb). The runway scene changes through dawn, day, dusk and night every four takeoffs, and the order of the four aircraft is shuffled each time."]}, {"v": "3.55", "date": "23 Nov 2026", "items": ["New role: OPS Manager (view only). Can open Settings (CT) and Detailed (CT); everything that cannot be edited is greyed out; no Super Admin access. A Super Admin gives or removes it (Super Admin page or Staff list). Needs SQL update 6.", "My Team: an OPS Manager View picker lets an OPS Manager or Super Admin choose which division to see.", "Search: the bottom sheet can now be swiped down, tapped outside, or closed with its handle.", "Terminal: gate tiles are flat navy with a turquoise bar (no shine).", "Terminal: the hero sky follows Bangkok time (dawn, day, dusk, night) with twinkling stars and shooting stars after dark."]}, {"v": "3.54", "date": "23 Nov 2026", "items": ["Live refresh now runs every 40 seconds (was 20)."]}, {"v": "3.53", "date": "23 Nov 2026", "items": ["One simple sign-in card titled OPS Terminal (Name, PIN, Sign in). Page titles are one word.", "My Team now sits inside Overview (General | Detailed | My team). Sign out and Change PIN are in the header name button.", "Medium font weight and darker grey text.", "Leaner Terminal and Acknowledge pages: fewer repeated buttons and lines."]}, {"v": "3.52", "date": "23 Nov 2026", "items": ["Terminal board: the empty message is no longer cut off (it now reads NO BULLETINS FOR YOU YET over two lines).", "Terminal board: bulletin codes with a revision (for example OPSM 11/25 R12) and long day counts (for example -99+ DAYS) now fit in full.", "Terminal board: a title that is too long for the board ends with a dot instead of being cut mid-word."]}, {"v": "3.51", "date": "23 Nov 2026", "items": ["Version numbers now count in smaller steps (3.51, 3.52, 3.53 ...) so every revision is easy to tell apart."]}, {"v": "3.5", "date": "23 Nov 2026", "items": ["PIN list on the Super Admin page is now a quiet link, shown as (Data Controls | Data Pins) at the bottom."]}, {"v": "3.4", "date": "23 Nov 2026", "items": ["Light / dark mode button added in the header. The choice is remembered on that device.", "Runway aircraft outline is now white.", "Terminal board shows bulletin codes as OPSM (for example OPSM 05/26).", "Default deadline (number of days) can now be set by a Super Admin under Settings > Super Admin. Default stays 7 days. Needs SQL update 5.", "Year filter now allows several years at once, or all years, on every page that shows dashboards and charts."]}, {"v": "3.3", "date": "23 Nov 2026", "items": ["Runway aircraft redrawn as a smooth outline jet, with wingtip, strobe, beacon, wing and landing lights kept."]}, {"v": "3.2", "date": "23 Nov 2026", "items": ["Runway aircraft made 30% smaller."]}, {"v": "3.1", "date": "23 Nov 2026", "items": ["OPS Terminal is now the first page on open, on phone and desktop. Links to a specific bulletin still open that bulletin.", "My bulletin status lists every open bulletin (up to 10) with days left. Click a row to acknowledge it. More than 10 shows a \"more\" note and the Open my bulletins button.", "Departures board removed. The Gates cards stay.", "Gate letters and numbers glow with a shine effect.", "Signed-in name and last-name initial shown under the date in the top banner.", "New runway scene with a detailed aircraft, runway lights, wing and aircraft lights.", "Version label now counts each revision automatically. Change log added to this page."]}, {"v": "3.0", "date": "Nov 2026", "items": ["Renamed to OPS Terminal with a new logo. File name is ops_terminal.html.", "OPS Terminal page opens only after PIN sign-in.", "New tab order: Terminal, Acknowledge, Overview, My Team, Settings.", "Quality-check fixes (SQL update 4): bulletin deletion is Super Admin only and written to the audit log; links must start with https; superseded bulletins no longer count in totals.", "Live demo page with sample data."]}];
+const CHANGELOG = [{"v": "4.12", "date": "5 Dec 2026", "items": ["Email notifications now go to staff with CT access and Super Admins, with one list of additional recipients (needs the new SQL update 17).", "Each notification has only an on/off switch."]}, {"v": "4.11", "date": "5 Dec 2026", "items": ["Super Admin: email notification settings, with recipients chosen for each notification (needs SQL update 17).", "First emails: new bulletin, all assigned staff acknowledged, PIN locked, and staff list changes.", "Test buttons for the CT Team and OPS Heads group addresses."]}, {"v": "4.10", "date": "5 Dec 2026", "items": ["Manage Staff: CT admins and OPS Managers see staff emails (needs SQL update 16).", "CT admins can add, change or remove emails, except for Super Admins. OPS Managers view only.", "Audit log shows whose email was added, changed or removed."]}, {"v": "4.09", "date": "5 Dec 2026", "items": ["Manage Staff: Super Admin sees each person's email under the name and can add, change or remove it with Edit. New email filter.", "Manage Staff on phones: shorter list with name, email, status, PIN and actions.", "Super Admin: PIN email sign-up keeps the switch, test and paste-a-list."]}, {"v": "4.08", "date": "5 Dec 2026", "items": ["Forgot PIN or new user? A one-time code by email, then choose a PIN (needs SQL updates 14 and 15 and the updated Google script).", "Super Admin: PIN email sign-up section with switch (off at first), test, staff emails and paste-a-list."]}, {"v": "4.07", "date": "5 Dec 2026", "items": ["Light mode: My bulletin status is light teal again, with gradients and shading on the card, button and calendar tiles. Dark mode is unchanged."]}, {"v": "4.06", "date": "5 Dec 2026", "items": ["New design for My bulletin status on the Terminal page: one tear-off calendar card per bulletin, showing the due date, title and days left. It replaces the flip-tile board.", "Pending bulletins use blue, turquoise and green in turn. Overdue bulletins are muted red.", "Bulletin numbers on this board read OPS Bulletin instead of OPSM.", "All caught up, Nothing for you yet and loading have matching new designs. Light mode uses a pale board."]}, {"v": "4.05", "date": "5 Dec 2026", "items": ["Signing out in one tab now signs out every other tab of the app in the same browser within a second. The other tabs show: You signed out in another tab.", "If a different person signs in on the same browser, tabs still signed in as the previous person sign out instead of staying open under the old name.", "A tab that is signed out can no longer save the old sign-in again.", "Phones, other computers and other browsers are not affected; each keeps its own sign-in."]}, {"v": "4.04", "date": "5 Dec 2026", "items": ["Quality check fixes before deployment.", "An empty reply from the server no longer signs the person out (LOA, Acting calendar, Head of Division and admin data). The page shows a load error instead and the next refresh tries again.", "Head of Division dashboard: an incomplete reply shows Try again instead of a blank page.", "Super Admin, Acting OPS Managers list: no longer stops if a name is missing.", "Top bar fits small phones (320 to 430 wide) without the buttons covering the title. Account and Refresh buttons now match the other buttons on desktop.", "Idle warning: a tap on the warning no longer falls through to the page behind it, and the app scrolling by itself no longer counts as use."]}, {"v": "4.03", "date": "5 Dec 2026", "items": ["Idle warning: if a form has typed text (or a pop-up is open) and the app has not been used for 28 minutes, a warning with a 2-minute countdown appears. Stay signed in resets the 30-minute timer; any other tap does the same.", "With nothing typed there is no warning; the 30-minute idle sign-out works as in 4.02.", "The warning cannot appear while the phone is locked or the app is in the background."]}, {"v": "4.02", "date": "5 Dec 2026", "items": ["Automatic refresh every 2 minutes for everyone who is signed in, on every page, while the app is on screen.", "Automatic sign-out after 30 minutes without use (no tap, click, key or scroll). The sign-in screen explains why. Reopening the app after 30 minutes also needs a new sign-in.", "The 3-hour limit from sign-in stays. Whichever comes first signs the person out.", "The Refresh button with its 1-minute wait, the refresh on return and the Acting calendar check before saving stay as in 4.01."]}, {"v": "4.01", "date": "5 Dec 2026", "items": ["Refresh: staff no longer refresh every 2 minutes. The app refreshes when it is opened or brought back to the screen (if the data is more than 1 minute old).", "Division heads, CT Admins and Super Admin: automatic refresh every 5 minutes while a dashboard page (Overview, Team, Admin) is open.", "New Refresh button in the top bar for everyone signed in, with a 1-minute wait between taps. Pull down to refresh and the Updated button share the same wait.", "Acting OPS Manager calendar: the calendar is reloaded just before a save, so the replace warning uses the latest assignments.", "The 3-hour sign-out check stays and uses no server calls."]}, {"v": "4.00", "date": "5 Dec 2026", "items": ["Terminal runway: every visit now starts with a night or clear night take-off (picked at random). The scenes then rotate as before, changing every 4 take-offs."]}, {"v": "3.99", "date": "5 Dec 2026", "items": ["Terminal runway: a more realistic scene. The aircraft has rounded shading, a shine line, a detailed engine with fan and spinner, a red anti-collision beacon and heat shimmer behind the engine on the take-off roll, with a soft shadow. The airport has distant hills and haze, a shaded terminal with glass and a jet bridge, a shaded tower, and runway markings and tyre marks.", "Light mode: the letter tiles on My bulletin status are raised deep teal tiles with white letters."]}, {"v": "3.98", "date": "5 Dec 2026", "items": ["Light mode: the Gates sign board, the occasion banner and the rolling text share one slate tone, a little lighter than in dark mode, so they still read as airport signs. The chosen text colour is shown slightly brighter on it.", "Light mode: the month picker on the Acting OPS Manager calendar is readable again, and the letter tiles on My bulletin status are clearer.", "Terminal: the rolling text sits directly under My bulletin status again, above the Acting Manager card.", "The app no longer stops at sign-in if the server sends back an empty answer."]}, {"v": "3.97", "date": "5 Dec 2026", "items": ["Light mode: the Terminal cards are now light too. The welcome and Acting Manager cards are sky blue, the My bulletin status board is soft teal, with gentle gradients, soft shadows and a slight tilt. Dark mode is unchanged."]}, {"v": "3.96", "date": "5 Dec 2026", "items": ["Live refresh now runs every 2 minutes (was 5). It still refreshes at once when you come back to the app."]}, {"v": "3.95", "date": "5 Dec 2026", "items": ["Live refresh now runs every 5 minutes (was 90 seconds). It still refreshes at once when you come back to the app."]}, {"v": "3.94", "date": "5 Dec 2026", "items": ["Live refresh now runs every 90 seconds (was 40). It still refreshes at once when you come back to the app."]}, {"v": "3.93", "date": "5 Dec 2026", "items": ["Sign-in: everyone, including CT and Super Admin, now stays signed in for 3 hours at most (was 24 hours after the last visit). Using the app does not extend it. After 3 hours you are signed out and sign in again with your PIN."]}, {"v": "3.92", "date": "5 Dec 2026", "items": ["Terminal: the rolling text under My bulletin status now starts with Good morning, Good afternoon or Good evening and your first name, then one of 8 friendly phrases picked at random each time you sign in. The usual status message follows."]}, {"v": "3.91", "date": "29 Nov 2026", "items": ["Terminal runway: the tap-to-request-clearance step and the captain's call are removed. Each aircraft holds briefly and takes off by itself again, as before."]}, {"v": "3.90", "date": "28 Nov 2026", "items": ["Terminal runway: each aircraft now waits 10 seconds (was 6) for a tap before the clearance call is made automatically."]}, {"v": "3.89", "date": "28 Nov 2026", "items": ["Terminal: a separate Acting Manager card with the Monday to Sunday tiles now sits under My bulletin status. The week strip is no longer in the welcome card.", "Terminal runway: tap the waiting aircraft to request take-off clearance. The captain calls out the clearance in a speech bubble and the aircraft then takes off. Every active staff member gets a turn as the call sign (first name and 3 digits) before anyone repeats. If nobody taps, the call is made automatically after a few seconds.", "Terminal runway: yellow runway signs along the grass (2 on a phone, 3 on a wide screen)."]}, {"v": "3.88", "date": "28 Nov 2026", "items": ["Terminal runway: floodlight poles removed; night scenes are now lit by runway centreline lights, PAPI lights, a green threshold bar and a red end bar", "Terminal runway: the clear night scene now appears 40% of the time"]}, {"v": "3.87", "date": "28 Nov 2026", "items": ["Terminal runway: a fifth scene, a clear night with a glowing runway, taxiway lights, lit terminal, tower beacon, apron floodlights and a moon. Dusk and night now glow in the same way.","Terminal runway: the green wingtip light now blinks in every scene."]},{"v": "3.86", "date": "28 Nov 2026", "items": ["Terminal runway: four new aircraft colours join the take-offs (red, purple, yellow and blue, each with white). Each take-off picks a different colour."]},{"v": "3.85", "date": "28 Nov 2026", "items": ["Occasion banner: the text can now run to as many lines as it needs, up to 240 characters per message (SQL update 13).", "Saturday and Sunday show in a lighter, greyer tone in the acting calendar, the week strip on the welcome card, and the day-of-week chart."]},{"v": "3.83", "date": "28 Nov 2026", "items": ["You now stay signed in on your device for longer after you leave the app."]},{"v": "3.81", "date": "28 Nov 2026", "items": ["Terminal: the LOA reservations pill on the welcome card is always shown, also when you have none (it then reads 0)."]},{"v": "3.80", "date": "28 Nov 2026", "items": ["One name picker everywhere in Settings: type to narrow the list or tap the arrow to see everyone, and a clear button resets the field. It replaces the long drop-downs in Super admins, CT access, OPS Managers, GO and Set acknowledgment time, and the search list in Acting OPS Managers."]},{"v": "3.79", "date": "28 Nov 2026", "items": ["Occasion banner: the text is white on every animation and can run to 2 lines. In Super Admin the preview now sits directly under the Animation field."]},{"v": "3.78", "date": "28 Nov 2026", "items": ["PINs can no longer be viewed by anyone, including Super Admins. The Data Pins list is gone and the backup no longer contains PINs (SQL update 12). People still set and change their own PIN, and CT and Super Admins can still reset a PIN or issue a one-time code under the same rules."]},{"v": "3.77", "date": "28 Nov 2026", "items": ["Gate text colour: click the dot to open the colours on every device (press and hold is gone). Instruction text removed or shortened across the app.","Super Admin: black headers with a smooth gradient so the page is easy to tell apart. The Acting OPS Managers list now sits directly under OPS Managers. The audit log and the change log are collapsed until opened.","Terminal: when you have no bulletins yet, the board shows one tidy line on a phone."]},{"v": "3.76", "date": "28 Nov 2026", "items": ["Terminal: a new navy welcome card with a Monday to Sunday week strip showing who acts as OPS Manager each day, one acting line, a link to the calendar and status pills. The separate Acting OPS Manager widget below the gates is gone.","Terminal: the event banner now sits right under the runway animation.","Gate text colour: one dot. Click it on a computer, or press and hold it on a phone, then pick a colour. The colour of the whole Terminal page follows.","Login: after the first sign-in the screen offers Sign in as your name. Not you? opens a search by name or initials with division buttons.","Super Admin: a list of the people who may be Acting OPS Manager (SQL update 11). The calendar only offers those names.","Super Admin: Acknowledge several at once is now a switch on each row of the staff list. Only the Super Admin can change it.","Super Admin: the health check shows a short summary and its details can be hidden. The backup includes the new list automatically."]},{"v": "3.75", "date": "27 Nov 2026", "items": ["Terminal: a My day card (bulletins due, when you are acting, LOA reservations you hold) and a last-updated time. Pull down on a phone to refresh.","Shortcut links (Terminal, Acknowledge, Acting OPS Manager, LOA) that can be added to the phone home screen.","Acting OPS Manager: hand-over notes on acting days (needs SQL update 10).","Sign board: occasion banner with 8 animations, set by Super Admin (needs SQL update 10).","Super Admin: audit log filters and Excel download, health check, and a universal backup (JSON and Excel)."]}, {"v": "3.74", "date": "27 Nov 2026", "items": ["Acting OPS Manager page: the \"Someone else...\" button is now \"Assign Acting OPS Manager\"."]}, {"v": "3.73", "date": "27 Nov 2026", "items": ["The red for the Gate text colour is now a true red instead of a pink-looking red. If you had picked the old red, it switches to the new one automatically.", "Dark mode is now the default for everyone who has not chosen a theme yet. The sun/moon button still switches to light, and your choice is remembered on that device."]}, {"v": "3.72", "date": "27 Nov 2026", "items": ["New page: Acting OPS Manager (a new gate on the Terminal). A calendar shows this month and the next 12 months, with each person who acts on behalf of the OPS Manager in their own colour. Everyone signed in can look at it.", "New group: GO. Members of GO (and Super Admins) can edit the calendar: tap days to select them (on a computer you can also drag across days or hold Shift to select a range), then choose who is acting. A Super Admin gives or removes GO under Settings (Super Admin).", "Terminal: a new box under the Gates shows who is acting for the next 7 days. Tap it to open the calendar.", "Terminal: the Text colour drop-down is now a row of small dots. Move the mouse over a dot and it grows while the sign board below shows that colour at once. Click or tap to keep it.", "Dark mode: the main buttons (for example Reserve, Add, Save) are now a darker blue so the white text is easier to read.", "Needs SQL update 9 (ops_bulletin_9_update.sql) in Supabase before the new page works."]}, {"v": "3.71", "date": "27 Nov 2026", "items": ["LOA Reservation: the list is now A to Z with a letter header (and count) for each letter. Applicants sit under their own letter.", "New letter strip. On a phone it floats above the tab bar: press a letter, slide your finger left or right (a magnifying bubble follows) and let go to jump. On desktop it sits at the top, the letters magnify under the mouse, and a click jumps.", "Layout: 3 operators per row on desktop, 2 per row on phones and tablets, so more fit on screen.", "The filters and the search hide empty letters and dim them in the strip."]}, {"v": "3.70", "date": "26 Nov 2026", "items": ["LOA Reservation: the Reserve button is now a compact button at the right of each card instead of full width.", "Gate positions: tiles are laid out so tool names no longer break in the middle of a word on phones.", "Small colour fixes for grey text on the new screens."]}, {"v": "3.69", "date": "26 Nov 2026", "items": ["LOA Reservation: a new tool on the Terminal. Any signed-in member can reserve an air operator's LOA with a tentative issue date and optional remarks. Only the person who reserved it, CT or a Super Admin can edit or clear it.", "A reservation stays until it is cleared. After the tentative date it shows Past issue date. CT and Super Admin can open the full reservation history.", "Settings (CT): a new Air operators list holds the 26 AOC holders and 3 applicants. Add, edit or hide an operator. Hidden operators are not shown to staff. An operator with reservation history cannot be deleted.", "Settings (Super Admin): new Gate positions grid. Press and hold a tool (or drag with a mouse) and drop it on another gate. If the gate is taken you are asked before the two tools swap, and an Undo button appears for 10 seconds. Tap a tool to choose its gate from a list instead.", "Acknowledge can now be moved too, with a warning first.", "Needs SQL update 8 (ops_bulletin_8_update.sql) in Supabase before the new screens work."]}, {"v": "3.68", "date": "26 Nov 2026", "items": ["Bulletins: when adding or editing a bulletin, a new \"Reset to standard deadline\" link under the deadline date brings the date back to today plus the standard number of days."]}, {"v": "3.67", "date": "25 Nov 2026", "items": ["The main colour of the app is now blue (header, Acknowledge section, buttons, chips and charts). Green stays for completed items, the Team and Manage Bulletins sections, the Terminal board and some accents.", "Terminal gates: the panel colour choice is removed (the panels are navy). The text colour choice is now a small drop-down menu.", "Terminal gates: the six flip tiles now sit after the gates.", "Terminal gates: a very long gate name or description now wraps inside its row instead of making the page scroll sideways.", "Terminal: on tablets and narrow computer windows the bulletin board now uses the compact layout, so the page no longer scrolls sideways."]}, {"v": "3.66", "date": "25 Nov 2026", "items": ["Terminal: the gates are now an airport sign board. A wayfinding sign at the top flips to the next sign each time you tap it, six flip tiles sit under it, and the gates are grouped by letter on dark panels. The gates still come from the Super Admin settings (letters A to D, up to 25 for each letter).", "The signs cover 39 airport signs with a pictogram and an arrow (departures, arrivals, immigration with an officer pictogram, customs, baggage claim, taxi and more), shown in English and Thai.", "Text colour and panel colour can be changed on the Terminal page. The choice is saved on the device you use.", "No SQL update is needed for this version."]}, {"v": "3.65", "date": "24 Nov 2026", "items": ["Terminal: the \"Opens in a new tab\" note is removed from the gate cards. Gates that lead to another site still open in a new tab."]}, {"v": "3.64", "date": "24 Nov 2026", "items": ["Gates are no longer built into the app. A Super Admin adds, edits and removes them on the Super Admin page (Gates): up to 25 for each letter A to D, each with a name, an address and an optional short description in English and Thai. Gate A1 (Bulletin Acknowledgement) stays built in. The gates that were built in (A2, B1, C1, C2, D1) are copied in as the starting list. Needs SQL update 7."]}, {"v": "3.63", "date": "24 Nov 2026", "items": ["Sign-in: the Sign in button turns green once the PIN is filled in.", "Sign-in: leaving the app (for another app, a gate, or the phone lock screen) and coming back within 60 minutes keeps you signed in. After 60 minutes you sign in again. Sign out clears it at once."]}, {"v": "3.62", "date": "24 Nov 2026", "items": ["Terminal: new gate D1 (Airport Defense)."]}, {"v": "3.61", "date": "24 Nov 2026", "items": ["Terminal: the AOC Fee Calculator and OPS NC Calculator gates now open at the new web address (opsterminal.github.io)."]}, {"v": "3.60", "date": "24 Nov 2026", "items": ["Terminal banner: the extra sun or moon in the upper sky is removed, so only the one in the runway scene remains."]}, {"v": "3.59", "date": "24 Nov 2026", "items": ["Sign-in: the PIN is now described as the PIN for the OPS Terminal app (it no longer says it is used for every bulletin).", "Sign-in: the 'First time here?' message now has a light blue background with dark blue text, and a dark red notice that the app is for internal use only and the app and PIN must not be shared outside the organization. Returning users see the same notice in dark grey under the Sign in button.", "Terminal: new gates C1 (OPS Gateway) and C2 (CAAT Website).", "Seeing every division in My Team is now for Super Admin only, and that bar is labelled Head of CT View. OPS Manager no longer has the division picker."]}, {"v": "3.58", "date": "23 Nov 2026", "items": ["Terminal runway: the blinking white strobe on the tail fin is removed. At dusk and night every aircraft now has a tail logo light that washes the fin (brightest at the base, fading toward the top), with a small lamp at the tailplane. The green wingtip light stays."]}, {"v": "3.57", "date": "23 Nov 2026", "items": ["Terminal runway: every aircraft now shows a blinking white strobe on the tail fin and a steady green light on the right wingtip, in all four skies.", "Terminal runway: the control tower is now thicker and 1.5 times bigger, with a lit cab window."]}, {"v": "3.56", "date": "23 Nov 2026", "items": ["Terminal: the runway is now a side view of a twin-engine airliner. Four different aircraft liveries take off one after another (taxi in, standby for clearance, takeoff roll, rotate, lift-off, climb). The runway scene changes through dawn, day, dusk and night every four takeoffs, and the order of the four aircraft is shuffled each time."]}, {"v": "3.55", "date": "23 Nov 2026", "items": ["New role: OPS Manager (view only). Can open Settings (CT) and Detailed (CT); everything that cannot be edited is greyed out; no Super Admin access. A Super Admin gives or removes it (Super Admin page or Staff list). Needs SQL update 6.", "My Team: an OPS Manager View picker lets an OPS Manager or Super Admin choose which division to see.", "Search: the bottom sheet can now be swiped down, tapped outside, or closed with its handle.", "Terminal: gate tiles are flat navy with a turquoise bar (no shine).", "Terminal: the hero sky follows Bangkok time (dawn, day, dusk, night) with twinkling stars and shooting stars after dark."]}, {"v": "3.54", "date": "23 Nov 2026", "items": ["Live refresh now runs every 40 seconds (was 20)."]}, {"v": "3.53", "date": "23 Nov 2026", "items": ["One simple sign-in card titled OPS Terminal (Name, PIN, Sign in). Page titles are one word.", "My Team now sits inside Overview (General | Detailed | My team). Sign out and Change PIN are in the header name button.", "Medium font weight and darker grey text.", "Leaner Terminal and Acknowledge pages: fewer repeated buttons and lines."]}, {"v": "3.52", "date": "23 Nov 2026", "items": ["Terminal board: the empty message is no longer cut off (it now reads NO BULLETINS FOR YOU YET over two lines).", "Terminal board: bulletin codes with a revision (for example OPSM 11/25 R12) and long day counts (for example -99+ DAYS) now fit in full.", "Terminal board: a title that is too long for the board ends with a dot instead of being cut mid-word."]}, {"v": "3.51", "date": "23 Nov 2026", "items": ["Version numbers now count in smaller steps (3.51, 3.52, 3.53 ...) so every revision is easy to tell apart."]}, {"v": "3.5", "date": "23 Nov 2026", "items": ["PIN list on the Super Admin page is now a quiet link, shown as (Data Controls | Data Pins) at the bottom."]}, {"v": "3.4", "date": "23 Nov 2026", "items": ["Light / dark mode button added in the header. The choice is remembered on that device.", "Runway aircraft outline is now white.", "Terminal board shows bulletin codes as OPSM (for example OPSM 05/26).", "Default deadline (number of days) can now be set by a Super Admin under Settings > Super Admin. Default stays 7 days. Needs SQL update 5.", "Year filter now allows several years at once, or all years, on every page that shows dashboards and charts."]}, {"v": "3.3", "date": "23 Nov 2026", "items": ["Runway aircraft redrawn as a smooth outline jet, with wingtip, strobe, beacon, wing and landing lights kept."]}, {"v": "3.2", "date": "23 Nov 2026", "items": ["Runway aircraft made 30% smaller."]}, {"v": "3.1", "date": "23 Nov 2026", "items": ["OPS Terminal is now the first page on open, on phone and desktop. Links to a specific bulletin still open that bulletin.", "My bulletin status lists every open bulletin (up to 10) with days left. Click a row to acknowledge it. More than 10 shows a \"more\" note and the Open my bulletins button.", "Departures board removed. The Gates cards stay.", "Gate letters and numbers glow with a shine effect.", "Signed-in name and last-name initial shown under the date in the top banner.", "New runway scene with a detailed aircraft, runway lights, wing and aircraft lights.", "Version label now counts each revision automatically. Change log added to this page."]}, {"v": "3.0", "date": "Nov 2026", "items": ["Renamed to OPS Terminal with a new logo. File name is ops_terminal.html.", "OPS Terminal page opens only after PIN sign-in.", "New tab order: Terminal, Acknowledge, Overview, My Team, Settings.", "Quality-check fixes (SQL update 4): bulletin deletion is Super Admin only and written to the audit log; links must start with https; superseded bulletins no longer count in totals.", "Live demo page with sample data."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -5397,7 +5477,7 @@ function roLock(){
       if(sr) sr.insertAdjacentHTML('afterend', '<div class="rohint">' + ico('lock', 16) + esc(t('ro_note')) + '</div>');
     }
     v.querySelectorAll('button,input,select,textarea').forEach(function(el){
-      if(el.closest('.segrow,.sfbar,.rohint')) return;
+      if(el.closest('.segrow,.sfbar,.rohint,.stsort')) return;
       if(el.tagName === 'BUTTON' && RO_SAFE.test(el.getAttribute('onclick') || '')) return;
       if(el.disabled) return;
       el.disabled = true; el.classList.add('rodis');
@@ -7351,7 +7431,7 @@ async function aclSet(id, on){
 function batchOnMap(){ const o = {}; ((me.extra && me.extra.batch_ids) || []).forEach(function(i){ o[i] = true; }); return o; }
 function batchTd(s, on){
   const sup = isSuper();
-  return '<td><label class="swrow bsw' + (sup ? '' : ' off') + '" style="margin:0"' + (sup ? '' : ' title="Only the Super Admin can change this"') + '><input type="checkbox" ' + (on[s.id] ? 'checked ' : '') + (sup && s.active ? '' : 'disabled ') + 'onchange="adBatchSet([' + s.id + '],this.checked)" aria-label="Several at once: ' + esc(s.name) + '"><span>' + (on[s.id] ? 'On' : 'Off') + '</span></label></td>';
+  return '<td class="stc"><label class="swrow bsw' + (sup ? '' : ' off') + '" style="margin:0"' + (sup ? '' : ' title="Only the Super Admin can change this"') + '><input type="checkbox" ' + (on[s.id] ? 'checked ' : '') + (sup && s.active ? '' : 'disabled ') + 'onchange="adBatchSet([' + s.id + '],this.checked)" aria-label="Several at once: ' + esc(s.name) + '"><span>' + (on[s.id] ? 'On' : 'Off') + '</span></label></td>';
 }
 function batchSetCardHTML(){
   const sup = isSuper(), divs = []; admin.staff.forEach(function(x){ if(x.active && divs.indexOf(x.division) < 0) divs.push(x.division); }); divs.sort(cmpDiv);
@@ -7433,6 +7513,375 @@ function pkKey(e, id){
 document.addEventListener('pointerdown', function(e){
   Array.prototype.forEach.call(document.querySelectorAll('.pkl:not([hidden])'), function(l){ if(!l.parentNode.contains(e.target)) pkHide(l.id.replace('pkl_', '')); });
 });
+
+/* ====================== v4.08: PIN by email (new users and forgotten PIN) ====================== */
+const PR = { on: false, rs: null };
+Object.assign(I.en, { pr_link: 'Forgot PIN or new user?', pr_pick: 'Choose your name first.', pr_t: 'Set a new PIN', pr_send_note: 'A one-time code will go to your email on file.', pr_send: 'Email me a code',
+  pr_new: 'First time here? Get a code by email, then choose your PIN.', pr_sent: 'If an email is on file, a code has been sent. It expires in 15 minutes. No email? Contact CT.', pr_code: 'Code from email', pr_save: 'Save new PIN',
+  pr_again: 'Send a new code', pr_back: 'Back to sign in', pr_wait: 'Too many codes requested. Try again in an hour, or contact CT.', pr_wrong: 'That code is not correct.', pr_expired: 'This code has expired. Send a new code.',
+  pr_many: 'Too many wrong tries. Send a new code.', pr_off: 'PIN by email is not available. Please contact CT.', pr_done: 'PIN saved' });
+Object.assign(I.th, { pr_link: 'ลืมรหัส PIN หรือเป็นผู้ใช้ใหม่?', pr_pick: 'กรุณาเลือกชื่อของคุณก่อน', pr_t: 'ตั้งรหัส PIN ใหม่', pr_send_note: 'ระบบจะส่งรหัสใช้ครั้งเดียวไปยังอีเมลที่บันทึกไว้', pr_send: 'ส่งรหัสทางอีเมล',
+  pr_new: 'ใช้งานครั้งแรก? ขอรหัสทางอีเมล แล้วตั้งรหัส PIN ของคุณ', pr_sent: 'หากมีอีเมลในระบบ รหัสได้ถูกส่งแล้ว รหัสมีอายุ 15 นาที หากไม่มีอีเมล กรุณาติดต่อ CT', pr_code: 'รหัสจากอีเมล', pr_save: 'บันทึกรหัส PIN ใหม่',
+  pr_again: 'ส่งรหัสใหม่', pr_back: 'กลับไปหน้าเข้าสู่ระบบ', pr_wait: 'ขอรหัสบ่อยเกินไป กรุณาลองใหม่ในอีก 1 ชั่วโมง หรือติดต่อ CT', pr_wrong: 'รหัสไม่ถูกต้อง', pr_expired: 'รหัสหมดอายุ กรุณาส่งรหัสใหม่',
+  pr_many: 'กรอกรหัสผิดหลายครั้ง กรุณาส่งรหัสใหม่', pr_off: 'ยังไม่สามารถรับรหัส PIN ทางอีเมลได้ กรุณาติดต่อ CT', pr_done: 'บันทึกรหัส PIN แล้ว' });
+Object.assign(AUDIT_TXT, { email_pin_set: 'Set PIN with emailed code', email_save: 'Updated staff emails', email_on: 'Turned on PIN email', email_off: 'Turned off PIN email' });
+
+function prStaff(id){ return staffList.find(function(x){ return String(x.id) === String(id); }); }
+function prStore(v){ try { if(v) sessionStorage.setItem('otPinReset', JSON.stringify(v)); else sessionStorage.removeItem('otPinReset'); } catch(e) {} }
+async function loadPinCfg(){
+  const r = await softRpc('ack_pin_config');
+  const on = !!(r && r.data && r.data.on), changed = on !== PR.on; PR.on = on;
+  if(on && !me && !PR.rs){
+    try { const v = JSON.parse(sessionStorage.getItem('otPinReset') || 'null'); if(v && Date.now() - v.at < 900000 && prStaff(v.sid)) PR.rs = { sid: v.sid, step: 'code', code: '', pin: '', pin2: '', msg: null, busy: false }; } catch(e) {}
+  }
+  if(!on) PR.rs = null;
+  if(changed || PR.rs){ if($('signinForm')) renderSignin(); if($('ackForm') && !me) renderAckForm(); }
+}
+const loadPublic407 = loadPublic;
+loadPublic = async function(){ await loadPublic407(); await loadPinCfg(); };
+
+function prLink(sid){ return '<button type="button" class="prl" onclick="prStart(\'' + (sid || '') + '\')">' + esc(t('pr_link')) + '</button>'; }
+const identityHTML407 = identityHTML;
+identityHTML = function(st, h){
+  const r = identityHTML407(st, h), sel = r.sel;
+  if(!PR.on || !sel) return r;
+  if(!sel.has_pin && !sel.needs_code){
+    r.html = r.html.slice(0, r.html.indexOf('<div class="stp" id="pinBlock">')) + '<div id="pinBlock"><div class="msg ftu" style="margin-top:0"><div class="ftu1">' + esc(t('pr_new')) + '</div><div class="ftu2">' + esc(t('internal_note')) + '</div></div>' +
+      '<button type="button" class="btn wide" onclick="prStart(\'' + sel.id + '\')">' + esc(t('pr_link')) + '</button></div>';
+  } else {
+    r.html = r.html.replace('<div class="hint" style="text-align:center;margin-top:10px">' + esc(t('forgot_pin')) + '</div>', '');
+    if(h.name !== 'siName') r.html += prLink(sel.id);
+  }
+  return r;
+};
+const renderSignin407 = renderSignin;
+renderSignin = function(){
+  const el = $('signinForm'); if(!el) return;
+  if(PR.on && PR.rs && prStaff(PR.rs.sid)){ el.innerHTML = prHTML(); prBtn(); return; }
+  renderSignin407();
+  if(!PR.on) return;
+  const sel = prStaff(signin.staffId), b = $('siBtn'); if(!b) return;
+  if(sel && !sel.has_pin && !sel.needs_code){ b.remove(); return; }
+  b.insertAdjacentHTML('afterend', prLink(sel ? sel.id : ''));
+};
+const formValid407 = formValid;
+formValid = function(){ const s = prStaff(form.staffId); if(PR.on && s && !s.has_pin && !s.needs_code) return false; return formValid407(); };
+
+function prStart(sid){
+  if(!sid || !prStaff(sid)){ signin.msg = { kind: 'info', text: t('pr_pick') }; renderSignin(); return; }
+  PR.rs = { sid: String(sid), step: 'confirm', code: '', pin: '', pin2: '', msg: null, busy: false };
+  if(curB && tab === 'ack') clearBulletin();
+  renderSignin();
+  const el = $('signinForm'); if(el && el.scrollIntoView) try { el.parentNode.scrollIntoView({ block: 'start' }); } catch(e) {}
+}
+function prBack(){ PR.rs = null; prStore(null); signin.msg = null; signin.pin = ''; renderSignin(); }
+function prHTML(){
+  const s = PR.rs, p = prStaff(s.sid);
+  let h = '<div class="prh">' + esc(t('pr_t')) + '</div><div class="prwho">' + esc(p.name) + ' <span>' + esc(p.division) + '</span></div>';
+  h += '<p class="prnote">' + esc(t(s.step === 'confirm' ? 'pr_send_note' : 'pr_sent')) + '</p>';
+  if(s.step === 'code'){
+    h += '<label class="lbl">' + esc(t('pr_code')) + '</label><input class="pininput sfq" id="prCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + esc(s.code) + '" oninput="prIn(this,\'code\')">' +
+      '<label class="lbl">' + esc(t('new_pin')) + '</label><input class="pininput sfq" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(s.pin) + '" oninput="prIn(this,\'pin\')">' +
+      '<label class="lbl">' + esc(t('confirm_pin')) + '</label><input class="pininput sfq" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(s.pin2) + '" oninput="prIn(this,\'pin2\')" onkeydown="if(event.key===\'Enter\'){prSave()}">';
+    if(s.pin2.length === 4 && s.pin !== s.pin2) h += '<div class="msg error">' + esc(t('pin_mismatch')) + '</div>';
+  }
+  if(s.msg) h += '<div class="msg ' + s.msg.kind + '">' + esc(s.msg.text) + '</div>';
+  h += '<button type="button" class="btn wide" id="prBtn" onclick="' + (s.step === 'confirm' ? 'prSend()' : 'prSave()') + '">' + esc(s.busy ? t('wait') : t(s.step === 'confirm' ? 'pr_send' : 'pr_save')) + '</button>';
+  if(s.step === 'code') h += '<button type="button" class="prl" onclick="prSend()">' + esc(t('pr_again')) + '</button>';
+  h += '<button type="button" class="prl" onclick="prBack()">' + esc(t('pr_back')) + '</button>';
+  return h + '<div class="innote">' + ico('lock', 13) + ' ' + esc(t('internal_note')) + '</div>';
+}
+function prBtn(){ const s = PR.rs, b = $('prBtn'); if(!s || !b) return; b.disabled = s.busy || (s.step === 'code' && !(/^\d{6}$/.test(s.code) && /^\d{4}$/.test(s.pin) && s.pin === s.pin2)); }
+function prIn(inp, k){
+  const s = PR.rs; if(!s) return; const v = inp.value.replace(/\D/g, '').slice(0, k === 'code' ? 6 : 4); inp.value = v; s[k] = v;
+  if(k === 'pin2' && v.length === 4 && v !== s.pin) { s.msg = { kind: 'error', text: t('pin_mismatch') }; s.pin2 = ''; renderSignin(); return; }
+  prBtn();
+}
+async function prSend(){
+  const s = PR.rs; if(!s || s.busy) return;
+  s.busy = true; s.msg = null; renderSignin();
+  const r = await rpc('ack_pin_request', { p_staff_id: Number(s.sid) });
+  s.busy = false; if(PR.rs !== s) return;
+  if(r.error) s.msg = { kind: 'error', text: t('unavailable') };
+  else if(r.data.ok){ s.step = 'code'; s.code = ''; prStore({ sid: s.sid, at: Date.now() }); }
+  else s.msg = { kind: 'error', text: t(r.data.error === 'wait' ? 'pr_wait' : (r.data.error === 'off' ? 'pr_off' : 'err_generic')) };
+  renderSignin();
+}
+async function prSave(){
+  const s = PR.rs; if(!s || s.busy || !/^\d{6}$/.test(s.code) || !/^\d{4}$/.test(s.pin) || s.pin !== s.pin2) return;
+  s.busy = true; s.msg = null; renderSignin();
+  const r = await rpc('ack_pin_reset', { p_staff_id: Number(s.sid), p_code: s.code, p_pin: s.pin });
+  s.busy = false; if(PR.rs !== s) return;
+  if(r.error){ s.msg = { kind: 'error', text: t('unavailable') }; renderSignin(); return; }
+  if(!r.data.ok){
+    const k = { wrong_code: 'pr_wrong', code_expired: 'pr_expired', too_many: 'pr_many', off: 'pr_off' }[r.data.error] || 'err_generic';
+    s.code = ''; s.msg = { kind: 'error', text: t(k) }; renderSignin(); return;
+  }
+  const p = prStaff(s.sid); p.has_pin = true; p.needs_code = false;
+  PR.rs = null; prStore(null);
+  signin.staffId = String(p.id); signin.pin = s.pin; signin.pin2 = ''; signin.code = ''; signin.msg = null;
+  toast(t('pr_done'), 'success'); renderSignin(); await siGo();
+}
+
+/* ---------- Super Admin: PIN email sign-up ---------- */
+const EM = { state: 'idle', owner: null, data: null, paste: '', rows: null, email: '', busy: false };
+function emAuth(){ return { p_staff_id: me.id, p_pin: me.pin }; }
+function emPeople(){ return ((superData && superData.pins) || []).filter(function(s){ return s.active; }); }
+async function loadEM(){
+  EM.state = 'loading'; EM.owner = me.id;
+  const r = await softRpc('ack_super_email_data', emAuth());
+  if(r.missing) EM.state = 'missing';
+  else if(r.error || !r.data || !r.data.ok) EM.state = 'error';
+  else { EM.data = r.data; EM.state = 'ok'; }
+  if(tab === 'admin' && (adTab === 'super' || adTab === 'staff')) render();
+}
+function emRetry(){ EM.state = 'idle'; render(); }
+function emEnsure(){
+  if(!me) return;
+  if(EM.owner !== me.id){ EM.state = 'idle'; EM.data = null; EM.paste = ''; EM.rows = null; EM.owner = me.id; }
+  if(EM.state === 'idle') setTimeout(function(){ if(EM.state === 'idle' && me) loadEM(); }, 0);
+}
+/* staff emails in Manage Staff: Super Admin, CT admin and OPS Manager see; Super Admin and CT admin change (v4.10, SQL 16) */
+const SE = { state: 'idle', owner: null, emails: {}, canEdit: false };
+async function seLoad(){
+  const who = me.id; SE.state = 'loading';
+  const r = await softRpc('ack_staff_email_list', emAuth());
+  if(!me || me.id !== who) return;
+  if(r.missing) SE.state = 'missing';
+  else if(r.error || !r.data || !r.data.ok) SE.state = 'error';
+  else { SE.emails = r.data.emails || {}; SE.canEdit = !!r.data.can_edit; SE.state = 'ok'; }
+  if(tab === 'admin' && adTab === 'staff') render();
+}
+function seEnsure(){
+  if(!me || !isCT()) return;
+  if(SE.owner !== me.id){ SE.state = 'idle'; SE.emails = {}; SE.canEdit = false; SE.owner = me.id; }
+  if(SE.state === 'idle') setTimeout(function(){ if(SE.state === 'idle' && me) seLoad(); }, 0);
+}
+function stfMailOn(){ return !!me && isCT() && SE.owner === me.id && (SE.state === 'ok' || (SE.state === 'loading' && Object.keys(SE.emails).length > 0)); }
+function stfMailEdit(s){ return stfMailOn() && SE.canEdit && (isSuper() || !s.is_super); }
+function stfMailLine(s){
+  if(!stfMailOn()) return '';
+  const m = SE.emails[s.id];
+  if(!m && !stfMailEdit(s)) return '<div class="stmail">No email</div>';
+  return m ? '<div class="stmail">' + esc(m) + '</div>' : '<div><button type="button" class="stadd" onclick="adEditStaff(' + s.id + ',true)">+ Add email</button></div>';
+}
+function stfPhoneName(s){
+  const extra = (roleOf(s) !== 'Staff' || s.is_go ? roleChip(s) + ' ' : '') + (s.head_of ? '<span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '');
+  return ' <span class="phx">' + divTag(s.division) + '</span>' + (s.prev_divisions && s.prev_divisions.length ? '<div class="phx muted stwas">was ' + esc(s.prev_divisions.join(', ')) + '</div>' : '') + stfMailLine(s) + (extra ? '<div class="phx stx">' + extra + '</div>' : '');
+}
+function stfPhonePin(s){ return '<div class="phx stpin">' + (s.has_pin ? '<span class="chip green">PIN set</span>' : (s.code_pending ? '<span class="chip blue">Code issued</span>' : '<span class="chip amber">No PIN</span>')) + (s.locked ? ' <span class="chip red">locked</span>' : '') + '</div>'; }
+function stfMailField(s){
+  if(!stfMailOn()) return isSuper() ? '<div class="muted" style="margin-top:10px;font-size:12.5px">Email is not available yet. Close, wait a moment and open again. If it stays, run SQL updates 14 and 16.</div>' : '';
+  const m = SE.emails[s.id] || '';
+  if(!stfMailEdit(s)) return '<label class="lbl">CAAT email (for PIN codes)</label><div class="stmail">' + esc(m || 'No email') + '</div><div class="muted" style="font-size:12.5px;margin-top:4px">' + (SE.canEdit ? 'Only a Super Admin can change this email.' : 'Only a Super Admin or CT admin can change emails.') + '</div>';
+  return '<label class="lbl">CAAT email (for PIN codes)</label><input type="email" class="emin" id="esMail" placeholder="name@caat.or.th" autocomplete="off" autocapitalize="off" value="' + esc(m) + '" oninput="$(\'esMailNote\').textContent=\'\'">' +
+    (m ? '<button type="button" class="stadd" onclick="$(\'esMail\').value=\'\';$(\'esMailNote\').textContent=\'The email will be removed when you press Save.\'">Remove email</button>' : '') + '<div class="muted" id="esMailNote" style="font-size:12.5px"></div>';
+}
+function emCardHTML(){
+  emEnsure();
+  const head = '<div class="card emc">' + ch('send', 'PIN email sign-up');
+  if(EM.state === 'idle' || EM.state === 'loading') return head + '<div class="emn">Loading...</div></div>';
+  if(EM.state === 'missing') return head + '<div class="msg info">Run SQL update 14 to use this.</div><button class="btn ghost sm" onclick="emRetry()">Check again</button></div>';
+  if(EM.state === 'error') return head + '<div class="msg error">Could not load.</div><button class="btn ghost sm" onclick="emRetry()">Try again</button></div>';
+  const d = EM.data, people = emPeople(), none = people.filter(function(s){ return !d.emails[s.id]; });
+  let h = head + '<div class="emrow"><div class="grow"><b>' + (d.on ? 'On' : 'Off') + '</b><div class="emn">New users and forgotten PINs get a code by email</div></div>' +
+    '<button type="button" role="switch" aria-checked="' + (d.on ? 'true' : 'false') + '" aria-label="PIN email sign-up" class="emsw' + (d.on ? ' on' : '') + '" onclick="emSwitch()"></button></div>';
+  if(!d.ready) h += '<div class="msg info">Mailer not set up yet. Run SQL update 15 with your web app address and secret.</div>';
+  h += '<div class="emn">' + (people.length - none.length) + ' of ' + people.length + ' active staff have an email · ' + Number(d.sent24 || 0) + ' sent in 24 hours</div>' +
+    '<button class="btn ghost sm" style="margin-top:8px" onclick="emTest()">Send test to me</button>';
+  h += '<div class="emn" style="margin-top:12px">To add, change or remove one person\'s email, use <b>Manage Staff</b> and press Edit.</div>';
+  h += '<div class="emh">Paste a list</div><div class="emn">One person per line: name, then email. You can copy two columns from Excel.</div>' +
+    '<textarea rows="6" aria-label="Staff names and emails" placeholder="Name, name@caat.or.th" oninput="EM.paste=this.value;EM.rows=null">' + esc(EM.paste) + '</textarea>' +
+    '<button class="btn sm" style="margin-top:8px" onclick="emCheck()">Check list</button>';
+  if(EM.rows){
+    const good = EM.rows.filter(function(x){ return x.id; }), bad = EM.rows.filter(function(x){ return x.bad; });
+    h += '<div class="emres"><b>' + good.length + ' ready · ' + bad.length + ' need fixing</b>' + EM.rows.map(function(x){
+      return '<div class="emline"><div>' + esc(x.name) + '<small>' + esc(x.email) + '</small></div><span class="emtg ' + (x.bad ? 'no' : (x.tag === 'Replace' ? 'up' : 'ok')) + '">' + x.tag + '</span></div>'; }).join('') +
+      '<button class="btn wide" onclick="emSaveList()"' + (good.length ? '' : ' disabled') + '>Save ' + good.length + ' emails</button></div>';
+  }
+  return h + '</div>';
+}
+function emNorm(s){ return String(s).toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim(); }
+function emParse(text){
+  const by = {}; emPeople().forEach(function(s){ const k = emNorm(s.name); (by[k] = by[k] || []).push(s); });
+  const seen = {}, out = [];
+  String(text).split(/\r?\n/).forEach(function(line){
+    if(!line.trim()) return;
+    const m = /^(.*?)\s*[\t,;]\s*([^\t,;]*?)[\s,;]*$/.exec(line) || /^(.*?)\s+(\S+@\S+)\s*$/.exec(line);
+    const name = (m ? m[1] : line).trim(), email = (m ? m[2] : '').trim().toLowerCase();
+    if(emNorm(name) === 'name') return;   // header row
+    const row = { name: name, email: email }, hit = by[emNorm(name)];
+    if(!hit){ row.bad = true; row.tag = 'Name not found'; }
+    else if(hit.length > 1){ row.bad = true; row.tag = 'Name not unique'; }
+    else if(!/^[a-z0-9._%+-]+@caat\.or\.th$/.test(email)){ row.bad = true; row.tag = 'Check email'; }
+    else if(seen[hit[0].id]){ row.bad = true; row.tag = 'Listed twice'; }
+    else {
+      seen[hit[0].id] = 1; const old = EM.data.emails[hit[0].id];
+      if(old === email) row.tag = 'No change'; else { row.id = hit[0].id; row.tag = old ? 'Replace' : 'Add'; }
+    }
+    out.push(row);
+  });
+  return out;
+}
+function emCheck(){ EM.rows = emParse(EM.paste); if(!EM.rows.length) toast('Paste a list first', 'error'); render(); }
+async function emSave(rows){
+  if(EM.busy) return false; EM.busy = true;
+  const r = await rpc('ack_super_email_save', Object.assign(emAuth(), { p_rows: rows }));
+  EM.busy = false;
+  if(r.error || !r.data.ok){ toast(t('unavailable'), 'error'); return false; }
+  toast(r.data.skipped ? r.data.saved + ' saved, ' + r.data.skipped + ' skipped (check the address)' : r.data.saved + ' saved', r.data.saved ? 'success' : 'error');
+  SE.state = 'idle'; SE.emails = {}; await loadEM(); return r.data.saved > 0;
+}
+async function emSaveList(){
+  const rows = (EM.rows || []).filter(function(x){ return x.id; }).map(function(x){ return { id: x.id, email: x.email }; });
+  if(rows.length && await emSave(rows)){ EM.paste = ''; EM.rows = null; render(); }
+}
+async function emSwitch(){
+  const on = !EM.data.on, none = emPeople().filter(function(s){ return !EM.data.emails[s.id]; }).length;
+  if(on && !await confirmDialog('Turn on PIN email?', 'New users will need an emailed code before they can set a PIN.' + (none ? ' <b>' + none + '</b> active staff have no email yet; they would need a one-time code from CT.' : ''), 'Turn on', 'Cancel')) return;
+  const r = await rpc('ack_super_email_switch', Object.assign(emAuth(), { p_on: on }));
+  if(r.error || !r.data.ok){
+    const e = r.data && r.data.error;
+    toast(e === 'not_ready' ? 'Run SQL update 15 first' : (e === 'no_own_email' ? 'Save your own email first' : t('unavailable')), 'error');
+  } else toast(on ? 'PIN email is on' : 'PIN email is off', 'success');
+  await loadEM(); await loadPinCfg();
+}
+async function emTest(){
+  const r = await rpc('ack_super_email_test', emAuth());
+  if(r.error || !r.data.ok){
+    const e = r.data && r.data.error;
+    toast(e === 'not_ready' ? 'Run SQL update 15 first' : (e === 'no_own_email' ? 'Save your own email first' : (e === 'wait' ? 'Hourly limit reached' : t('unavailable'))), 'error');
+    return;
+  }
+  toast('Test queued to ' + r.data.to + '. Check inbox and junk.', 'success'); await loadEM();
+}
+const adSuperHTML407 = adSuperHTML;
+adSuperHTML = function(){
+  const h = adSuperHTML407(); if(!superData) return h;
+  const i = h.indexOf('<div class="drlinks">'); return i < 0 ? h + emCardHTML() : h.slice(0, i) + emCardHTML() + h.slice(i);
+};
+
+
+/* ---------- email notifications (v4.12, SQL 17) ---------- */
+const NT = { open: false, state: 'idle', owner: null, data: null, busy: false, text: '' };
+const NT_LIST = [
+  ['Bulletins', [[1,'New bulletin published'],[2,'Bulletin or deadline changed'],[3,'Bulletin deleted'],[4,'Re-acknowledgment required'],[5,'All assigned staff acknowledged'],[6,'Quiz failed']]],
+  ['Reminders', [[7,'Bulletin due soon'],[8,'Bulletin overdue'],[9,'Summary of not acknowledged']]],
+  ['LOA and Acting OPS Manager', [[10,'LOA reserved'],[11,'LOA cleared'],[12,'LOA past tentative date'],[13,'Acting or note changed'],[14,'You are acting tomorrow']]],
+  ['Security and admin', [[15,'PIN locked'],[16,'PIN reset or unlocked'],[17,'Staff added, changed, removed'],[18,'Role changed'],[19,'Acknowledgment time amended'],[20,'Gates or banner changed'],[21,'Backup reminder']]]
+];
+const NT_BUILT = [1, 5, 15, 17];
+async function ntLoad(){
+  const who = me.id; NT.state = NT.data ? 'ok' : 'loading';
+  const r = await softRpc('ack_super_notify_data', emAuth());
+  if(!me || me.id !== who) return;
+  if(r.missing) NT.state = 'missing';
+  else if(r.error || !r.data || !r.data.ok) NT.state = 'error';
+  else { NT.data = r.data; NT.state = 'ok'; }
+  if(tab === 'admin' && adTab === 'super') render();
+}
+function ntTog(){ NT.open = !NT.open; if(NT.open){ NT.state = 'idle'; NT.data = null; NT.text = ''; } render(); }
+function ntRetry(){ NT.state = 'idle'; NT.data = null; render(); }
+function ntGroup(title, g){
+  const n = Number((g && g.n) || 0), m = Number((g && g.missing) || 0);
+  return '<div class="ntrow"><div class="grow"><b>' + title + '</b><small>' + n + (n === 1 ? ' person' : ' people') + '</small>' +
+    (m ? '<small class="warn">' + m + (m === 1 ? ' has' : ' have') + ' no saved email. Add it in Manage Staff.</small>' : '') + '</div><span class="ntlater">Always</span></div>';
+}
+function ntExtraHTML(){
+  const d = NT.data, listed = {};
+  let h = (d.extra || []).map(function(x){
+    if(x.staff_id) listed[x.staff_id] = 1;
+    const off = x.active === false;
+    return '<div class="ntrow"><div class="grow"><b>' + esc(x.staff_id ? x.name : x.email) + '</b>' +
+      (x.staff_id ? (off ? '<small class="warn">Inactive. Receives nothing.</small>' : (x.email ? '<small>' + esc(x.email) + '</small>' : '<small class="warn">No saved email. Receives nothing.</small>')) : '<small>Typed address</small>') + '</div>' +
+      (x.staff_id ? '' : '<button type="button" class="stadd" onclick="ntTest(' + x.id + ')">Test</button>') +
+      '<button type="button" class="stadd" onclick="ntRemove(' + x.id + ')">Remove</button></div>';
+  }).join('');
+  const opts = (d.people || []).filter(function(p){ return !listed[p.id] && !p.always; });
+  h += '<select class="emin" aria-label="Pick from staff list" onchange="ntPickStaff(this.value)"><option value="">Pick from staff list</option>' +
+    opts.map(function(p){ return '<option value="' + p.id + '"' + (p.has ? '' : ' disabled') + '>' + esc(p.name) + (p.has ? '' : ' (no email)') + '</option>'; }).join('') + '</select>' +
+    '<input type="email" class="emin" placeholder="name@caat.or.th" aria-label="Typed email address" autocomplete="off" autocapitalize="off" value="' + esc(NT.text) + '" oninput="NT.text=this.value">' +
+    '<button class="btn ghost sm" style="margin-top:8px" onclick="ntAddTyped()">Add address</button>';
+  return h;
+}
+function ntRowHTML(no, name){
+  const built = NT_BUILT.indexOf(no) >= 0, on = built && !!NT.data.settings[String(no)];
+  return '<div class="ntrow" data-no="' + no + '"><div class="grow"><b>' + no + '. ' + esc(name) + '</b>' + (no === 14 ? '<small>Goes to the acting manager(s) only</small>' : '') + '</div>' +
+    (built ? '<button type="button" role="switch" aria-checked="' + on + '" aria-label="' + esc(name) + '" class="emsw' + (on ? ' on' : '') + '" onclick="ntRowSwitch(' + no + ')"></button>' : '<span class="ntlater">Coming later</span>') + '</div>';
+}
+function ntCardHTML(){
+  if(NT.owner !== (me && me.id)){ NT.owner = me && me.id; NT.open = false; NT.state = 'idle'; NT.data = null; }
+  const btn = '<button class="btn ghost sm" onclick="ntTog()">' + (NT.open ? 'Hide' : 'Show') + '</button>';
+  const head = '<div class="card ntcard">' + ch('bell', 'Email notifications', btn);
+  if(!NT.open) return head.replace('<div class="row" style="margin-bottom:12px">', '<div class="row">') + '</div>';
+  if(NT.state === 'idle') setTimeout(function(){ if(NT.state === 'idle' && me) ntLoad(); }, 0);
+  if(NT.state === 'idle' || NT.state === 'loading') return head + '<div class="emn">Loading...</div></div>';
+  if(NT.state === 'missing') return head + '<div class="msg info">Run SQL update 17 to use this.</div><button class="btn ghost sm" onclick="ntRetry()">Check again</button></div>';
+  if(NT.state === 'error') return head + '<div class="msg error">Could not load.</div><button class="btn ghost sm" onclick="ntRetry()">Try again</button></div>';
+  const d = NT.data, n = Number(d.addresses || 0), fit = n ? Math.floor(70 / n) : 0;
+  let h = head + '<div class="emc"><div class="ntrow"><div class="grow"><b>All notifications: ' + (d.on ? 'On' : 'Off') + '</b><small>PIN codes are not affected</small></div>' +
+    '<button type="button" role="switch" aria-checked="' + !!d.on + '" aria-label="All notifications" class="emsw' + (d.on ? ' on' : '') + '" onclick="ntMaster()"></button></div>';
+  if(!d.ready) h += '<div class="msg info">Mailer not set up yet. Run SQL update 15 with your web app address and secret.</div>';
+  h += '<div class="nth">Who receives</div>' + ntGroup('Staff with CT access', d.ct) + ntGroup('Super Admin', d.super) +
+    '<div class="nth">Additional recipients</div><div class="emn">Receive every notification that is on</div>' + ntExtraHTML();
+  h += '<div class="msg info">' + (n ? 'Each notification goes to <b>' + n + (n === 1 ? ' address' : ' addresses') + '</b>.<br>' +
+      (fit ? 'About ' + fit + (fit === 1 ? ' notification fits' : ' notifications fit') + ' in a day.' : 'This is over the daily limit, so nothing can be sent.')
+      : 'No saved addresses yet, so nothing can be sent.') +
+    '<br>Sent in 24 hours: ' + Number(d.sent24 || 0) + ' of 100. Notifications stop at 70.</div></div>';
+  h += '<div class="nth">Notifications</div>' + NT_LIST.map(function(g){ return '<div class="ntg">' + g[0] + '</div>' + g[1].map(function(x){ return ntRowHTML(x[0], x[1]); }).join(''); }).join('');
+  h += '<div class="nth">Recently sent</div>';
+  if(!(d.log || []).length) h += '<div class="emn">Nothing yet.</div>';
+  else h += d.log.map(function(l){
+    const tag = l.status === 'sent' ? ['ok', 'Sent to ' + l.recipients] : ['no', l.status === 'daily limit' ? 'Not sent: daily limit' : 'Not sent: no address'];
+    return '<div class="emline"><div>' + esc(String(l.subject).replace(/^OPS Terminal: /, '')) + '<small>' + esc(fmtDT(l.at, 'en')) + '</small></div><span class="emtg ' + tag[0] + '">' + tag[1] + '</span></div>'; }).join('') +
+    '<div class="emn" style="margin-top:8px">"Sent" means passed to the mailer. It does not confirm arrival.</div>';
+  return h + '<button class="btn ghost sm" style="margin-top:8px" onclick="ntLoad()">Refresh</button></div>';
+}
+function ntError(e){
+  const m = { bad_email: 'Use an @caat.or.th address', too_many: 'Up to 20 additional recipients', listed: 'Already listed', no_email: 'Save that person\'s email first', not_ready: 'Run SQL update 15 first', wait: 'Limit reached. Try later.' };
+  return m[e] || ('Not saved. ' + t('unavailable'));
+}
+/* every change waits for Supabase, then reloads what is really saved */
+async function ntCall(name, args, okText){
+  if(NT.busy) return false; NT.busy = true;
+  const r = await rpc(name, Object.assign(emAuth(), args));
+  const ok = !r.error && r.data && r.data.ok;
+  if(!ok) toast(ntError(r.data && r.data.error), 'error'); else toast(okText, 'success');
+  await ntLoad(); NT.busy = false; return ok;
+}
+function ntRowSwitch(no){ ntCall('ack_super_notify_toggle', { p_no: no, p_on: !NT.data.settings[String(no)] }, 'Saved'); }
+function ntPickStaff(id){ if(id) ntCall('ack_super_notify_extra_add', { p_target: Number(id), p_email: null }, 'Added'); }
+async function ntAddTyped(){
+  const m = String(NT.text || '').trim().toLowerCase();
+  if(!/^[a-z0-9._%+-]+@caat\.or\.th$/.test(m)){ toast('Use an @caat.or.th address', 'error'); return; }
+  if(await ntCall('ack_super_notify_extra_add', { p_target: null, p_email: m }, 'Added')){ NT.text = ''; render(); }
+}
+async function ntRemove(id){
+  const x = (NT.data.extra || []).filter(function(e){ return e.id === id; })[0]; if(!x) return;
+  if(!await confirmDialog('Remove recipient?', esc(x.staff_id ? x.name : x.email) + ' will no longer be on the additional list.', 'Remove', 'Cancel')) return;
+  ntCall('ack_super_notify_extra_remove', { p_id: id }, 'Removed');
+}
+async function ntMaster(){
+  const on = !NT.data.on;
+  if(on){
+    const live = NT_BUILT.filter(function(no){ return NT.data.settings[String(no)]; }), n = Number(NT.data.addresses || 0);
+    if(!await confirmDialog('Turn on email notifications?', live.length ? 'Notification ' + live.join(', ') + ' will email ' + n + (n === 1 ? ' address.' : ' addresses.') : 'No notification is switched on yet, so nothing will be sent.', 'Turn on', 'Cancel')) return;
+  }
+  ntCall('ack_super_notify_switch', { p_on: on }, on ? 'Notifications are on' : 'Notifications are off');
+}
+async function ntTest(id){
+  const x = (NT.data.extra || []).filter(function(e){ return e.id === id; })[0]; if(!x) return;
+  if(!await confirmDialog('Send a test email?', 'It goes to ' + esc(x.email) + '. If it is a group, everyone in it may receive it.', 'Send test', 'Cancel')) return;
+  const r = await rpc('ack_super_notify_test', Object.assign(emAuth(), { p_id: id }));
+  if(r.error || !r.data.ok){ toast(ntError(r.data && r.data.error), 'error'); return; }
+  toast('Test queued to ' + r.data.to + '. Check that it arrived.', 'success'); await ntLoad();
+}
+Object.assign(AUDIT_TXT, { notify_save: 'Changed an email notification', notify_extra: 'Changed notification recipients', notify_on: 'Turned on email notifications', notify_off: 'Turned off email notifications' });
+const adSuperHTML410 = adSuperHTML;
+adSuperHTML = function(){
+  const h = adSuperHTML410(); if(!superData) return h;
+  const i = h.indexOf('<div class="drlinks">'); return i < 0 ? h + ntCardHTML() : h.slice(0, i) + ntCardHTML() + h.slice(i);
+};
 
 /* ====================== INIT ====================== */
 async function init(){
