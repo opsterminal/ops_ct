@@ -25,10 +25,12 @@ body{margin:0;font-family:'Inter','Noto Sans Thai',system-ui,sans-serif;backgrou
 main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 .man .mpg.mcv{min-height:max(520px,calc(100svh - var(--hh,130px) - 98px))}
 .man .mcv .cvin{min-height:max(520px,calc(100svh - var(--hh,130px) - 98px))}
-#tip{position:fixed;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:14;pointer-events:none;font-size:14px;font-weight:600;color:#b4f5d8;text-shadow:0 0 8px rgba(110,230,180,.85),0 0 16px rgba(110,230,180,.5);animation:tipb 2.6s ease-in-out infinite;display:none;transition:opacity .3s}
-#tip.on{display:block}
+#tip{position:fixed;right:32px;top:50%;transform:translateY(-50%);z-index:14;pointer-events:none;font-size:16px;font-weight:600;line-height:1.25;text-align:right;color:#b4f5d8;text-shadow:0 0 8px rgba(110,230,180,.85),0 0 16px rgba(110,230,180,.5);animation:tipb 2.6s ease-in-out infinite;display:none;transition:opacity .3s}
+#tip.on{display:flex;align-items:center;gap:8px}
+#tip .ta{font-size:30px;line-height:1;animation:tipn 1.6s ease-in-out infinite}
+@keyframes tipn{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
 @keyframes tipb{0%,100%{opacity:1;text-shadow:0 0 8px rgba(110,230,180,.85),0 0 16px rgba(110,230,180,.5)}50%{opacity:.5;text-shadow:0 0 2px rgba(110,230,180,.25)}}
-@media (prefers-reduced-motion:reduce){#tip{animation:none}}
+@media (prefers-reduced-motion:reduce){#tip,#tip .ta{animation:none}}
 #pager{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(135deg,#0b2a4a,#14477a 60%,#1d7f93);box-shadow:0 -4px 14px -6px rgba(10,30,60,.5)}
 #pager .mb{flex:1;max-width:170px;justify-content:center}
 #pager .pn{min-width:76px;text-align:center;color:#fff;font-size:14px;font-weight:600}
@@ -160,108 +162,155 @@ function manPages(){
   { id: 'toc' },
   { n: '1', en: 'Introduction', th: 'บทนำ',
     e: mP('OPS Terminal is the internal app of the Flight Operations Standards Department (OPS). Use it to read and acknowledge OPS Bulletins, follow progress and open OPS tools.') +
-      mH('1.1 Tabs') + mTb(['Tab', 'What it is for'], [['Terminal', 'Home page: welcome card, your open bulletins and the gates to OPS tools'], ['Acknowledge', 'Your bulletins: read and acknowledge them'], ['Overview', 'Progress of all bulletins, My performance, My Team (division heads and the OPS Manager) and Detailed (CT)'], ['Settings (CT)', 'Administration for CT Admins and Super Admins']]) +
+      mH('1.1 Tabs') + mTb(['Tab', 'What it is for'], [['Terminal', 'Home page: welcome card, your open bulletins and the gates to OPS tools'], ['Acknowledge', 'Your bulletins: read and acknowledge them'], ['Overview', 'Progress of all bulletins, My performance, My Team (division heads and the OPS Manager) and Detailed (CT)'], ['Settings (CT)', 'Tools for CT Admins and Super Admins']]) +
       mNt('You only see what your role allows. Other tabs and sections are hidden.') +
-      mH('1.2 Roles') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin and Super Admin. One person can hold more than one role, and the rights add together. Chapters 5 and 6 explain each role.') +
-      mH('1.3 How to use this manual') + mP('Open this manual from <b>User&apos;s Manual</b> on the Terminal welcome card, or from <b>New here? Read the User&apos;s Manual</b> on the sign-in screen. You do not need to sign in to read it.') + mP('Everyone should read chapters 2 to 4 and chapter 8. Chapters 5 and 6 are for the roles named in them. You can switch this manual between English and Thai, and print it or save it as a PDF in either language. Turn the pages with the Previous and Next buttons at the bottom of the screen, or swipe left and right. Tap Contents to jump to a chapter.'),
-    t: mP('OPS Terminal คือแอปภายในของฝ่ายมาตรฐานการปฏิบัติการบิน (OPS) ใช้สำหรับอ่านและรับทราบ OPS Bulletin ติดตามความคืบหน้า และเปิดเครื่องมือของ OPS') +
-      mH('1.1 แท็บ') + mTb(['แท็บ', 'ใช้ทำอะไร'], [['Terminal', 'หน้าหลัก: การ์ดต้อนรับ bulletin ที่ยังไม่รับทราบ และประตู (Gate) ไปยังเครื่องมือของ OPS'], ['Acknowledge', 'bulletin ของท่าน: อ่านและรับทราบ'], ['Overview', 'ความคืบหน้าของทุก bulletin, My performance, My Team (หัวหน้ากองและ OPS Manager) และ Detailed (CT)'], ['Settings (CT)', 'งานผู้ดูแลสำหรับ CT Admin และ Super Admin']]) +
+      mH('1.2 Roles') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin and Super Admin. One person can hold more than one role, and the rights add together. Chapters 5 to 7 explain each role.') +
+      mH('1.3 How to use this manual') + mP('Open this manual from <b>User&apos;s Manual</b> on the Terminal welcome card, or from <b>New here? Read the User&apos;s Manual</b> on the sign-in screen. You do not need to sign in to read it.') + mP('Everyone should read chapters 2 to 4 and chapter 9. Chapters 5 to 7 are for the roles named in them. You can switch this manual between English and Thai, and print it or save it as a PDF in either language. Turn the pages with the Previous and Next buttons at the bottom of the screen, or swipe left and right. Tap Contents to jump to a chapter.'),
+    t: mP('OPS Terminal คือแอปภายในของฝ่ายมาตรฐานปฏิบัติการบิน (OPS) ใช้สำหรับอ่านและรับทราบ OPS Bulletin ติดตามความคืบหน้า และเปิดเครื่องมือของ OPS') +
+      mH('1.1 แท็บ') + mTb(['แท็บ', 'ใช้ทำอะไร'], [['Terminal', 'หน้าหลัก: การ์ดต้อนรับ bulletin ที่ยังไม่รับทราบ และประตู (Gate) ไปยังเครื่องมือของ OPS'], ['Acknowledge', 'bulletin ของท่าน: อ่านและรับทราบ'], ['Overview', 'ความคืบหน้าของทุก bulletin, My performance, My Team (หัวหน้ากองและ OPS Manager) และ Detailed (CT)'], ['Settings (CT)', 'เครื่องมือสำหรับ CT Admin และ Super Admin']]) +
       mNt('ท่านจะเห็นเฉพาะส่วนที่บทบาทของท่านมีสิทธิ์ แท็บและส่วนอื่นจะถูกซ่อน') +
-      mH('1.2 บทบาท') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin และ Super Admin หนึ่งคนอาจมีได้มากกว่าหนึ่งบทบาท และสิทธิ์จะรวมกัน บทที่ 5 และ 6 อธิบายแต่ละบทบาท') +
-      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือผู้ใช้</b> บนการ์ดต้อนรับในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือผู้ใช้</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 8 บทที่ 5 และ 6 สำหรับบทบาทที่ระบุไว้ ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
+      mH('1.2 บทบาท') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin และ Super Admin หนึ่งคนอาจมีได้มากกว่าหนึ่งบทบาท และสิทธิ์จะรวมกัน บทที่ 5 ถึง 7 อธิบายแต่ละบทบาท') +
+      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือผู้ใช้</b> บนการ์ดต้อนรับในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือผู้ใช้</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 9 ส่วนบทที่ 5 ถึง 7 อ่านเฉพาะบทที่ตรงกับบทบาทของท่าน ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
   { n: '2', en: 'How to access the apps', th: 'วิธีเข้าใช้งานแอป',
     e: mSt(['Open the OPS Terminal link that CT gave you, on your phone or computer.', 'Sign in with your name and PIN (chapter 3).', 'On the Terminal, the gates open other OPS tools, such as the calculators, the OPS Gateway and the CAAT website.', 'Bulletins open on CT SharePoint in a new browser tab.']) +
       mNt('<b>Microsoft sign-in.</b> If a link takes you to the Microsoft environment (for example SharePoint), you may be asked to sign in to your Microsoft account. We recommend choosing &quot;Stay signed in&quot; and letting your browser and/or device remember your password, where available.') +
       mNt('Use &quot;remember password&quot; only on your own phone or computer, never on a shared one.', true) +
-      mNt('Tip: add OPS Terminal to your phone&apos;s home screen so it opens in one tap (section 4.4).'),
+      mNt('Tip: add OPS Terminal to your phone&apos;s home screen so it opens in one tap (section 3.4).'),
     t: mSt(['เปิดลิงก์ OPS Terminal ที่ได้รับจาก CT ด้วยโทรศัพท์หรือคอมพิวเตอร์', 'เข้าสู่ระบบด้วยชื่อและ PIN ของท่าน (บทที่ 3)', 'บนหน้า Terminal ประตู (Gate) จะเปิดเครื่องมืออื่นของ OPS เช่น เครื่องคำนวณ OPS Gateway และเว็บไซต์ CAAT', 'Bulletin จะเปิดบน CT SharePoint ในแท็บใหม่ของเบราว์เซอร์']) +
       mNt('<b>การลงชื่อเข้าใช้ Microsoft</b> หากลิงก์พาท่านไปยังระบบของ Microsoft (เช่น SharePoint) ท่านอาจต้องลงชื่อเข้าใช้บัญชี Microsoft แนะนำให้เลือก &quot;Stay signed in&quot; และให้เบราว์เซอร์และ/หรืออุปกรณ์จดจำรหัสผ่าน ตามที่เครื่องรองรับ') +
       mNt('ใช้การจดจำรหัสผ่านเฉพาะโทรศัพท์หรือคอมพิวเตอร์ของท่านเอง ห้ามใช้กับเครื่องที่ใช้ร่วมกัน', true) +
-      mNt('เคล็ดลับ: เพิ่ม OPS Terminal ไว้บนหน้าจอโทรศัพท์ เพื่อเปิดได้ในแตะเดียว (ข้อ 4.4)') },
+      mNt('เคล็ดลับ: เพิ่ม OPS Terminal ไว้บนหน้าจอโทรศัพท์ เพื่อเปิดได้ในแตะเดียว (ข้อ 3.4)') },
   { n: '3', en: 'Getting started', th: 'เริ่มต้นใช้งาน',
     e: mH('3.1 First-time setup') + mP('You need the app link and a one-time code from CT. Your PIN is for OPS Terminal only.') +
       mSt(['Open OPS Terminal and choose your name. If your name is not in the list, ask CT to add you.', 'If you have no code yet, the screen shows ' + mM('Ask CT for your one-time code') + '. CT gives you a 4-digit code. It works once and for 3 days.', 'Enter the code in ' + mM('One-time code from CT') + '.', 'Create your own 4-digit PIN: ' + mM('Create a 4-digit PIN for the OPS Terminal app') + '.', 'The app opens on the Terminal. Next time, sign in with your name and PIN.']) +
       mH('3.2 Your PIN') + mP('Nobody can view your PIN, not even a Super Admin. To change it, tap your name at the top of the screen, choose <b>Change PIN</b>, then enter your current PIN and the new one twice.') +
       mH('3.3 Face ID (optional)') + mP('On a phone that supports it, tap your name at the top of the screen and choose <b>Turn on Face ID</b>. Next time, tap <b>Sign in with Face ID</b>. Your PIN still works as the fallback.') +
+      mH('3.4 Install on your phone') + mP('Installing puts an OPS Terminal icon on your phone. It opens full screen, like an app.') + mP('<b>iPhone</b>') + mSt(['Open the OPS Terminal link in Safari.', 'Tap the Share button.', 'Choose <b>Add to Home Screen</b>.']) + mP('<b>Android</b>') + mSt(['Open the OPS Terminal link in your browser.', 'Open the browser menu.', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.']) + mNt('Tip: on Android, an <b>Install</b> button may appear on the Terminal page. You can tap it instead. Once installed, the Terminal page shows ' + mM('This app is installed on this device.') + '') +
       mNt('This app is for internal use only. Do not share the app or your PIN outside the organization.', true),
     t: mH('3.1 การตั้งค่าครั้งแรก') + mP('ท่านต้องมีลิงก์แอปและรหัสใช้ครั้งเดียวจาก CT รหัส PIN ใช้กับ OPS Terminal เท่านั้น') +
       mSt(['เปิด OPS Terminal และเลือกชื่อของท่าน หากไม่พบชื่อในรายการ ให้แจ้ง CT เพิ่มชื่อ', 'หากยังไม่มีรหัส หน้าจอจะแสดง ' + mM('กรุณาขอรหัสใช้ครั้งเดียวจาก CT') + ' CT จะให้รหัส 4 หลัก ใช้ได้ครั้งเดียวและภายใน 3 วัน', 'ใส่รหัสในช่อง ' + mM('รหัสใช้ครั้งเดียวจาก CT'), 'ตั้งรหัส PIN 4 หลักของท่านเอง: ' + mM('ตั้งรหัส PIN 4 หลักสำหรับใช้งาน OPS Terminal App'), 'แอปจะเปิดที่หน้า Terminal ครั้งต่อไปให้เข้าสู่ระบบด้วยชื่อและ PIN']) +
       mH('3.2 รหัส PIN ของท่าน') + mP('ไม่มีใครดู PIN ของท่านได้ แม้แต่ Super Admin หากต้องการเปลี่ยน ให้แตะชื่อของท่านที่ด้านบนของหน้าจอ เลือก <b>เปลี่ยนรหัส PIN</b> แล้วใส่ PIN ปัจจุบัน และ PIN ใหม่สองครั้ง') +
       mH('3.3 Face ID (ทางเลือก)') + mP('บนโทรศัพท์ที่รองรับ แตะชื่อของท่านที่ด้านบนของหน้าจอ แล้วเลือก <b>เปิดใช้ Face ID</b> ครั้งต่อไปให้แตะ <b>เข้าสู่ระบบด้วย Face ID</b> รหัส PIN ยังใช้เป็นทางสำรองได้') +
+      mH('3.4 ติดตั้งบนโทรศัพท์') + mP('การติดตั้งจะสร้างไอคอน OPS Terminal บนโทรศัพท์ของท่าน เปิดเต็มหน้าจอเหมือนแอป') + mP('<b>iPhone</b>') + mSt(['เปิดลิงก์ OPS Terminal ใน Safari', 'แตะปุ่มแชร์ (Share)', 'เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen)']) + mP('<b>Android</b>') + mSt(['เปิดลิงก์ OPS Terminal ในเบราว์เซอร์', 'เปิดเมนูของเบราว์เซอร์', 'เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>']) + mNt('เคล็ดลับ: บน Android อาจมีปุ่ม <b>ติดตั้ง</b> ปรากฏบนหน้า Terminal แตะปุ่มนั้นแทนได้ เมื่อติดตั้งแล้ว หน้า Terminal จะแสดงข้อความ ' + mM('ติดตั้งแอปนี้บนอุปกรณ์เครื่องนี้แล้ว')) +
       mNt('แอปนี้ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร', true) },
   { n: '4', en: 'Everyday use', th: 'การใช้งานประจำวัน',
     e: mH('4.1 Acknowledge a bulletin') + mSt(['Sign in. Your open bulletins appear on the Terminal and in the Acknowledge tab.', 'Tap a bulletin, then <b>Open bulletin (SharePoint)</b> and read it.', 'If it has an understanding check, pass it first.', 'Tap ' + mM('I have read and understood this bulletin') + '.', 'When nothing is left, the app says ' + mM('Nothing left to acknowledge. Thank you!')]) +
       mH('4.2 Status meanings') + mTb(['Status', 'Meaning'], [['Not yet acknowledged', 'Waiting for you, before the deadline'], ['Acknowledged', 'Done, with the date'], ['Overdue', 'Past the deadline and not acknowledged'], ['Late', 'Acknowledged after the deadline'], ['Superseded', 'Replaced by a newer issue. Kept as a record of issue only. You do not acknowledge it and it is not counted.']]),
-    t: mH('4.1 การรับทราบ bulletin') + mSt(['เข้าสู่ระบบ bulletin ที่ยังไม่รับทราบจะแสดงบนหน้า Terminal และในแท็บ Acknowledge', 'แตะ bulletin แล้วกด <b>เปิด Bulletin (SharePoint)</b> เพื่ออ่าน', 'หากมีแบบทดสอบความเข้าใจ ต้องทำให้ผ่านก่อน', 'กด ' + mM('ข้าพเจ้าได้อ่านและเข้าใจ Bulletin ฉบับนี้แล้ว'), 'เมื่อไม่มีรายการค้าง แอปจะแสดง ' + mM('ไม่มี Bulletin ที่ค้างรับทราบ ขอบคุณ')]) +
-      mH('4.2 ความหมายของสถานะ') + mTb(['สถานะ', 'ความหมาย'], [['ยังไม่รับทราบ', 'รอท่านรับทราบ ก่อนถึงกำหนด'], ['รับทราบแล้ว', 'เรียบร้อย พร้อมวันที่'], ['เลยกำหนด (Overdue)', 'เลยกำหนดและยังไม่รับทราบ'], ['รับทราบล่าช้า (Late)', 'รับทราบหลังกำหนด'], ['ถูกแทนที่แล้ว (Superseded)', 'ถูกแทนที่ด้วยฉบับใหม่ เก็บเป็นบันทึกการออกเท่านั้น ไม่ต้องรับทราบและไม่นับ']]) },
+    t: mH('4.1 การรับทราบ bulletin') + mSt(['เข้าสู่ระบบ แล้วระบบจะแสดง bulletin ที่ยังไม่รับทราบบนหน้า Terminal และในแท็บ Acknowledge', 'แตะ bulletin แล้วกด <b>เปิด Bulletin (SharePoint)</b> เพื่ออ่าน', 'หากมีแบบทดสอบความเข้าใจ ต้องทำให้ผ่านก่อน', 'กด ' + mM('ข้าพเจ้าได้อ่านและเข้าใจ Bulletin ฉบับนี้แล้ว'), 'เมื่อไม่มีรายการค้าง แอปจะแสดง ' + mM('ไม่มี Bulletin ที่ค้างรับทราบ ขอบคุณ')]) +
+      mH('4.2 ความหมายของสถานะ') + mTb(['สถานะ', 'ความหมาย'], [['ยังไม่ได้รับทราบ', 'รอท่านรับทราบ ก่อนถึงกำหนด'], ['รับทราบแล้ว', 'เรียบร้อย พร้อมวันที่'], ['เกินกำหนด (Overdue)', 'เกินกำหนดและยังไม่รับทราบ'], ['รับทราบล่าช้า (Late)', 'รับทราบหลังกำหนด'], ['ถูกแทนที่แล้ว (Superseded)', 'ถูกแทนที่ด้วยฉบับใหม่ เก็บเป็นบันทึกการออกเท่านั้น ไม่ต้องรับทราบและไม่นับ']]) },
   { n: '4', cont: 1, en: 'Everyday use', th: 'การใช้งานประจำวัน',
-    e: mH('4.3 Security and sessions') + mTb(['Rule', 'Detail'], [['Idle sign-out', 'After 30 minutes without use'], ['Longest session', '3 hours, then sign in again'], ['PIN lock', 'After 10 wrong PINs in a row (section 8.2)'], ['Sharing', 'Internal use only. Do not share the app or your PIN outside the organization.']]) +
-      mH('4.4 Add a shortcut to your phone') + mSt(['On the Terminal welcome card, tap <b>Add a shortcut</b>.', 'Copy the link of the page you want, or open it in Safari.', 'In Safari, tap Share, then <b>Add to Home Screen</b>. The icon opens that page directly.']) +
+    e: mH('4.3 Security and sessions') + mTb(['Rule', 'Detail'], [['Idle sign-out', 'After 30 minutes without use'], ['Longest session', '3 hours, then sign in again'], ['PIN lock', 'After 10 wrong PINs in a row (section 9.2)'], ['Sharing', 'Internal use only. Do not share the app or your PIN outside the organization.']]) +
+      mH('4.4 Add a shortcut to your phone') + mSt(['On the Terminal welcome card, tap <b>Add a shortcut</b>.', 'Copy the link of the page you want, or open it in Safari.', 'In Safari, tap Share, then <b>Add to Home Screen</b>. The icon opens that page directly.']) + mP('To put the whole app on your phone, see section 3.4.') +
       mH('4.5 My performance') + mP('Open <b>Overview</b>, then <b>My performance</b> to see your own results: what needs attention, your on-time rate and late items. Only you see your own page.'),
-    t: mH('4.3 ความปลอดภัยและเซสชัน') + mTb(['หลักการ', 'รายละเอียด'], [['ออกจากระบบเมื่อไม่ใช้งาน', 'หลังไม่มีการใช้งาน 30 นาที'], ['เซสชันนานที่สุด', '3 ชั่วโมง แล้วต้องเข้าสู่ระบบใหม่'], ['PIN ถูกล็อก', 'เมื่อใส่ PIN ผิดติดกัน 10 ครั้ง (ข้อ 8.2)'], ['การเผยแพร่', 'ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร']]) +
-      mH('4.4 เพิ่มทางลัดบนโทรศัพท์') + mSt(['ที่การ์ดต้อนรับบนหน้า Terminal แตะ <b>Add a shortcut</b>', 'คัดลอกลิงก์ของหน้าที่ต้องการ หรือเปิดใน Safari', 'ใน Safari แตะ Share แล้วเลือก <b>Add to Home Screen</b> ไอคอนจะเปิดหน้านั้นโดยตรง']) +
+    t: mH('4.3 ความปลอดภัยและเซสชัน') + mTb(['หลักการ', 'รายละเอียด'], [['ออกจากระบบเมื่อไม่ใช้งาน', 'หลังไม่มีการใช้งาน 30 นาที'], ['เซสชันนานที่สุด', '3 ชั่วโมง แล้วต้องเข้าสู่ระบบใหม่'], ['PIN ถูกล็อก', 'เมื่อใส่ PIN ผิดติดกัน 10 ครั้ง (ข้อ 9.2)'], ['การแชร์แอป', 'ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร']]) +
+      mH('4.4 เพิ่มทางลัดบนโทรศัพท์') + mSt(['ที่การ์ดต้อนรับบนหน้า Terminal แตะ <b>Add a shortcut</b>', 'คัดลอกลิงก์ของหน้าที่ต้องการ หรือเปิดใน Safari', 'ใน Safari แตะ Share แล้วเลือก <b>Add to Home Screen</b> ไอคอนจะเปิดหน้านั้นโดยตรง']) + mP('หากต้องการติดตั้งทั้งแอปบนโทรศัพท์ ดูข้อ 3.4') +
       mH('4.5 My performance') + mP('เปิด <b>Overview</b> แล้วเลือก <b>My performance</b> เพื่อดูผลของท่านเอง: รายการที่ต้องดำเนินการ อัตราการรับทราบตรงเวลา และรายการที่ล่าช้า หน้านี้เห็นเฉพาะตัวท่าน') },
   { n: '5', en: 'Role guides', th: 'คู่มือตามบทบาท',
     e: mH('5.1 Head of Division') + mP('Open <b>Overview</b>, then <b>My Team</b>. You see your own division only: who has not acknowledged, who is overdue, and performance.') +
       mSt(['Use <b>Copy reminder</b> on a person&apos;s row to remind one person.', 'Use <b>Draft email to my team</b> for a message to the whole team.', 'Print, download or send a PDF, or download Excel for your division.']) +
       mH('5.2 OPS Manager') + mP('Under <b>Overview</b>, <b>My Team</b> opens Manager View, where you can pick any division (view only). <b>Detailed (CT)</b> shows all staff and division statistics, with reports. The Manager does not have Settings (CT).') +
-      mH('5.3 Acting OPS Manager') + mP('Everyone can see who is acting, on the Terminal welcome card and in the Acting OPS Manager calendar. GO members and Super Admins edit the calendar: select the days, then tap <b>Assign Acting OPS Manager</b>. CT Admins and the OPS Manager can view only.'),
-    t: mH('5.1 หัวหน้ากอง (Head of Division)') + mP('เปิด <b>Overview</b> แล้วเลือก <b>My Team</b> ท่านจะเห็นเฉพาะกองของท่าน: ใครยังไม่รับทราบ ใครเลยกำหนด และผลการดำเนินงาน') +
+      mH('5.3 Acting OPS Manager') + mP('Everyone can see who is acting, on the Terminal welcome card and in the Acting OPS Manager calendar. People with GO access and Super Admins edit the calendar: select the days, then tap <b>Assign Acting OPS Manager</b> (chapter 7). CT Admins and the OPS Manager can view only.'),
+    t: mH('5.1 หัวหน้ากอง (Head of Division)') + mP('เปิด <b>Overview</b> แล้วเลือก <b>My Team</b> ท่านจะเห็นเฉพาะกองของท่าน: ใครยังไม่รับทราบ ใครเกินกำหนด และผลการดำเนินงาน') +
       mSt(['ใช้ <b>Copy reminder</b> บนแถวของแต่ละคน เพื่อเตือนรายบุคคล', 'ใช้ <b>Draft email to my team</b> เพื่อร่างข้อความถึงทั้งทีม', 'พิมพ์ ดาวน์โหลดหรือส่ง PDF หรือดาวน์โหลด Excel ของกองท่าน']) +
       mH('5.2 OPS Manager') + mP('ใน <b>Overview</b> เมนู <b>My Team</b> จะเปิด Manager View ซึ่งเลือกดูกองใดก็ได้ (ดูอย่างเดียว) <b>Detailed (CT)</b> แสดงสถิติของเจ้าหน้าที่และทุกกอง พร้อมรายงาน OPS Manager ไม่มีแท็บ Settings (CT)') +
-      mH('5.3 ผู้รักษาการ OPS Manager') + mP('ทุกคนเห็นผู้รักษาการได้ที่การ์ดต้อนรับบนหน้า Terminal และในปฏิทิน Acting OPS Manager สมาชิก GO และ Super Admin แก้ไขปฏิทินได้: เลือกวัน แล้วกด <b>Assign Acting OPS Manager</b> CT Admin และ OPS Manager ดูได้อย่างเดียว') },
+      mH('5.3 ผู้ปฏิบัติหน้าที่แทน ผจก.OPS') + mP('ทุกคนเห็นว่าใครปฏิบัติหน้าที่แทนได้ที่การ์ดต้อนรับบนหน้า Terminal และในปฏิทิน Acting OPS Manager ผู้ที่มีสิทธิ์ GO และ Super Admin แก้ไขปฏิทินได้: เลือกวัน แล้วกด <b>Assign Acting OPS Manager</b> (บทที่ 7) CT Admin และ OPS Manager ดูได้อย่างเดียว') },
   { n: '5', cont: 1, en: 'Role guides', th: 'คู่มือตามบทบาท',
     e: mH('5.4 Reports (PDF and Excel)') + mP('CT Admins, the OPS Manager and Super Admins can print, preview, download or send a PDF, or download Excel. Heads can do the same for their own division. Superseded bulletins are listed separately as a record of issue: number, title and issue date only, with no counts.') +
       mH('5.5 Permissions at a glance') + mMx([['Acknowledge own bulletins', 'yyyyy'], ['My Team: own division', 'nynny'], ['My Team: any division (view)', 'nnyny'], ['Detailed (CT) and CT reports', 'nnyyy'], ['Settings (CT) tab', 'nnnyy'], ['Add or edit bulletins', 'nnnyy'], ['Add people, issue code, reset or unlock PIN', 'nnnyy'], ['Delete a bulletin', 'nnnny'], ['Roles, gates, backup and audit log', 'nnnny']]) +
-      mP('Roles add together. GO members also edit the Acting OPS Manager calendar.'),
+      mP('Roles add together. People with GO access also edit the Acting OPS Manager calendar.'),
     t: mH('5.4 รายงาน (PDF และ Excel)') + mP('CT Admin, OPS Manager และ Super Admin พิมพ์ ดูตัวอย่าง ดาวน์โหลดหรือส่ง PDF หรือดาวน์โหลด Excel ได้ หัวหน้ากองทำได้สำหรับกองของตนเอง bulletin ที่ถูกแทนที่จะแสดงแยกเป็นบันทึกการออก ได้แก่ เลขที่ ชื่อเรื่อง และวันที่ออก โดยไม่มีตัวเลขสถิติ') +
       mH('5.5 สิทธิ์โดยสรุป') + mMx([['รับทราบ bulletin ของตนเอง', 'yyyyy'], ['My Team: กองของตนเอง', 'nynny'], ['My Team: ทุกกอง (ดู)', 'nnyny'], ['Detailed (CT) และรายงาน CT', 'nnyyy'], ['แท็บ Settings (CT)', 'nnnyy'], ['เพิ่ม/แก้ไข bulletin', 'nnnyy'], ['เพิ่มบุคคล ออกรหัส รีเซ็ตหรือปลดล็อก PIN', 'nnnyy'], ['ลบ bulletin', 'nnnny'], ['บทบาท Gate การสำรองข้อมูล และ audit log', 'nnnny']], true) +
-      mP('บทบาทใช้ร่วมกันได้ สมาชิก GO แก้ไขปฏิทินผู้รักษาการ OPS Manager ได้ด้วย') },
-  { n: '6', en: 'CT administration', th: 'งานผู้ดูแล CT',
+      mP('บทบาทใช้ร่วมกันได้ ผู้ที่มีสิทธิ์ GO แก้ไขปฏิทินผู้ปฏิบัติหน้าที่แทน ผจก.OPS ได้ด้วย') },
+  { n: '6', en: 'Instructions for CT', th: 'คำแนะนำสำหรับ CT',
     e: mH('6.1 Add a person') + mSt(['Open <b>Settings (CT)</b>, then <b>Staff</b>.', 'Under <b>Add a person</b>, enter the name (first name and last-name initial) and the division. Both are required.', 'Save. The app creates a one-time code at once.', 'Use <b>Copy code</b>, <b>Copy as message</b> or <b>Send as Message</b> to give the code to the person. The code is shown only once.']) +
       mH('6.2 Publish a bulletin') + mSt(['Open <b>Settings (CT)</b>, then <b>Manage Bulletins</b>.', 'Under <b>Add a bulletin</b>, enter the Number, Title and SharePoint link.', 'Check the deadline. The default is 7 days.', 'Save, then copy the bulletin link for staff.']),
-    t: mH('6.1 เพิ่มบุคคล') + mSt(['เปิด <b>Settings (CT)</b> แล้วเลือก <b>Staff</b>', 'ใต้ <b>Add a person</b> กรอกชื่อ (ชื่อจริงและอักษรแรกของนามสกุล) และกอง ต้องกรอกทั้งสองช่อง', 'บันทึก แอปจะสร้างรหัสใช้ครั้งเดียวทันที', 'ใช้ <b>Copy code</b> <b>Copy as message</b> หรือ <b>Send as Message</b> เพื่อมอบรหัสให้ผู้นั้น รหัสจะแสดงเพียงครั้งเดียว']) +
+    t: mH('6.1 เพิ่มบุคคล') + mSt(['เปิด <b>Settings (CT)</b> แล้วเลือก <b>Staff</b>', 'ใต้ <b>Add a person</b> กรอกชื่อ (ชื่อจริงและอักษรแรกของนามสกุล) และกอง ต้องกรอกทั้งสองช่อง', 'บันทึก แอปจะสร้างรหัสใช้ครั้งเดียวทันที', 'ใช้ <b>Copy code</b>, <b>Copy as message</b> หรือ <b>Send as Message</b> เพื่อมอบรหัสให้ผู้นั้น รหัสจะแสดงเพียงครั้งเดียว']) +
       mH('6.2 เผยแพร่ bulletin') + mSt(['เปิด <b>Settings (CT)</b> แล้วเลือก <b>Manage Bulletins</b>', 'ใต้ <b>Add a bulletin</b> กรอกเลขที่ (Number) ชื่อเรื่อง (Title) และลิงก์ SharePoint', 'ตรวจสอบกำหนดรับทราบ ค่าเริ่มต้นคือ 7 วัน', 'บันทึก แล้วคัดลอกลิงก์ bulletin ส่งให้เจ้าหน้าที่']) },
-  { n: '6', cont: 1, en: 'CT administration', th: 'งานผู้ดูแล CT',
+  { n: '6', cont: 1, en: 'Instructions for CT', th: 'คำแนะนำสำหรับ CT',
     e: mH('6.3 Issue a code, reset or unlock a PIN') + mTb(['Button on the person&apos;s row', 'Use it when'], [['<b>Issue code</b>', 'The person has no PIN yet'], ['<b>Reset PIN</b>', 'The person forgot the PIN. It clears the old PIN and creates a new code'], ['<b>Unlock</b>', 'The PIN is locked and the person still remembers it']]) +
       mP('<b>Codes for everyone</b> (in Staff) issues codes to every active person with no PIN, and can unlock everyone who is locked. Nothing is deleted.') +
-      mH('6.4 Super Admin tasks') + mP('The <b>Super Admin Only</b> section is for Super Admins. It covers roles (Super Admin, CT access, OPS Manager, GO), who may be Acting OPS Manager, the default deadline, gates and the sign board, the occasion banner, health check and backup, the audit log and Data Controls.') +
+      mH('6.4 Super Admin tasks') + mP('The <b>Super Admin Only</b> section is for Super Admins. It covers roles (Super Admin, CT access, OPS Manager, GO), who may be Acting OPS Manager (chapter 7), the default deadline, gates and the sign board, the occasion banner, health check and backup, the audit log and Data Controls.') +
       mNt('Only a Super Admin can delete a bulletin, and every delete is recorded in the audit log. A Super Admin&apos;s locked PIN can only be unlocked by another Super Admin.', true),
     t: mH('6.3 ออกรหัส รีเซ็ต หรือปลดล็อก PIN') + mTb(['ปุ่มบนแถวของบุคคล', 'ใช้เมื่อ'], [['<b>Issue code</b>', 'ผู้นั้นยังไม่มี PIN'], ['<b>Reset PIN</b>', 'ผู้นั้นลืม PIN ระบบจะล้าง PIN เดิมและสร้างรหัสใหม่'], ['<b>Unlock</b>', 'PIN ถูกล็อก แต่ผู้นั้นยังจำ PIN ได้']]) +
       mP('<b>Codes for everyone</b> (ใน Staff) ออกรหัสให้ทุกคนที่ยังไม่มี PIN และปลดล็อกทุกคนที่ถูกล็อกได้ ไม่มีการลบข้อมูล') +
-      mH('6.4 งานของ Super Admin') + mP('ส่วน <b>Super Admin Only</b> สำหรับ Super Admin ครอบคลุมการกำหนดบทบาท (Super Admin, สิทธิ์ CT, OPS Manager, GO) รายชื่อผู้ที่รักษาการ OPS Manager ได้ กำหนดรับทราบเริ่มต้น Gate และป้าย ป้ายประกาศโอกาสพิเศษ การตรวจสุขภาพระบบและการสำรองข้อมูล audit log และ Data Controls') +
+      mH('6.4 งานของ Super Admin') + mP('ส่วน <b>Super Admin Only</b> สำหรับ Super Admin ครอบคลุมการกำหนดบทบาท (Super Admin, สิทธิ์ CT, OPS Manager, GO) รายชื่อผู้ที่ปฏิบัติหน้าที่แทน ผจก.OPS ได้ (บทที่ 7) กำหนดรับทราบเริ่มต้น Gate และป้าย ป้ายประกาศโอกาสพิเศษ การตรวจสุขภาพระบบและการสำรองข้อมูล audit log และ Data Controls') +
       mNt('เฉพาะ Super Admin เท่านั้นที่ลบ bulletin ได้ และทุกการลบจะบันทึกใน audit log PIN ของ Super Admin ที่ถูกล็อก ปลดล็อกได้โดย Super Admin อื่นเท่านั้น', true) },
-  { n: '7', en: 'FAQs', th: 'คำถามที่พบบ่อย',
+  { n: '7', en: 'Instructions for GO', th: 'คำแนะนำสำหรับ GO',
+    e: mH('7.1 What GO access is') + mP('GO access lets a person edit the Acting OPS Manager calendar, which shows who acts for the OPS Manager on each day. Everything else stays the same as for normal staff.') + mP('Everyone who is signed in can see the calendar. Only people with GO access and Super Admins can change it. CT Admins and the OPS Manager can view it only.') +
+      mNt('GO access is not the same as the GO Division. Members of the GO Division do not acknowledge bulletins (' + mM('GO Division does not acknowledge bulletins.') + '). GO access is given to one person, and a person from any division can have it.') +
+      mH('7.2 Give or remove GO access') + mP('Only a Super Admin in CT can do this. A CT Admin who is not a Super Admin cannot.') +
+      mSt(['Sign in as a Super Admin and open <b>Super Admin Only</b>.', 'Find the card <b>GO (Acting OPS Manager calendar)</b>.', 'Choose the person in the list, then tap <b>Add</b>. The name appears on the card.']) +
+      mP('For a new person who needs GO access, go to <b>Settings (CT)</b>, <b>Staff</b>, <b>Add a person</b> (section 6.1) and tick <b>GO access</b>. The one-time code works as in section 6.1.') +
+      mP('To remove GO access, tap <b>Remove</b> next to the name on the same card and confirm. The person can still see the calendar but can no longer change it. If they had the calendar open, their next save is refused with ' + mM('Only GO staff and Super Admins can change this calendar.')) +
+      mNt('Giving and removing GO access is recorded in the audit log (Gave GO access, Removed GO access).') +
+      mH('7.3 Who can be chosen as acting') + mP('GO members can only pick people from a separate list, set by a Super Admin. In <b>Super Admin Only</b>, the card <b>Acting OPS Managers</b> shows it. To add a name, choose the person and tap <b>Add</b>. To take a name off, tap <b>Remove</b>. Removing a name keeps the days already assigned to that person.') +
+      mNt('If a search shows ' + mM('Nobody found.') + ', that person is not on the list yet. Ask a Super Admin to add them.'),
+    t: mH('7.1 สิทธิ์ GO คืออะไร') + mP('สิทธิ์ GO ทำให้ผู้ใช้แก้ไขปฏิทินผู้ปฏิบัติหน้าที่แทน ผจก.OPS ได้ ปฏิทินนี้แสดงว่าใครปฏิบัติหน้าที่แทน OPS Manager ในแต่ละวัน ส่วนอื่นเหมือนเจ้าหน้าที่ทั่วไป') + mP('ทุกคนที่เข้าสู่ระบบดูปฏิทินได้ แต่เฉพาะผู้ที่มีสิทธิ์ GO และ Super Admin เท่านั้นที่แก้ไขได้ CT Admin และ OPS Manager ดูได้อย่างเดียว') +
+      mNt('สิทธิ์ GO ไม่เหมือนกับ Division GO สมาชิก Division GO ไม่ต้องรับทราบ bulletin (' + mM('Division GO ไม่ต้องกดรับทราบ Bulletin') + ') ส่วนสิทธิ์ GO ให้เป็นรายบุคคล และผู้ที่อยู่กองใดก็ได้มีสิทธิ์นี้ได้') +
+      mH('7.2 ให้หรือถอนสิทธิ์ GO') + mP('ทำได้เฉพาะ Super Admin ของ CT เท่านั้น CT Admin ที่ไม่ใช่ Super Admin ทำไม่ได้') +
+      mSt(['เข้าสู่ระบบด้วย Super Admin แล้วเปิด <b>Super Admin Only</b>', 'หาการ์ด <b>GO (Acting OPS Manager calendar)</b>', 'เลือกบุคคลจากรายการ แล้วกด <b>Add</b> ชื่อจะปรากฏบนการ์ด']) +
+      mP('หากเป็นบุคคลใหม่ที่ต้องมีสิทธิ์ GO ให้ไปที่ <b>Settings (CT)</b> เลือก <b>Staff</b> แล้วใช้ <b>Add a person</b> (ข้อ 6.1) แล้วติ๊ก <b>GO access</b> รหัสใช้ครั้งเดียวใช้เหมือนข้อ 6.1') +
+      mP('หากต้องการถอนสิทธิ์ กด <b>Remove</b> ข้างชื่อบนการ์ดเดียวกัน แล้วยืนยัน ผู้นั้นยังดูปฏิทินได้ แต่แก้ไขไม่ได้อีก หากเปิดปฏิทินค้างไว้ การบันทึกครั้งถัดไปจะถูกปฏิเสธพร้อมข้อความ ' + mM('เฉพาะเจ้าหน้าที่ GO และ Super Admin เท่านั้นที่แก้ไขปฏิทินนี้ได้')) +
+      mNt('การให้และถอนสิทธิ์ GO บันทึกใน audit log (Gave GO access, Removed GO access)') +
+      mH('7.3 ใครเลือกเป็นผู้ปฏิบัติหน้าที่แทนได้') + mP('ผู้ที่มีสิทธิ์ GO เลือกได้เฉพาะบุคคลจากรายชื่อแยกต่างหากที่ Super Admin กำหนด ใน <b>Super Admin Only</b> การ์ด <b>Acting OPS Managers</b> แสดงรายชื่อนี้ เพิ่มชื่อโดยเลือกบุคคลแล้วกด <b>Add</b> นำชื่อออกโดยกด <b>Remove</b> การนำชื่อออกไม่กระทบวันที่กำหนดไว้แล้วของผู้นั้น') +
+      mNt('หากค้นหาแล้วขึ้น ' + mM('ไม่พบรายชื่อ') + ' แสดงว่าผู้นั้นยังไม่อยู่ในรายชื่อ ให้ขอ Super Admin เพิ่ม') },
+  { n: '7', cont: 1, en: 'Instructions for GO', th: 'คำแนะนำสำหรับ GO',
+    e: mH('7.4 Open the calendar') + mP('On the Terminal, tap <b>Open the Acting OPS Manager calendar</b> on the welcome card, or open the <b>Acting OPS Manager</b> gate. Use the arrows or the month list to change month.') + mP('Each day shows the person acting, in that person&apos;s colour. The key above the calendar lists each person and their number of days that month. You can change today and any later day. Earlier days are locked. For people with GO access the heading reads ' + mM('Select days, then pick who acts.')) +
+      mH('7.5 Select several days at once') + mTb(['On', 'How'], [['Computer', 'Click a day to select it and click again to unselect. For days in a row, press on the first day and drag across the others (dragging from a selected day unselects them). Or click the first day, hold <b>Shift</b> and click the last day: every day between is selected.'], ['Phone or tablet', 'Tap each day to select it and tap again to unselect. Dragging and Shift do not work on a touch screen, so select the days one at a time.']]) +
+      mP('You can change month and keep selecting. The bar under the calendar shows how many days are selected (' + mM('3 days selected') + '). Tap <b>Deselect</b> to clear the selection.') +
+      mH('7.6 Add or change who acts') + mSt(['Select the days.', 'In the bar under the calendar, tap a name to assign that person. For someone not shown, tap <b>Assign Acting OPS Manager</b>, search by name or division and tap the person.', 'The change saves at once. You see ' + mM('Saved: 3 days for Name') + '.']) +
+      mP('To change who acts, select the same days and assign the new person. If some days already have someone else, the app asks ' + mM('Replace existing assignments?') + ' and tells you how many days. Tap <b>Replace</b> to continue or <b>Cancel</b> to keep them.'),
+    t: mH('7.4 เปิดปฏิทิน') + mP('บนหน้า Terminal กด <b>เปิดปฏิทินผู้ปฏิบัติหน้าที่แทน ผจก.OPS</b> บนการ์ดต้อนรับ หรือเปิด Gate Acting OPS Manager ใช้ลูกศรหรือรายการเดือนเพื่อเปลี่ยนเดือน') + mP('แต่ละวันแสดงชื่อผู้ปฏิบัติหน้าที่แทนด้วยสีประจำบุคคล แถบรายชื่อสีเหนือปฏิทินบอกชื่อและจำนวนวันของแต่ละคนในเดือนนั้น แก้ไขได้ตั้งแต่วันนี้เป็นต้นไป วันที่ผ่านมาแล้วถูกล็อก สำหรับผู้ที่มีสิทธิ์ GO หัวข้อจะแสดง ' + mM('เลือกวัน แล้วเลือกผู้ปฏิบัติหน้าที่แทน')) +
+      mH('7.5 เลือกหลายวันพร้อมกัน') + mTb(['อุปกรณ์', 'วิธีเลือก'], [['คอมพิวเตอร์', 'คลิกวันเพื่อเลือก คลิกซ้ำเพื่อยกเลิก หากเป็นวันติดกัน ให้กดที่วันแรกค้างไว้แล้วลากผ่านวันอื่น (ลากเริ่มจากวันที่เลือกอยู่แล้วจะเป็นการยกเลิก) หรือคลิกวันแรก กด <b>Shift</b> ค้างแล้วคลิกวันสุดท้าย ทุกวันที่อยู่ระหว่างกลางจะถูกเลือก'], ['โทรศัพท์หรือแท็บเล็ต', 'แตะแต่ละวันเพื่อเลือก แตะซ้ำเพื่อยกเลิก หน้าจอสัมผัสไม่รองรับการลากและ Shift จึงต้องเลือกทีละวัน']]) +
+      mP('เปลี่ยนเดือนแล้วเลือกต่อได้ แถบใต้ปฏิทินแสดงจำนวนวันที่เลือก (' + mM('เลือกแล้ว 3 วัน') + ') กด <b>ยกเลิกการเลือก</b> (Deselect) เพื่อล้างการเลือก') +
+      mH('7.6 เพิ่มหรือเปลี่ยนผู้ปฏิบัติหน้าที่แทน') + mSt(['เลือกวัน', 'ในแถบใต้ปฏิทิน กดชื่อเพื่อมอบหมายให้ผู้นั้น หากไม่เห็นชื่อ ให้กด <b>มอบหมายผู้ปฏิบัติหน้าที่แทน ผจก.OPS</b> (Assign Acting OPS Manager) ค้นหาด้วยชื่อหรือกอง แล้วกดเลือกบุคคล', 'การเปลี่ยนแปลงบันทึกทันที และขึ้นข้อความ ' + mM('บันทึกแล้ว: 3 วัน สำหรับ ชื่อ')]) +
+      mP('หากต้องการเปลี่ยนตัว ให้เลือกวันเดิมแล้วมอบหมายบุคคลใหม่ หากบางวันมีผู้อื่นอยู่แล้ว แอปจะถาม ' + mM('แทนที่ผู้ที่กำหนดไว้เดิมหรือไม่') + ' พร้อมจำนวนวัน กด <b>แทนที่</b> (Replace) เพื่อดำเนินการต่อ หรือ <b>ยกเลิก</b> (Cancel) เพื่อคงไว้') },
+  { n: '7', cont: 1, en: 'Instructions for GO', th: 'คำแนะนำสำหรับ GO',
+    e: mH('7.7 Remove an acting manager') + mSt(['Select the days that have someone acting.', 'Tap <b>Clear days</b>.', 'The app asks ' + mM('Clear the selected days?') + ' and how many days will have nobody acting. Tap <b>Clear</b>.']) +
+      mP('If none of the selected days has anyone assigned, you see ' + mM('None of the selected days has anyone assigned.')) +
+      mH('7.8 Hand-over note') + mP('A hand-over note passes on open items to the person acting. Select days that already have someone acting, tap <b>Hand-over note</b>, write up to 500 characters (for example open items, calls due, things to watch) and tap <b>Save note</b>. To delete a note, select the days, open the note and tap <b>Remove note</b>.') +
+      mP('The note is seen by GO, Super Admin, CT, the OPS Manager and the person acting that day. Days with a note show a small marker, and the notes are listed under the calendar for those who can see them.') +
+      mH('7.9 Good to know') + mNt('Everyone sees the result. The Terminal welcome card shows who is acting today and the next 7 days, and a person who is acting sees their own days.') +
+      mNt('Every change is recorded in the audit log (Set acting days, Cleared acting days, Saved hand-over note), so a Super Admin can review it.') +
+      mH('7.10 Messages and fixes') + mTb(['You see', 'What to do'], [['You can see the calendar but cannot select a day', 'You do not have GO access. Ask a CT Super Admin (section 7.2). Past days cannot be selected by anyone.'], [mM('Only GO staff and Super Admins can change this calendar.'), 'GO access was removed or you never had it. Ask a CT Super Admin.'], [mM('The change could not be saved. Try again.'), 'Check your connection and try again. The change was not saved.'], [mM('The calendar could not be loaded.'), 'Tap <b>Try again</b>.']]),
+    t: mH('7.7 นำผู้ปฏิบัติหน้าที่แทนออก') + mSt(['เลือกวันที่มีผู้ปฏิบัติหน้าที่แทนอยู่', 'กด <b>ล้างวันที่เลือก</b> (Clear days)', 'แอปถาม ' + mM('ล้างวันที่เลือกหรือไม่') + ' และบอกจำนวนวันที่จะไม่มีผู้ปฏิบัติหน้าที่แทน กด <b>ล้าง</b> (Clear)']) +
+      mP('หากวันที่เลือกไม่มีผู้ใดอยู่ จะขึ้นข้อความ ' + mM('วันที่เลือกยังไม่มีผู้ปฏิบัติหน้าที่แทน')) +
+      mH('7.8 บันทึกส่งต่องาน') + mP('บันทึกส่งต่องานใช้ส่งต่อเรื่องค้างให้ผู้ปฏิบัติหน้าที่แทน เลือกวันที่มีผู้ปฏิบัติหน้าที่แทนแล้ว กด <b>บันทึกส่งต่องาน</b> (Hand-over note) พิมพ์ไม่เกิน 500 ตัวอักษร (เช่น งานค้าง สายที่ต้องโทร สิ่งที่ต้องติดตาม) แล้วกด <b>บันทึก</b> หากต้องการลบ ให้เลือกวัน เปิดบันทึก แล้วกด <b>ลบบันทึก</b>') +
+      mP('GO, Super Admin, CT, OPS Manager และผู้ที่ปฏิบัติหน้าที่แทนในวันนั้นมองเห็นบันทึกนี้ วันที่มีบันทึกจะมีเครื่องหมายเล็ก ๆ และบันทึกจะแสดงเป็นรายการใต้ปฏิทินสำหรับผู้ที่เห็นได้') +
+      mH('7.9 ควรรู้') + mNt('ทุกคนเห็นการเปลี่ยนแปลง การ์ดต้อนรับบนหน้า Terminal แสดงว่าวันนี้ใครปฏิบัติหน้าที่แทนและ 7 วันถัดไป และผู้ที่ปฏิบัติหน้าที่แทนจะเห็นวันของตนเอง') +
+      mNt('ทุกการเปลี่ยนแปลงบันทึกใน audit log (Set acting days, Cleared acting days, Saved hand-over note) Super Admin ตรวจสอบได้') +
+      mH('7.10 ข้อความและวิธีแก้') + mTb(['สิ่งที่เห็น', 'วิธีแก้'], [['เห็นปฏิทินแต่เลือกวันไม่ได้', 'ท่านไม่มีสิทธิ์ GO ให้ขอ CT Super Admin (ข้อ 7.2) วันที่ผ่านมาแล้วไม่มีใครเลือกได้'], [mM('เฉพาะเจ้าหน้าที่ GO และ Super Admin เท่านั้นที่แก้ไขปฏิทินนี้ได้'), 'สิทธิ์ GO ถูกถอนหรือท่านไม่เคยมี ให้ขอ CT Super Admin'], [mM('บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง'), 'ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง การเปลี่ยนแปลงยังไม่ถูกบันทึก'], [mM('โหลดปฏิทินไม่สำเร็จ'), 'กด <b>ลองอีกครั้ง</b>']]) },
+  { n: '8', en: 'FAQs', th: 'คำถามที่พบบ่อย',
     e: mQ('Can anyone see my PIN?', 'No. PINs cannot be viewed by anyone, including Super Admins.') + mQ('How do I change my PIN?', 'Tap your name at the top of the screen and choose Change PIN.') +
       mQ('How long do I stay signed in?', 'Up to 30 minutes without use, and 3 hours at most.') + mQ('Do I acknowledge a Superseded bulletin?', 'No. It is kept as a record of issue and is not counted.') +
-      mQ('I am in GO and cannot acknowledge.', 'That is expected. ' + mM('GO Division does not acknowledge bulletins.')) + mQ('Who sees my acknowledgments?', 'Overall progress is visible to everyone. Details by person are for your Head of Division, the OPS Manager, CT and Super Admins.') +
+      mQ('I am in the GO Division and cannot acknowledge.', 'That is expected. ' + mM('GO Division does not acknowledge bulletins.')) + mQ('Who sees my acknowledgments?', 'Overall progress is visible to everyone. Details by person are for your Head of Division, the OPS Manager, CT and Super Admins.') +
       mQ('Can I share the app link?', 'Not outside the organization. It is for internal use only.'),
     t: mQ('มีใครเห็น PIN ของฉันได้ไหม', 'ไม่ได้ ไม่มีใครดู PIN ได้ รวมถึง Super Admin') + mQ('เปลี่ยน PIN อย่างไร', 'แตะชื่อของท่านที่ด้านบนของหน้าจอ แล้วเลือกเปลี่ยนรหัส PIN') +
       mQ('อยู่ในระบบได้นานเท่าไร', 'ไม่ใช้งานได้ไม่เกิน 30 นาที และนานที่สุด 3 ชั่วโมง') + mQ('ต้องรับทราบ bulletin ที่ถูกแทนที่แล้วหรือไม่', 'ไม่ต้อง เก็บเป็นบันทึกการออกและไม่นับ') +
-      mQ('ฉันอยู่ GO แต่รับทราบไม่ได้', 'เป็นไปตามปกติ GO Division ไม่ต้องรับทราบ bulletin') + mQ('ใครเห็นการรับทราบของฉันบ้าง', 'ความคืบหน้าโดยรวมทุกคนเห็นได้ รายละเอียดรายบุคคลเห็นได้โดยหัวหน้ากองของท่าน OPS Manager CT และ Super Admin') +
-      mQ('แชร์ลิงก์แอปได้ไหม', 'ไม่ได้นอกองค์กร แอปนี้ใช้ภายในเท่านั้น') },
-  { n: '8', en: 'Troubleshooting', th: 'การแก้ปัญหา',
-    e: mH('8.1 Forgot your PIN') + mP('The sign-in screen says ' + mM('Forgot your PIN? Please contact CT.') + ' You cannot reset it yourself.') +
+      mQ('ฉันอยู่ Division GO แต่รับทราบไม่ได้', 'เป็นไปตามปกติ ' + mM('Division GO ไม่ต้องกดรับทราบ Bulletin')) + mQ('ใครเห็นการรับทราบของฉันบ้าง', 'ความคืบหน้าโดยรวมทุกคนเห็นได้ รายละเอียดรายบุคคลเห็นได้โดยหัวหน้ากองของท่าน OPS Manager CT และ Super Admin') +
+      mQ('แชร์ลิงก์แอปได้ไหม', 'แชร์ได้เฉพาะภายในองค์กร ห้ามส่งให้บุคคลภายนอก แอปนี้ใช้ภายในเท่านั้น') },
+  { n: '9', en: 'Troubleshooting', th: 'การแก้ปัญหา',
+    e: mH('9.1 Forgot your PIN') + mP('The sign-in screen says ' + mM('Forgot your PIN? Please contact CT.') + ' You cannot reset it yourself.') +
       mSt(['Contact CT: ' + MAN_CT + '.', 'CT resets your PIN. The old PIN is cleared and CT gives you a new 4-digit one-time code.', 'Open the app, choose your name and enter the code.', 'Create a new PIN.']) +
       mNt('<b>You know your PIN but want a new one?</b> Sign in and use Change PIN (section 3.2).') +
       mNt('<b>Code not used within 3 days?</b> It expires. Ask CT for a new one.') +
       mNt('<b>Face ID users:</b> after a new PIN, sign in with the PIN, then turn Face ID on again.'),
-    t: mH('8.1 ลืมรหัส PIN') + mP('หน้าเข้าสู่ระบบแสดง ' + mM('ลืมรหัส PIN? กรุณาติดต่อ CT') + ' ท่านรีเซ็ตเองไม่ได้') +
+    t: mH('9.1 ลืมรหัส PIN') + mP('หน้าเข้าสู่ระบบแสดง ' + mM('ลืมรหัส PIN? กรุณาติดต่อ CT') + ' ท่านรีเซ็ตเองไม่ได้') +
       mSt(['ติดต่อ CT: ' + MAN_CT, 'CT รีเซ็ต PIN ให้ PIN เดิมจะถูกล้าง และ CT ให้รหัสใช้ครั้งเดียว 4 หลักใหม่', 'เปิดแอป เลือกชื่อ และใส่รหัส', 'ตั้ง PIN ใหม่']) +
       mNt('<b>จำ PIN ได้แต่ต้องการเปลี่ยน?</b> เข้าสู่ระบบแล้วใช้ เปลี่ยนรหัส PIN (ข้อ 3.2)') +
       mNt('<b>ไม่ได้ใช้รหัสภายใน 3 วัน?</b> รหัสจะหมดอายุ ขอรหัสใหม่จาก CT') +
       mNt('<b>ผู้ใช้ Face ID:</b> หลังตั้ง PIN ใหม่ ให้เข้าสู่ระบบด้วย PIN แล้วเปิด Face ID อีกครั้ง') },
-  { n: '8', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
-    e: mH('8.2 PIN locked after 10 wrong tries') + mP('Each wrong PIN shows ' + mM('Incorrect PIN. Please try again.') + ' After 10 wrong PINs in a row you see:') +
+  { n: '9', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
+    e: mH('9.2 PIN locked after 10 wrong tries') + mP('Each wrong PIN shows ' + mM('Incorrect PIN. Please try again.') + ' After 10 wrong PINs in a row you see:') +
       mNt(mM('This PIN is locked after 10 wrong attempts. Please contact CT.'), true) +
       mSt(['Contact CT: ' + MAN_CT + '.', 'If you remember your PIN, CT taps <b>Unlock</b>. Your same PIN works again.', 'If you forgot it, CT uses <b>Reset PIN</b> and gives you a new code. Then follow 8.1 from step 3.']) +
       mNt('<b>For CT:</b> the Staff list shows a red <b>Locked</b> chip. A Super Admin&apos;s lock needs another Super Admin to unlock it.'),
-    t: mH('8.2 PIN ถูกล็อกหลังใส่ผิด 10 ครั้ง') + mP('ใส่ PIN ผิดแต่ละครั้งจะแสดง ' + mM('Incorrect PIN. Please try again.') + ' เมื่อผิดติดกันครบ 10 ครั้ง จะแสดง:') +
+    t: mH('9.2 PIN ถูกล็อกหลังใส่ผิด 10 ครั้ง') + mP('ใส่ PIN ผิดแต่ละครั้งจะแสดง ' + mM('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง') + ' เมื่อผิดติดกันครบ 10 ครั้ง จะแสดง:') +
       mNt(mM('รหัส PIN ถูกล็อกเนื่องจากใส่ผิดครบ 10 ครั้ง กรุณาติดต่อ CT'), true) +
-      mSt(['ติดต่อ CT: ' + MAN_CT, 'หากจำ PIN ได้ CT จะกด <b>Unlock</b> แล้วใช้ PIN เดิมได้ทันที', 'หากลืม CT จะใช้ <b>Reset PIN</b> และให้รหัสใหม่ แล้วทำตามข้อ 8.1 ตั้งแต่ขั้นที่ 3']) +
+      mSt(['ติดต่อ CT: ' + MAN_CT, 'หากจำ PIN ได้ CT จะกด <b>Unlock</b> แล้วใช้ PIN เดิมได้ทันที', 'หากลืม CT จะใช้ <b>Reset PIN</b> และให้รหัสใหม่ แล้วทำตามข้อ 9.1 ตั้งแต่ขั้นที่ 3']) +
       mNt('<b>สำหรับ CT:</b> รายชื่อใน Staff จะแสดงป้าย <b>Locked</b> สีแดง การล็อกของ Super Admin ต้องให้ Super Admin อื่นปลดล็อก') },
-  { n: '8', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
-    e: mH('8.3 Other issues') + mTb(['You see', 'What to do'], [
+  { n: '9', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
+    e: mH('9.3 Other issues') + mTb(['You see', 'What to do'], [
         [mM('This one-time code has expired. Please ask CT for a new one.'), 'Codes last 3 days. Ask CT for a new one.'],
         [mM('The one-time code is not correct. Please check it with CT.'), 'Check the 4 digits with CT.'],
         [mM('Ask CT for your one-time code'), 'You have no PIN and no code yet. Contact CT.'],
@@ -271,17 +320,17 @@ function manPages(){
         [mM('Face ID did not work. Please use your PIN.'), 'Use your PIN. If your PIN changed, turn Face ID on again.'],
         ['Your name is not in the list', 'Ask CT to add you.'],
         ['A SharePoint link asks you to sign in', 'Sign in with your Microsoft account (chapter 2).']]),
-    t: mH('8.3 ปัญหาอื่น ๆ') + mTb(['สิ่งที่เห็น', 'วิธีแก้'], [
+    t: mH('9.3 ปัญหาอื่น ๆ') + mTb(['สิ่งที่เห็น', 'วิธีแก้'], [
         [mM('รหัสใช้ครั้งเดียวหมดอายุแล้ว กรุณาขอรหัสใหม่จาก CT'), 'รหัสใช้ได้ 3 วัน ขอรหัสใหม่จาก CT'],
         [mM('รหัสใช้ครั้งเดียวไม่ถูกต้อง กรุณาตรวจสอบกับ CT'), 'ตรวจสอบเลข 4 หลักกับ CT'],
         [mM('กรุณาขอรหัสใช้ครั้งเดียวจาก CT'), 'ท่านยังไม่มี PIN และยังไม่มีรหัส ติดต่อ CT'],
-        [mM('ชื่อนี้ตั้งรหัส PIN แล้ว กรุณากรอกรหัสเดิม'), 'ใส่ PIN ของท่าน หากลืมดูข้อ 8.1'],
+        [mM('ชื่อนี้ตั้งรหัส PIN แล้ว กรุณากรอกรหัสเดิม'), 'ใส่ PIN ของท่าน หากลืมดูข้อ 9.1'],
         [mM('ระบบออกจากระบบให้อัตโนมัติ เนื่องจากไม่มีการใช้งานเกิน 30 นาที'), 'เข้าสู่ระบบอีกครั้ง เซสชันสิ้นสุดเมื่อครบ 3 ชั่วโมงด้วย'],
         [mM('ระบบไม่พร้อมใช้งานชั่วคราว กรุณาลองใหม่ในอีกสักครู่'), 'รอสักครู่ แล้วกด Try again'],
         [mM('Face ID ใช้งานไม่ได้ กรุณาใช้รหัส PIN'), 'ใช้ PIN หาก PIN เปลี่ยน ให้เปิด Face ID อีกครั้ง'],
         ['ไม่พบชื่อของท่านในรายการ', 'แจ้ง CT เพิ่มชื่อ'],
         ['ลิงก์ SharePoint ขอให้ลงชื่อเข้าใช้', 'ลงชื่อเข้าใช้ด้วยบัญชี Microsoft (บทที่ 2)']]) },
-  { n: '9', en: 'Support and contact', th: 'การขอความช่วยเหลือและติดต่อ',
+  { n: '10', en: 'Support and contact', th: 'การขอความช่วยเหลือและติดต่อ',
     e: mP('For any problem with sign-in, codes, access or bulletins, contact CT first.') + mNt('<b>Ask CT</b><br>ops_ct@caat.or.th') +
       mP('When you write, include your name, your division and what the screen says.') + mP('The app version is shown at the bottom of the app. This manual is for the version on its cover.') +
       mNt('Internal use only. Do not share the app or your PIN outside the organization.', true),
@@ -289,8 +338,8 @@ function manPages(){
       mP('เมื่อติดต่อ โปรดแจ้งชื่อ กอง และข้อความที่ปรากฏบนหน้าจอ') + mP('เวอร์ชันของแอปแสดงที่ด้านล่างของแอป คู่มือนี้ใช้กับเวอร์ชันที่ระบุบนปก') +
       mNt('ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร', true) },
   { n: 'A', en: 'Glossary', th: 'อภิธานศัพท์',
-    e: mTb(['Term', 'Meaning'], [['Superseded', 'A bulletin replaced by a newer issue. Kept as a record of issue and not counted.'], ['One-time code', 'A 4-digit code from CT. It works once, for 3 days, and lets you set a PIN.'], ['Overdue', 'Not acknowledged by the deadline.'], ['Head of Division', 'The person who leads a division and sees that division in My Team.'], ['OPS Manager', 'The Manager role, with Manager View in My Team and Detailed (CT).'], ['GO', 'A group in the app. Its members edit the Acting OPS Manager calendar and do not acknowledge bulletins.']]),
-    t: mTb(['คำศัพท์', 'ความหมาย'], [['Superseded (ถูกแทนที่แล้ว)', 'bulletin ที่ถูกแทนที่ด้วยฉบับใหม่ เก็บเป็นบันทึกการออกและไม่นับ'], ['One-time code (รหัสใช้ครั้งเดียว)', 'รหัส 4 หลักจาก CT ใช้ได้ครั้งเดียวภายใน 3 วัน เพื่อตั้ง PIN'], ['Overdue (เลยกำหนด)', 'ยังไม่รับทราบเมื่อพ้นกำหนด'], ['Head of Division (หัวหน้ากอง)', 'ผู้นำกอง และเห็นกองของตนใน My Team'], ['OPS Manager', 'บทบาท Manager มี Manager View ใน My Team และ Detailed (CT)'], ['GO', 'กลุ่มในแอป สมาชิกแก้ไขปฏิทินผู้รักษาการ OPS Manager และไม่ต้องรับทราบ bulletin']]) },
+    e: mTb(['Term', 'Meaning'], [['Superseded', 'A bulletin replaced by a newer issue. Kept as a record of issue and not counted.'], ['One-time code', 'A 4-digit code from CT. It works once, for 3 days, and lets you set a PIN.'], ['Overdue', 'Not acknowledged by the deadline.'], ['Head of Division', 'The person who leads a division and sees that division in My Team.'], ['OPS Manager', 'The Manager role, with Manager View in My Team and Detailed (CT).'], ['GO', 'People with GO access edit the Acting OPS Manager calendar (chapter 7). GO Division is separate: its members do not acknowledge bulletins.']]),
+    t: mTb(['คำศัพท์', 'ความหมาย'], [['Superseded (ถูกแทนที่แล้ว)', 'bulletin ที่ถูกแทนที่ด้วยฉบับใหม่ เก็บเป็นบันทึกการออกและไม่นับ'], ['One-time code (รหัสใช้ครั้งเดียว)', 'รหัส 4 หลักจาก CT ใช้ได้ครั้งเดียวภายใน 3 วัน เพื่อตั้ง PIN'], ['Overdue (เกินกำหนด)', 'ยังไม่รับทราบเมื่อพ้นกำหนด'], ['Head of Division (หัวหน้ากอง)', 'ผู้นำกอง และเห็นกองของตนใน My Team'], ['OPS Manager', 'บทบาท Manager มี Manager View ใน My Team และ Detailed (CT)'], ['GO', 'ผู้ที่มีสิทธิ์ GO แก้ไขปฏิทินผู้ปฏิบัติหน้าที่แทน ผจก.OPS ได้ (บทที่ 7) ส่วน Division GO เป็นคนละเรื่อง สมาชิกไม่ต้องรับทราบ bulletin']]) },
   { id: 'end' }
   ];
 }
@@ -302,7 +351,7 @@ function manPage(p, i, P, L, prn){
   if(p.id === 'cover'){
     return '<section class="mpg mcv" id="manP' + i + '"><div class="cvrw"></div><div class="cvrw b"></div><div class="cvdash"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cvin"><div>' +
       '<div class="cvorg">สำนักงานการบินพลเรือนแห่งประเทศไทย<br>Civil Aviation Authority of Thailand</div>' +
-      '<div class="cvdep">ฝ่ายมาตรฐานการปฏิบัติการบิน<br>Flight Operations Standards Department (OPS)</div>' +
+      '<div class="cvdep">ฝ่ายมาตรฐานปฏิบัติการบิน<br>Flight Operations Standards Department (OPS)</div>' +
       '<div class="cvln"></div><div class="cvt">OPS Terminal<br>User&apos;s Manual</div><div class="cvth">คู่มือผู้ใช้</div></div>' +
       '<div class="cvft">Version ' + MAN_VERSION + ' &middot; ' + MAN_DATE.en + '<br>ฉบับ ' + MAN_VERSION + ' &middot; ' + MAN_DATE.th + '<br><br>Internal use only &middot; ใช้ภายในเท่านั้น</div></div></section>';
   }
@@ -321,7 +370,7 @@ function manPage(p, i, P, L, prn){
   if(p.id === 'end'){
     return '<section class="mpg mend" id="manP' + i + '">' + hd(title) + '<div class="mbd"><div class="eT">' + (th ? 'จบคู่มือ' : 'End of manual') + '</div><div style="color:#4c6a86">' + (th ? 'End of manual' : 'จบคู่มือ') + '</div><div class="eL"></div>' +
       '<p>' + title + '<br>v' + MAN_VERSION + ' &middot; ' + MAN_DATE[L] + '</p>' +
-      '<p>' + (th ? 'สำนักงานการบินพลเรือนแห่งประเทศไทย<br>ฝ่ายมาตรฐานการปฏิบัติการบิน (OPS)' : 'Civil Aviation Authority of Thailand<br>Flight Operations Standards Department (OPS)') + '</p>' +
+      '<p>' + (th ? 'สำนักงานการบินพลเรือนแห่งประเทศไทย<br>ฝ่ายมาตรฐานปฏิบัติการบิน (OPS)' : 'Civil Aviation Authority of Thailand<br>Flight Operations Standards Department (OPS)') + '</p>' +
       '<p>' + (th ? 'มีคำถามหรือปัญหา' : 'Questions or problems?') + '<br><b>Ask CT</b> &middot; ops_ct@caat.or.th</p>' +
       '<p style="color:#4c6a86;font-size:12.5px">' + (th ? 'ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร' : 'Internal use only. Do not share the app or your PIN outside the organization.') + '</p></div>' + ft() + '</section>';
   }
@@ -356,7 +405,7 @@ function render(){
 }
 function manTip(){
   const t = $('tip'), L = manL();
-  t.textContent = L === 'th' ? 'ปัดเพื่อพลิกหน้า »' : 'Swipe to turn page »';
+  t.innerHTML = '<span class="ta">«</span><span>' + (L === 'th' ? 'ปัดเพื่อ<br>พลิกหน้า' : 'Swipe to<br>turn page') + '</span>';
   const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   const show = touch && !MAN.turned && MAN.cur === 0;
   if(show){ t.style.animation = ''; t.style.opacity = ''; t.classList.add('on'); }
