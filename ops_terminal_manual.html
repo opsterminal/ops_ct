@@ -66,6 +66,14 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 .mpg h3{font-size:19px;font-weight:600;color:#0c4a7a;margin:0 0 2px;line-height:1.35}
 .mpg .msub{font-size:12.5px;color:#4c6a86;margin:0 0 7px}
 .mpg .mrl{height:2px;background:linear-gradient(90deg,#2a9d8f,#a9d3f5);margin:0 0 12px}
+.mpg .mch{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2a4a 0%,#14477a 70%,#3a9a86 100%);padding:16px 16px 14px;border-bottom:.5px solid #0b2a4a}
+.mpg .mch:before,.mpg .mch:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.mpg .mch:before{right:-34px;top:-52px;width:140px;height:140px;border:1.5px solid rgba(169,211,245,.28)}
+.mpg .mch:after{right:-62px;top:-24px;width:160px;height:160px;border:1.5px solid rgba(110,230,190,.32)}
+.mpg .mch h3,.mpg .mch .msub{position:relative;z-index:1}
+.mpg .mch h3{color:#fff;margin:0 0 2px}
+.mpg .mch .msub{color:#cfe8f3;margin:0}
+.mpg .mbd.hb{padding-top:14px}
 .mpg .mh2{font-size:15px;font-weight:600;color:#0c4a7a;margin:14px 0 5px}
 .mpg p{margin:0 0 8px}
 .mpg .mft{position:absolute;left:16px;right:16px;bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;border-top:.5px solid #a9c4de;padding-top:4px}
@@ -109,6 +117,10 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 .mprint .mpg .mhd{padding:14px 40px}
 .mprint .mpg .mft{left:40px;right:40px;bottom:18px}
 .mprint .mpg h3{font-size:22px}
+.mprint .mpg .mch{padding:13px 40px 11px}
+.mprint .mpg .mbd.hb{padding-top:10px}
+.mprint .mpg .mch:before{width:170px;height:170px;right:-40px;top:-64px}
+.mprint .mpg .mch:after{width:200px;height:200px;right:-80px;top:-30px}
 .mprint .mpg.mcv{background:linear-gradient(160deg,#0b2a4a 0%,#14477a 55%,#1d7f93 100%)}
 .mprint .mcv .cvin{min-height:1123px;padding:70px 56px}
 .mprint .mcv .cvorg,.mprint .mcv .cvdep{font-size:16px}
@@ -357,7 +369,7 @@ function manPage(p, i, P, L, prn){
   }
   if(p.id === 'toc'){
     const seen = {};
-    let h = '<section class="mpg" id="manP' + i + '">' + hd(title) + '<div class="mbd"><h3>' + (th ? 'สารบัญ' : 'Contents') + '</h3><p class="msub">' + (th ? 'Contents' : 'สารบัญ') + '</p><div class="mrl"></div>';
+    let h = '<section class="mpg" id="manP' + i + '">' + hd(title) + '<div class="mch"><h3>' + (th ? 'สารบัญ' : 'Contents') + '</h3><p class="msub">' + (th ? 'Contents' : 'สารบัญ') + '</p></div><div class="mbd hb">';
     P.forEach(function(q, j){
       if(!q.n || seen[q.n]) return; seen[q.n] = 1;
       const lab = q.n === 'A' ? (th ? 'ภาคผนวก' : 'Appendix') : q.n;
@@ -376,7 +388,7 @@ function manPage(p, i, P, L, prn){
   }
   const chap = p.n === 'A' ? (th ? 'ภาคผนวก' : 'Appendix') : (th ? 'บทที่ ' : 'Chapter ') + p.n;
   const name = th ? p.th : p.en, other = th ? p.en : p.th;
-  return '<section class="mpg" id="manP' + i + '">' + hd(chap + ' &middot; ' + name) + '<div class="mbd"><h3>' + chap + ': ' + name + (p.cont ? (th ? ' (ต่อ)' : ' (continued)') : '') + '</h3><p class="msub">' + other + '</p><div class="mrl"></div>' + (th ? p.t : p.e) + '</div>' + ft() + '</section>';
+  return '<section class="mpg" id="manP' + i + '">' + hd(chap + ' &middot; ' + name) + '<div class="mch"><h3>' + chap + ': ' + name + (p.cont ? (th ? ' (ต่อ)' : ' (continued)') : '') + '</h3><p class="msub">' + other + '</p></div><div class="mbd hb">' + (th ? p.t : p.e) + '</div>' + ft() + '</section>';
 }
 
 const $ = function(id){ return document.getElementById(id); };
