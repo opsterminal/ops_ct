@@ -22,7 +22,13 @@ body{margin:0;font-family:'Inter','Noto Sans Thai',system-ui,sans-serif;backgrou
 .seg{display:inline-flex;background:rgba(255,255,255,.14);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;padding:6px 12px;border-radius:9px;font:inherit;font-size:13px;font-weight:500;color:#dbe8f7;cursor:pointer}
 .seg button.on{background:#fff;color:#0c4a7a}
-main{padding:14px 12px 96px}
+main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
+.man .mpg.mcv{min-height:max(520px,calc(100svh - var(--hh,130px) - 98px))}
+.man .mcv .cvin{min-height:max(520px,calc(100svh - var(--hh,130px) - 98px))}
+#tip{position:fixed;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:14;pointer-events:none;font-size:14px;font-weight:600;color:#b4f5d8;text-shadow:0 0 8px rgba(110,230,180,.85),0 0 16px rgba(110,230,180,.5);animation:tipb 2.6s ease-in-out infinite;display:none;transition:opacity .3s}
+#tip.on{display:block}
+@keyframes tipb{0%,100%{opacity:1;text-shadow:0 0 8px rgba(110,230,180,.85),0 0 16px rgba(110,230,180,.5)}50%{opacity:.5;text-shadow:0 0 2px rgba(110,230,180,.25)}}
+@media (prefers-reduced-motion:reduce){#tip{animation:none}}
 #pager{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(135deg,#0b2a4a,#14477a 60%,#1d7f93);box-shadow:0 -4px 14px -6px rgba(10,30,60,.5)}
 #pager .mb{flex:1;max-width:170px;justify-content:center}
 #pager .pn{min-width:76px;text-align:center;color:#fff;font-size:14px;font-weight:600}
@@ -124,6 +130,7 @@ main{padding:14px 12px 96px}
 <header class="top"><div class="tt">OPS Terminal <span>&middot; User&apos;s Manual &middot; คู่มือผู้ใช้</span></div><div id="bar"></div></header>
 <main id="view"></main>
 <nav id="pager" aria-label="Pages"></nav>
+<div id="tip" aria-hidden="true"></div>
 <div id="modalRoot"></div>
 <div id="printArea"></div>
 <div id="pdfStage"></div>
@@ -131,7 +138,7 @@ main{padding:14px 12px 96px}
 <script>
 const MAN_VERSION = '1.0';
 /* ====================== v4.52: USER'S MANUAL. Signed-in only, text only. Read in English or Thai; print, preview or download a PDF in the chosen language. ====================== */
-const MAN = { L: null, cur: 0 };
+const MAN = { L: null, cur: 0, turned: false };
 const MAN_DATE = { en: 'December 2026', th: 'ธันวาคม 2569' };
 function manL(){ return MAN.L; }
 function mSt(a){ return a.map(function(x, i){ return '<div class="mst"><span class="msn">' + (i + 1) + '</span><span>' + x + '</span></div>'; }).join(''); }
@@ -339,13 +346,29 @@ function render(){
     '<button class="mb" onclick="manGo(1)">' + (th ? 'สารบัญ' : 'Contents') + '</button>' +
     '<div class="seg" role="group" aria-label="Language"><button class="' + (L === 'en' ? 'on' : '') + '" onclick="manLang(\'en\')">English</button><button class="' + (L === 'th' ? 'on' : '') + '" onclick="manLang(\'th\')">ไทย</button></div>' +
     '<button class="mb pri" onclick="manPreview()">' + (th ? 'พิมพ์ หรือบันทึก PDF' : 'Print or save PDF') + '</button>';
+  document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px');
   if(MAN.cur < 0) MAN.cur = 0; if(MAN.cur > P.length - 1) MAN.cur = P.length - 1;
   $('view').innerHTML = '<div class="man" id="manRoot">' + manPage(P[MAN.cur], MAN.cur, P, L, false) + '</div>';
   $('pager').innerHTML = '<button class="mb" id="pgPrev" onclick="manStep(-1)"' + (MAN.cur === 0 ? ' disabled' : '') + '>&lsaquo; ' + (th ? 'ก่อนหน้า' : 'Previous') + '</button>' +
     '<span class="pn" id="pgNum">' + (MAN.cur + 1) + ' / ' + P.length + '</span>' +
     '<button class="mb" id="pgNext" onclick="manStep(1)"' + (MAN.cur === P.length - 1 ? ' disabled' : '') + '>' + (th ? 'ถัดไป' : 'Next') + ' &rsaquo;</button>';
+  manTip();
 }
-function manGo(i){ MAN.cur = i; render(); window.scrollTo(0, 0); }
+function manTip(){
+  const t = $('tip'), L = manL();
+  t.textContent = L === 'th' ? 'ปัดเพื่อพลิกหน้า »' : 'Swipe to turn page »';
+  const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const show = touch && !MAN.turned && MAN.cur === 0;
+  if(show){ t.style.animation = ''; t.style.opacity = ''; t.classList.add('on'); }
+  else if(t.classList.contains('on')){ t.style.animation = 'none'; t.style.opacity = '0'; clearTimeout(manTip._t); manTip._t = setTimeout(function(){ t.classList.remove('on'); t.style.opacity = ''; t.style.animation = ''; }, 320); }
+}
+function manGo(i){
+  const dir = i >= MAN.cur ? 1 : -1, moved = i !== MAN.cur;
+  MAN.cur = i; if(moved) MAN.turned = true;
+  render(); window.scrollTo(0, 0);
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(moved && !reduce){ const r = $('manRoot'); if(r && r.animate) r.animate([{ opacity: 0, transform: 'translateX(' + (dir * 18) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 380, easing: 'ease-out' }); }
+}
 function manStep(d){ const n = MAN.cur + d; if(n < 0 || n > manPages().length - 1) return; manGo(n); }
 function manLang(L){ MAN.L = L; try { localStorage.setItem('ackLang', L); } catch(e) {} render(); }
 let mpvL = 'en', pvOn = false;
@@ -401,6 +424,7 @@ async function manPDF(L){
   let L = null; try { L = localStorage.getItem('ackLang'); } catch(e) {}
   if(L !== 'th' && L !== 'en') L = /^th/i.test(navigator.language || '') ? 'th' : 'en';
   MAN.L = L; render();
+  window.addEventListener('resize', function(){ document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px'); });
   let sx = 0, sy = 0, st = 0;
   document.addEventListener('touchstart', function(e){ if(pvOn || e.touches.length !== 1) { st = 0; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = 1; }, { passive: true });
   document.addEventListener('touchend', function(e){ if(!st || pvOn) return; st = 0; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if(Math.abs(dx) >= 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) manStep(dx < 0 ? 1 : -1); }, { passive: true });
