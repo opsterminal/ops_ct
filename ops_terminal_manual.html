@@ -7,7 +7,7 @@
 <title>OPS Terminal User’s Manual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- OPS Terminal User's Manual, version 1.0 (production). Text only. Separate from the app; opens without signing in and holds no staff or bulletin data. -->
+<!-- OPS Terminal User's Manual, version 1.1 (production). Text only. Separate from the app; opens without signing in and holds no staff or bulletin data. -->
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -150,7 +150,7 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 <div id="pdfStage"></div>
 <div id="toast" class="toast"></div>
 <script>
-const MAN_VERSION = '1.0';
+const MAN_VERSION = '1.1';
 /* ====================== v4.52: USER'S MANUAL. Signed-in only, text only. Read in English or Thai; print, preview or download a PDF in the chosen language. ====================== */
 const MAN = { L: null, cur: 0, turned: false };
 const MAN_DATE = { en: 'December 2026', th: 'ธันวาคม 2569' };
@@ -239,14 +239,18 @@ function manPages(){
     t: mH('6.1 เพิ่มบุคคล') + mSt(['เปิด <b>Settings (CT)</b> แล้วเลือก <b>Staff</b>', 'ใต้ <b>Add a person</b> กรอกชื่อ (ชื่อจริงและอักษรแรกของนามสกุล) และกอง ต้องกรอกทั้งสองช่อง', 'บันทึก แอปจะสร้างรหัสใช้ครั้งเดียวทันที', 'ใช้ <b>Copy code</b>, <b>Copy as message</b> หรือ <b>Send as Message</b> เพื่อมอบรหัสให้ผู้นั้น รหัสจะแสดงเพียงครั้งเดียว']) +
       mH('6.2 เผยแพร่ bulletin') + mSt(['เปิด <b>Settings (CT)</b> แล้วเลือก <b>Manage Bulletins</b>', 'ใต้ <b>Add a bulletin</b> กรอกเลขที่ (Number) ชื่อเรื่อง (Title) และลิงก์ SharePoint', 'ตรวจสอบกำหนดรับทราบ ค่าเริ่มต้นคือ 7 วัน', 'บันทึก แล้วคัดลอกลิงก์ bulletin ส่งให้เจ้าหน้าที่']) },
   { n: '6', cont: 1, en: 'Instructions for CT', th: 'คำแนะนำสำหรับ CT',
-    e: mH('6.3 Issue a code, reset or unlock a PIN') + mTb(['Button on the person&apos;s row', 'Use it when'], [['<b>Issue code</b>', 'The person has no PIN yet'], ['<b>Reset PIN</b>', 'The person forgot the PIN. It clears the old PIN and creates a new code'], ['<b>Unlock</b>', 'The PIN is locked and the person still remembers it']]) +
+    e: mH('6.3 Actions on a person&apos;s row') + mP('Every row in the Staff list has a <b>&#8943;</b> button. Tap it to open a menu:') + mTb(['Item', 'Use it when'], [['<b>Edit</b>', 'You change a person&apos;s details'], ['<b>Unlock</b>', 'The PIN is locked and the person still remembers it (shown only for a locked PIN)'], ['<b>Issue code</b> or <b>Reset PIN</b>', 'Issue code: the person has no PIN yet. Reset PIN: the person forgot the PIN. It clears the old PIN and creates a new code. The app asks you to confirm first.'], ['<b>Make OPS Manager</b> or <b>Remove OPS Manager</b>', 'Super Admins only (section 6.4)'], ['<b>On Leave</b>', 'You record the days a person is away (section 6.5)']]) +
+      mP('<b>On a phone</b> you can also swipe a row: right for <b>Edit</b>, left for <b>Reset PIN</b> (<b>Issue code</b> if the person has no PIN yet).') +
       mP('<b>Codes for everyone</b> (in Staff) issues codes to every active person with no PIN, and can unlock everyone who is locked. Nothing is deleted.') +
       mH('6.4 Super Admin tasks') + mP('The <b>Super Admin Only</b> section is for Super Admins. It covers roles (Super Admin, CT access, OPS Manager, GO), who may be Acting OPS Manager (chapter 7), the default deadline, gates and the sign board, the occasion banner, health check and backup, the audit log and Data Controls.') +
-      mNt('Only a Super Admin can delete a bulletin, and every delete is recorded in the audit log. A Super Admin&apos;s locked PIN can only be unlocked by another Super Admin.', true),
-    t: mH('6.3 ออกรหัส รีเซ็ต หรือปลดล็อก PIN') + mTb(['ปุ่มบนแถวของบุคคล', 'ใช้เมื่อ'], [['<b>Issue code</b>', 'ผู้นั้นยังไม่มี PIN'], ['<b>Reset PIN</b>', 'ผู้นั้นลืม PIN ระบบจะล้าง PIN เดิมและสร้างรหัสใหม่'], ['<b>Unlock</b>', 'PIN ถูกล็อก แต่ผู้นั้นยังจำ PIN ได้']]) +
+      mNt('Only a Super Admin can delete a bulletin, and every delete is recorded in the audit log. A Super Admin&apos;s locked PIN can only be unlocked by another Super Admin.', true) +
+      mH('6.5 On Leave') + mP('Use <b>On Leave</b> when a person is away. Open the <b>&#8943;</b> menu, tap <b>On Leave</b>, enter the From and To dates and an optional note, then tap <b>Add leave</b>.') + mP('While a person is on leave, their bulletin deadlines move later by the leave days between the issue date and the original deadline, and they show an ' + mM('On leave') + ' label. To cancel, open On Leave again and tap <b>Cancel</b> beside the leave. You can also filter the Staff list with <b>On Leave: any</b>.'),
+    t: mH('6.3 การดำเนินการบนแถวของบุคคล') + mP('ทุกแถวในรายชื่อ Staff มีปุ่ม <b>&#8943;</b> แตะเพื่อเปิดเมนู:') + mTb(['รายการ', 'ใช้เมื่อ'], [['<b>Edit</b>', 'แก้ไขรายละเอียดของบุคคล'], ['<b>Unlock</b>', 'PIN ถูกล็อก แต่ผู้นั้นยังจำ PIN ได้ (แสดงเฉพาะเมื่อ PIN ถูกล็อก)'], ['<b>Issue code</b> หรือ <b>Reset PIN</b>', 'Issue code: ผู้นั้นยังไม่มี PIN Reset PIN: ผู้นั้นลืม PIN ระบบจะล้าง PIN เดิมและสร้างรหัสใหม่ แอปจะขอให้ยืนยันก่อน'], ['<b>Make OPS Manager</b> หรือ <b>Remove OPS Manager</b>', 'เฉพาะ Super Admin (ข้อ 6.4)'], ['<b>On Leave</b>', 'บันทึกวันที่บุคคลไม่อยู่ (ข้อ 6.5)']]) +
+      mP('<b>บนโทรศัพท์</b> ปัดแถวได้ด้วย ปัดขวาเพื่อ <b>Edit</b> ปัดซ้ายเพื่อ <b>Reset PIN</b> (หรือ <b>Issue code</b> หากผู้นั้นยังไม่มี PIN)') +
       mP('<b>Codes for everyone</b> (ใน Staff) ออกรหัสให้ทุกคนที่ยังไม่มี PIN และปลดล็อกทุกคนที่ถูกล็อกได้ ไม่มีการลบข้อมูล') +
       mH('6.4 งานของ Super Admin') + mP('ส่วน <b>Super Admin Only</b> สำหรับ Super Admin ครอบคลุมการกำหนดบทบาท (Super Admin, สิทธิ์ CT, OPS Manager, GO) รายชื่อผู้ที่ปฏิบัติหน้าที่แทน ผจก.OPS ได้ (บทที่ 7) กำหนดรับทราบเริ่มต้น Gate และป้าย ป้ายประกาศโอกาสพิเศษ การตรวจสุขภาพระบบและการสำรองข้อมูล audit log และ Data Controls') +
-      mNt('เฉพาะ Super Admin เท่านั้นที่ลบ bulletin ได้ และทุกการลบจะบันทึกใน audit log PIN ของ Super Admin ที่ถูกล็อก ปลดล็อกได้โดย Super Admin อื่นเท่านั้น', true) },
+      mNt('เฉพาะ Super Admin เท่านั้นที่ลบ bulletin ได้ และทุกการลบจะบันทึกใน audit log PIN ของ Super Admin ที่ถูกล็อก ปลดล็อกได้โดย Super Admin อื่นเท่านั้น', true) +
+      mH('6.5 On Leave') + mP('ใช้ <b>On Leave</b> เมื่อบุคคลไม่อยู่ปฏิบัติงาน เปิดเมนู <b>&#8943;</b> กด <b>On Leave</b> ใส่วันที่ From และ To และหมายเหตุ (ถ้ามี) แล้วกด <b>Add leave</b>') + mP('ระหว่างที่บุคคลอยู่ระหว่างลา กำหนดรับทราบ bulletin ของผู้นั้นจะเลื่อนออกไปตามจำนวนวันลาที่อยู่ระหว่างวันที่ออกและกำหนดเดิม และผู้นั้นจะมีป้าย ' + mM('อยู่ระหว่างลา') + ' หากต้องการยกเลิก เปิด On Leave อีกครั้งแล้วกด <b>Cancel</b> ข้างรายการลา รายชื่อ Staff กรองได้ด้วย <b>On Leave: any</b>') },
   { n: '7', en: 'Instructions for GO', th: 'คำแนะนำสำหรับ GO',
     e: mH('7.1 What GO access is') + mP('GO access lets a person edit the Acting OPS Manager calendar, which shows who acts for the OPS Manager on each day. Everything else stays the same as for normal staff.') + mP('Everyone who is signed in can see the calendar. Only people with GO access and Super Admins can change it. CT Admins and the OPS Manager can view it only.') +
       mNt('GO access is not the same as the GO Division. Members of the GO Division do not acknowledge bulletins (' + mM('GO Division does not acknowledge bulletins.') + '). GO access is given to one person, and a person from any division can have it.') +
@@ -315,11 +319,11 @@ function manPages(){
   { n: '9', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
     e: mH('9.2 PIN locked after 10 wrong tries') + mP('Each wrong PIN shows ' + mM('Incorrect PIN. Please try again.') + ' After 10 wrong PINs in a row you see:') +
       mNt(mM('This PIN is locked after 10 wrong attempts. Please contact CT.'), true) +
-      mSt(['Contact CT: ' + MAN_CT + '.', 'If you remember your PIN, CT taps <b>Unlock</b>. Your same PIN works again.', 'If you forgot it, CT uses <b>Reset PIN</b> and gives you a new code. Then follow 8.1 from step 3.']) +
+      mSt(['Contact CT: ' + MAN_CT + '.', 'If you remember your PIN, CT opens the <b>&#8943;</b> menu on your row and taps <b>Unlock</b>. Your same PIN works again.', 'If you forgot it, CT uses <b>Reset PIN</b> and gives you a new code. Then follow 8.1 from step 3.']) +
       mNt('<b>For CT:</b> the Staff list shows a red <b>Locked</b> chip. A Super Admin&apos;s lock needs another Super Admin to unlock it.'),
     t: mH('9.2 PIN ถูกล็อกหลังใส่ผิด 10 ครั้ง') + mP('ใส่ PIN ผิดแต่ละครั้งจะแสดง ' + mM('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง') + ' เมื่อผิดติดกันครบ 10 ครั้ง จะแสดง:') +
       mNt(mM('รหัส PIN ถูกล็อกเนื่องจากใส่ผิดครบ 10 ครั้ง กรุณาติดต่อ CT'), true) +
-      mSt(['ติดต่อ CT: ' + MAN_CT, 'หากจำ PIN ได้ CT จะกด <b>Unlock</b> แล้วใช้ PIN เดิมได้ทันที', 'หากลืม CT จะใช้ <b>Reset PIN</b> และให้รหัสใหม่ แล้วทำตามข้อ 9.1 ตั้งแต่ขั้นที่ 3']) +
+      mSt(['ติดต่อ CT: ' + MAN_CT, 'หากจำ PIN ได้ CT จะเปิดเมนู <b>&#8943;</b> บนแถวของท่านแล้วกด <b>Unlock</b> แล้วใช้ PIN เดิมได้ทันที', 'หากลืม CT จะใช้ <b>Reset PIN</b> และให้รหัสใหม่ แล้วทำตามข้อ 9.1 ตั้งแต่ขั้นที่ 3']) +
       mNt('<b>สำหรับ CT:</b> รายชื่อใน Staff จะแสดงป้าย <b>Locked</b> สีแดง การล็อกของ Super Admin ต้องให้ Super Admin อื่นปลดล็อก') },
   { n: '9', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
     e: mH('9.3 Other issues') + mTb(['You see', 'What to do'], [

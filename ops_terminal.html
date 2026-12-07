@@ -1646,6 +1646,52 @@ header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
   .stsort button{font:inherit;font-weight:600;background:none;color:inherit;border:1px solid #8a9aab;border-radius:10px;padding:6px 10px;cursor:pointer}
 }
 
+/* v1.1: staff list actions (three-dot menu; on the phone swipe right = Edit, swipe left = Reset PIN) */
+.stdt{appearance:none;border:1px solid var(--grey-light);background:var(--grey-pale);color:var(--grey-mid);width:36px;height:32px;border-radius:10px;font:inherit;font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.stdt:hover,.stdt.on{background:var(--grey-light)}
+.stdt:focus-visible{outline:2px solid var(--sec-2);outline-offset:2px}
+.stfT td.sta{text-align:right;white-space:nowrap;width:1%}
+.stpop{position:fixed;z-index:9000;min-width:214px;max-width:calc(100vw - 16px);background:linear-gradient(180deg,#fff,#f4f8fc);border:1px solid #cdd8e5;border-radius:14px;padding:5px;box-shadow:0 18px 40px -12px rgba(10,30,60,.45)}
+.stpop button{display:flex;width:100%;gap:10px;align-items:center;min-height:38px;padding:0 12px;border:0;border-radius:9px;background:none;color:#1b3453;font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
+.stpop button:hover,.stpop button:focus-visible{background:#e4edf8;outline:none}
+.stpop button svg{flex:none;color:#2f78c4}
+.stpop hr{border:0;height:1px;background:#dbe4ee;margin:4px 8px}
+.stPh{display:none}
+.sfw{position:relative;margin:0 0 8px;border-radius:14px;overflow:hidden;background:var(--grey-pale)}
+.sft{position:absolute;top:0;bottom:0;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;font:inherit;font-size:12px;font-weight:600;border:0;cursor:pointer;padding:0 4px;line-height:1.15;text-align:center}
+.sfe{left:0;background:#1f5fa3}
+.sfr{right:0;background:#2f8a68}
+.sfg{position:relative;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;background:#fff;border:1px solid var(--grey-light);border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .22s ease}
+.sfg.dr{transition:none}
+.sfn{flex:1;min-width:0}
+.sfn>b{font-size:15px;color:var(--navy)}
+.sfm{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.sfm .chip{font-size:12px}
+.sfg .stdt{flex:none;width:44px;height:44px;border-radius:12px;font-size:20px}
+@media (prefers-color-scheme:dark){
+:where(:root:not([data-theme=light])) .stpop{background:linear-gradient(180deg,#16293f,#122134);border-color:#2b3d58;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}
+:where(:root:not([data-theme=light])) .stpop button{color:#eaf1fa}
+:where(:root:not([data-theme=light])) .stpop button:hover,:where(:root:not([data-theme=light])) .stpop button:focus-visible{background:rgba(255,255,255,.09)}
+:where(:root:not([data-theme=light])) .stpop button svg{color:#8fb8e0}
+:where(:root:not([data-theme=light])) .stpop hr{background:#2b3d58}
+:where(:root:not([data-theme=light])) .sfg{background:#16293f;border-color:#2b3d58}
+:where(:root:not([data-theme=light])) .sfw{background:#0f1c30}
+:where(:root:not([data-theme=light])) .sfn>b{color:#eaf1fa}
+}
+:where(:root[data-theme=dark]) .stpop{background:linear-gradient(180deg,#16293f,#122134);border-color:#2b3d58;box-shadow:0 18px 40px -12px rgba(0,0,0,.8)}
+:where(:root[data-theme=dark]) .stpop button{color:#eaf1fa}
+:where(:root[data-theme=dark]) .stpop button:hover,:where(:root[data-theme=dark]) .stpop button:focus-visible{background:rgba(255,255,255,.09)}
+:where(:root[data-theme=dark]) .stpop button svg{color:#8fb8e0}
+:where(:root[data-theme=dark]) .stpop hr{background:#2b3d58}
+:where(:root[data-theme=dark]) .sfg{background:#16293f;border-color:#2b3d58}
+:where(:root[data-theme=dark]) .sfw{background:#0f1c30}
+:where(:root[data-theme=dark]) .sfn>b{color:#eaf1fa}
+@media (max-width:640px){
+  .stDesk{display:none}
+  .stPh{display:block}
+  .stpop button{min-height:44px;font-size:15px}
+}
+
 /* v4.25 terminal header: text sits on the runway sky */
 @property --hA{syntax:'<color>';inherits:false;initial-value:#030811}
 @property --hM{syntax:'<color>';inherits:false;initial-value:#040a15}
@@ -1782,7 +1828,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .pqbp{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:400}
 .pqbar{flex:1;height:6px;border-radius:4px;background:var(--grey-light);overflow:hidden}.pqbar i{display:block;height:100%;background:#2a9d8f}
 
-/* v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
+/* v1.1: staff list actions in one three-dot menu, with swipe on the phone. v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
 .rkrow{padding-left:14px}
 .chip.done{background:linear-gradient(180deg,#38a898,#2a8277);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(42,157,143,.45),0 3px 12px -2px rgba(42,157,143,.55)}
 .bitem.done{padding-left:12px;padding-right:8px;margin:0 -2px;border-radius:12px;background:linear-gradient(90deg,rgba(42,157,143,.14),rgba(42,157,143,.03) 75%);box-shadow:inset 3px 0 0 #2a9d8f,0 0 18px -9px rgba(42,157,143,.6)}
@@ -1837,7 +1883,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v1.0</div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; v1.1</div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -1848,7 +1894,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; v1.0</footer>
+<footer class="appfoot">OPS Terminal &middot; v1.1</footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -1888,7 +1934,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
   // Signature blocks used in the reminder email and the PDF report (edit here if the official wording differs)
@@ -3860,9 +3906,106 @@ function staffRows(list, inactive){
       '<td class="stc">' + (s.head_of ? '<span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '<span class="muted">-</span>') + '</td>' +
       '<td>' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + stfPhonePin(s) + '</td>' +
       '<td class="stc">' + pinChip(s) + '</td>' +
-      '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adEditStaff(' + s.id + ')">Edit</button> ' + rmMenu([['Leave', 'adLeave(' + s.id + ')']].concat(s.locked && (isSuper() || !s.is_super) ? [['Unlock', 'adUnlock(' + s.id + ')']] : [], [[s.has_pin ? 'Reset PIN' : 'Issue code', 'adResetPin(' + s.id + ')']], (isSuper() && s.active && !s.is_super && !s.is_ct) ? [[s.is_manager ? 'Remove OPS Manager' : 'Make OPS Manager', 'adSetRole(' + s.id + ",'manager'," + (s.is_manager ? 'false' : 'true') + ')']] : [])) + '</td></tr>';
+      '<td class="sta"><button type="button" class="stdt" aria-label="Actions for ' + esc(s.name) + '" aria-haspopup="menu" aria-expanded="false" onclick="stfMenu(event,' + s.id + ')">&#8943;</button></td></tr>';
   }).join('');
 }
+/* ---------- v1.1: staff list actions menu, phone cards and swipe ---------- */
+const STG = {
+  edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3"/>',
+  unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-1.5"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>'
+};
+function stIco(n, z){ return '<svg width="' + (z || 18) + '" height="' + (z || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STG[n] + '</svg>'; }
+function stfItems(s){
+  const o = [['Edit', 'adEditStaff(' + s.id + ')', 'edit']];
+  if(s.locked && (isSuper() || !s.is_super)) o.push(['Unlock', 'adUnlock(' + s.id + ')', 'unlock']);
+  o.push([s.has_pin ? 'Reset PIN' : 'Issue code', 'adResetPin(' + s.id + ')', 'key']);
+  if(isSuper() && s.active && !s.is_super && !s.is_ct) o.push([s.is_manager ? 'Remove OPS Manager' : 'Make OPS Manager', "adSetRole(" + s.id + ",'manager'," + (s.is_manager ? 'false' : 'true') + ')', 'shield']);
+  o.push(['-']);
+  o.push(['On Leave', 'adLeave(' + s.id + ')', 'cal']);
+  return o;
+}
+let STP = null, STNC = false;
+function stfPopClose(){ if(STP){ STP.el.remove(); STP.btn.classList.remove('on'); STP.btn.setAttribute('aria-expanded', 'false'); STP = null; } }
+function stfMenu(ev, id){
+  ev.stopPropagation(); if(STNC) return;
+  const btn = ev.currentTarget, same = STP && STP.btn === btn, kb = ev.detail === 0;
+  stfPopClose(); if(same) return;
+  const s = admin.staff.find(function(x){ return x.id === id; }); if(!s) return;
+  const el = document.createElement('div'); el.className = 'stpop'; el.setAttribute('role', 'menu');
+  el.innerHTML = stfItems(s).map(function(x){
+    return x[0] === '-' ? '<hr>' : '<button type="button" role="menuitem" onclick="stfPopClose();' + x[1] + '">' + stIco(x[2]) + esc(x[0]) + '</button>';
+  }).join('');
+  document.body.appendChild(el);
+  const r = btn.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+  let left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)), top = r.bottom + 4;
+  if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+  STP = { el: el, btn: btn };
+  if(kb){ const b = el.querySelector('button'); if(b) b.focus(); }
+}
+document.addEventListener('click', function(e){ if(STP && !e.target.closest('.stpop')) stfPopClose(); });
+window.addEventListener('scroll', function(e){ if(STP && !(e.target && e.target.closest && e.target.closest('.stpop'))) stfPopClose(); }, true);
+window.addEventListener('resize', stfPopClose);
+document.addEventListener('keydown', function(e){
+  if(!STP) return;
+  if(e.key === 'Escape'){ const b = STP.btn; stfPopClose(); b.focus(); return; }
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    const bs = Array.prototype.slice.call(STP.el.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
+    bs[(i + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus();
+  }
+});
+function staffCards(list, inactive){
+  return list.map(function(s){
+    const hdr = isDivHead(s), extra = (roleOf(s) !== 'Staff' || s.is_go) ? ' ' + roleChip(s) : '';
+    return '<div class="sfw" data-id="' + s.id + '"' + (inactive ? ' style="opacity:.8"' : '') + '>' +
+      '<button type="button" class="sft sfe" tabindex="-1" aria-hidden="true" onclick="stfTile(' + s.id + ',\'e\')">' + stIco('edit', 20) + 'Edit</button>' +
+      '<button type="button" class="sft sfr" tabindex="-1" aria-hidden="true" onclick="stfTile(' + s.id + ',\'r\')">' + stIco('key', 20) + (s.has_pin ? 'Reset PIN' : 'Issue code') + '</button>' +
+      '<div class="sfg"><div class="sfn"><b>' + esc(s.name) + '</b>' + (hdr ? ' <span class="chip teal">HEAD</span>' : '') + leaveChip(s.id) +
+      '<div class="sfm">' + divTag(s.division) + ' ' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + extra + (s.head_of ? ' <span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '') + ' ' + pinChip(s) + '</div></div>' +
+      '<button type="button" class="stdt" aria-label="Actions for ' + esc(s.name) + '" aria-haspopup="menu" aria-expanded="false" onclick="stfMenu(event,' + s.id + ')">&#8943;</button></div></div>';
+  }).join('');
+}
+function stfTile(id, k){ stfSwClose(); if(k === 'e') adEditStaff(id); else adResetPin(id); }
+function stfSwSet(fg, x, anim){ fg.classList.toggle('dr', !anim); fg.style.transform = x ? 'translateX(' + x + 'px)' : ''; }
+function stfSwClose(except){
+  document.querySelectorAll('.sfg[data-o]').forEach(function(f){ if(f !== except){ f.removeAttribute('data-o'); stfSwSet(f, 0, true); } });
+}
+(function(){
+  const W = 76; let cur = null;
+  document.addEventListener('pointerdown', function(e){
+    const fg = e.target.closest && e.target.closest('.sfg');
+    if(!fg){ if(!(e.target.closest && e.target.closest('.sft'))) stfSwClose(); cur = null; return; }
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(e.clientX < 22) return;                       /* leave the iPhone edge swipe (back) alone */
+    stfSwClose(fg);
+    cur = { fg: fg, x0: e.clientX, y0: e.clientY, base: Number(fg.getAttribute('data-o') || 0) * W, dec: false, x: 0 };
+  });
+  document.addEventListener('pointermove', function(e){
+    if(!cur) return;
+    const dx = e.clientX - cur.x0, dy = e.clientY - cur.y0;
+    if(!cur.dec){
+      if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if(Math.abs(dy) > Math.abs(dx)){ cur = null; return; }
+      cur.dec = true; cur.fg.classList.add('dr'); try { cur.fg.setPointerCapture(e.pointerId); } catch(err) {}
+    }
+    cur.x = Math.max(-W - 14, Math.min(W + 14, cur.base + dx));
+    cur.fg.style.transform = 'translateX(' + cur.x + 'px)';
+  });
+  function end(){
+    if(!cur) return; const c = cur; cur = null; if(!c.dec) return;
+    c.fg.classList.remove('dr'); STNC = true; setTimeout(function(){ STNC = false; }, 60);
+    if(c.x > W / 2){ c.fg.setAttribute('data-o', '1'); stfSwSet(c.fg, W, true); }
+    else if(c.x < -W / 2){ c.fg.setAttribute('data-o', '-1'); stfSwSet(c.fg, -W, true); }
+    else { c.fg.removeAttribute('data-o'); stfSwSet(c.fg, 0, true); }
+  }
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+})();
 function adStaffHTML(){
   const c = comp;
   const divs = c.divisions.map(function(d){ return d.division; });
@@ -3888,8 +4031,8 @@ function adStaffHTML(){
     };
     const act = admin.staff.filter(function(x){ return x.active && ok(x); }).sort(staffCmp), ina = admin.staff.filter(function(x){ return !x.active && ok(x); }).sort(staffCmp);
     const totA = admin.staff.filter(function(x){ return x.active; }).length, totI = admin.staff.length - totA;
-    const o = '<div class="muted lscount">Showing ' + act.length + ' of ' + totA + ' active</div>' + ((act.length ? '<div class="tablewrap"><table class="stfT">' + head0 + '<tbody>' + staffRows(act, false) + '</tbody></table></div>' : '<div class="hint">No active staff match this filter.</div>') + '</div>');
-    return { act: o, ina: ina.length ? ('<div class="card inactcard"><h2 style="color:#a3392f">Inactive staff (' + ina.length + (ina.length === totI ? '' : ' of ' + totI) + ')</h2><p class="muted" style="margin-top:-4px">People who left or are on hold. Their history is kept and stays in the log and statistics.</p><div class="tablewrap"><table class="stfT">' + head0 + '<tbody>' + staffRows(ina, true) + '</tbody></table></div></div>') : '' };
+    const o = '<div class="muted lscount">Showing ' + act.length + ' of ' + totA + ' active</div>' + ((act.length ? '<div class="tablewrap stDesk"><table class="stfT">' + head0 + '<tbody>' + staffRows(act, false) + '</tbody></table></div><div class="stPh">' + staffCards(act, false) + '</div>' : '<div class="hint">No active staff match this filter.</div>') + '</div>');
+    return { act: o, ina: ina.length ? ('<div class="card inactcard"><h2 style="color:#a3392f">Inactive staff (' + ina.length + (ina.length === totI ? '' : ' of ' + totI) + ')</h2><p class="muted" style="margin-top:-4px">People who left or are on hold. Their history is kept and stays in the log and statistics.</p><div class="tablewrap stDesk"><table class="stfT">' + head0 + '<tbody>' + staffRows(ina, true) + '</tbody></table></div><div class="stPh">' + staffCards(ina, true) + '</div></div>') : '' };
   };
   LR.stf = function(){ const p = stfParts(), e = $('stf_ina'); if(e) e.innerHTML = p.ina; return p.act; };
   const sdivs = []; admin.staff.forEach(function(x){ if(sdivs.indexOf(x.division) < 0) sdivs.push(x.division); }); sdivs.sort(cmpDiv);
@@ -3898,7 +4041,7 @@ function adStaffHTML(){
       { key: 'div', label: 'All divisions', options: sdivs.map(function(d){ return [d, d]; }) },
       { key: 'role', label: 'All roles', options: [['super', 'Super admin'], ['ct', 'CT'], ['manager', 'OPS Manager'], ['staff', 'Staff']] },
       { key: 'pin', label: 'Any PIN state', options: [['locked', 'Locked'], ['set', 'PIN active'], ['code', 'Code pending'], ['none', 'No PIN']] },
-      { key: 'lv', label: 'Leave: any', options: [['now', 'On leave now'], ['not', 'Not on leave']] },
+      { key: 'lv', label: 'On Leave: any', options: [['now', 'On leave now'], ['not', 'Not on leave']] },
       { key: 'hd', label: 'Head: any', options: [['yes', 'Division heads'], ['no', 'Not a head']] }] }) +
     '<div class="stsort">Sort: <button type="button" onclick="setStSort(\'division\')">Division</button> <button type="button" onclick="setStSort(\'name\')">Name</button> <button type="button" onclick="setStSort(\'role\')">Role</button> <button type="button" onclick="setStSort(\'pin\')">PIN</button></div>' +
     '<div id="stf_body">' + P0.act + '</div></div><div id="stf_ina">' + P0.ina + '</div>';
@@ -5373,7 +5516,7 @@ async function afterLeave(){
 function adLeave(sid){
   const s = admin.staff.find(function(x){ return x.id === sid; }); if(!s) return;
   const ls = ((me.extra && me.extra.leaves) || []).filter(function(l){ return l.s === sid; });
-  let h = '<h2>Leave - ' + esc(s.name) + '</h2><p class="muted" style="margin-top:-4px">While someone is on leave, their deadline moves later by the leave days that fall between the issue date and the original deadline. They show an "On leave" label.</p>';
+  let h = '<h2>On Leave - ' + esc(s.name) + '</h2><p class="muted" style="margin-top:-4px">While someone is on leave, their deadline moves later by the leave days that fall between the issue date and the original deadline. They show an "On leave" label.</p>';
   if(ls.length){
     h += '<div class="tablewrap"><table><thead><tr><th>From</th><th>To</th><th>Note</th><th></th></tr></thead><tbody>' + ls.map(function(l){
       return '<tr' + (l.cancelled ? ' style="opacity:.55"' : '') + '><td>' + esc(fmtShort(l.from, 'en')) + '</td><td>' + esc(fmtShort(l.to, 'en')) + '</td><td>' + esc(l.note || '') + (l.cancelled ? ' <span class="chip grey">cancelled</span>' : '') + '</td><td>' + (l.cancelled ? '' : '<button class="btn sm c-red" onclick="adLeaveCancel(' + l.id + ',' + sid + ')">Cancel</button>') + '</td></tr>';
@@ -5399,7 +5542,7 @@ async function adLeaveCancel(id, sid){
 function leaveCardHTML(){
   const today = bkkToday(), ls = ((me.extra && me.extra.leaves) || []).filter(function(l){ return !l.cancelled && l.to >= today; }).sort(function(a, b){ return a.from < b.from ? -1 : 1; });
   let h = '<div class="card">' + ch('cal', 'Leave windows (current and upcoming)');
-  if(!ls.length) return h + '<div class="hint">Nobody has leave recorded. Use the Leave button on a person below.</div></div>';
+  if(!ls.length) return h + '<div class="hint">Nobody has leave recorded. Use On Leave in a person&#39;s &#8943; menu below.</div></div>';
   h += '<div class="tablewrap"><table><thead><tr><th>Name</th><th>From</th><th>To</th><th>Note</th><th></th></tr></thead><tbody>' + ls.map(function(l){
     const s = admin.staff.find(function(x){ return x.id === l.s; }) || { name: '#' + l.s, division: '' };
     return '<tr><td><b>' + esc(s.name) + '</b> ' + divTag(s.division) + (l.from <= today ? ' <span class="chip lv">On leave</span>' : '') + '</td><td>' + esc(fmtShort(l.from, 'en')) + '</td><td>' + esc(fmtShort(l.to, 'en')) + '</td><td>' + esc(l.note || '') + '</td><td><button class="btn sm c-red" onclick="adLeaveCancel(' + l.id + ',' + l.s + ')">Cancel</button></td></tr>';
@@ -6189,7 +6332,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
