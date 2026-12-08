@@ -39,7 +39,11 @@ st.push({id:9,name:'Gone G.',division:'FA',active:false,active_from:'2000-01-01'
 const mine=id=>B.filter(b=>req.find(r=>r[0]===b.id&&r[1]===id)||acks.find(a=>a.b===b.id&&a.s===id)).map(b=>{const a=acks.find(x=>x.b===b.id&&x.s===id);return {...b,acknowledged_at:a?a.at:null,eff_deadline:b.deadline,quiz_questions:b.quiz_required?2:0,quiz_passed:false,quiz_attempts:0,quiz_best:null,superseded_by:b.id===4?5:null}});
 const ok=x=>Object.assign({ok:true},x);
 const f={
- ack_public_overview:()=>({bulletins:pubB,divisions:divs,staff_active:8}),
+ /* DEMO v1.10: same rule as SQL 27. Only people in reports are counted (active unless a Super Admin set it by hand). */
+ ack_public_overview:()=>{const inR=id=>inRep(id), rq=req.filter(r=>inR(r[1])), ak=acks.filter(a=>rq.find(r=>r[0]===a.b&&r[1]===a.s));
+  const bl=B.map(b=>({...b,required:rq.filter(r=>r[0]===b.id).length,acked:ak.filter(a=>a.b===b.id).length}));
+  const dv=[];bl.forEach(b=>{const m={};rq.filter(r=>r[0]===b.id).forEach(r=>{m[r[2]]=m[r[2]]||{bulletin_id:b.id,division:r[2],required:0,acked:0};m[r[2]].required++;if(ak.find(a=>a.b===b.id&&a.s===r[1]))m[r[2]].acked++});dv.push(...Object.values(m))});
+  return {bulletins:bl,divisions:dv,staff_active:st.filter(x=>inR(x.id)).length};},
  ack_public_staff:()=>staff.map(s=>({id:s[0],name:s[1],division:s[2],has_pin:s[0]!==8,needs_code:false})),
  ack_pin_config:()=>ok({on:true}), ack_default_deadline_days:()=>14,
  ack_banner_get:()=>ok({active:true,anim:'fireworks',kind:'new_year',lines:['Happy New Year 2027','Line two'],start:today,end:add(today,3)}),
@@ -119,7 +123,7 @@ f.ack_my_performance=a=>{
   const bkk=iso=>new Date(new Date(iso).getTime()+7*3600e3).toISOString().slice(0,10);
   const pairs=[];
   req.forEach(function(r){
-    const b=B.find(x=>x.id===r[0]), p=stOf(r[1]); if(!p) return; const ak=acks.find(x=>x.b===r[0]&&x.s===r[1]);
+    const b=B.find(x=>x.id===r[0]), p=stOf(r[1]); if(!p||!inRep(r[1])) return; /* v1.10: SQL 27 rule */ const ak=acks.find(x=>x.b===r[0]&&x.s===r[1]);
     if(b.id===4) return; /* v4.50: superseded bulletins are not counted at all */
     const cd=bkk(b.created_at), q=cd.slice(0,4)+'-Q'+(Math.floor((Number(cd.slice(5,7))-1)/3)+1), ad=ak?bkk(ak.at):null;
     pairs.push({sid:r[1],dv:r[2],name:p.name,active:p.active,cur:p.division,due:!!ak||b.deadline<today,on:!!ak&&ad<=b.deadline,acked:!!ak,days:ak?(Date.parse(ak.at)-Date.parse(b.created_at))/864e5:null,keys:['all',cd.slice(0,4),q]});
@@ -129,7 +133,7 @@ f.ack_my_performance=a=>{
   Object.keys(keys).forEach(function(k){
     const P=pairs.filter(p=>p.keys.indexOf(k)>=0), dv={}, pp={};
     P.forEach(p=>{const D2=dv[p.dv]=dv[p.dv]||{due:0,on:0,acked:0,days:[]}; if(p.due)D2.due++; if(p.on)D2.on++; if(p.acked){D2.acked++; D2.days.push(p.days);}});
-    P.filter(p=>p.active).forEach(p=>{const x=pp[p.sid]=pp[p.sid]||{name:p.name,cur:p.cur,due:0,on:0,acked:0,days:[]}; if(p.due)x.due++; if(p.on)x.on++; if(p.acked){x.acked++; x.days.push(p.days);}});
+    P.forEach(p=>{const x=pp[p.sid]=pp[p.sid]||{name:p.name,cur:p.cur,due:0,on:0,acked:0,days:[]}; if(p.due)x.due++; if(p.on)x.on++; if(p.acked){x.acked++; x.days.push(p.days);}});
     Object.keys(pp).forEach(i=>{pp[i].pc=pp[i].due?Math.round(100*pp[i].on/pp[i].due):null;});
     const mineP=pp[id], same=Object.keys(pp).map(i=>pp[i]).filter(x=>x.cur===me.division&&x.pc!==null), D1=dv[me.division];
     const top=Object.keys(pp).map(i=>pp[i]).filter(x=>x.acked>=2).sort((u,v)=>avg(u.days)-avg(v.days)||u.name.localeCompare(v.name)).slice(0,3);
@@ -155,6 +159,15 @@ f.ack_super_set_sig = a => {
   if(v.some(x => x.length > 1500 || (x.replace(/\s+$/, '') ? x.replace(/\s+$/, '').split('\n').length : 0) > 10)) return { ok: false, error: 'too_long' };
   SIGS[a.p_target] = { memo_th: v[0], memo_en: v[1], letter_th: v[2], letter_en: v[3] };
   return { ok: true };
+};
+
+/* DEMO v1.8: "Include in reports" (SQL update 26 in the real app). State lives only in this page. */
+const REPOFF = {};
+function inRep(id){ return Object.prototype.hasOwnProperty.call(REPOFF, id) ? !REPOFF[id] : !!(st.find(x=>x.id===Number(id))||{}).active; }
+f.ack_report_off_ids = a => (D.pin[a.p_staff_id] ? ok({ ids: Object.keys(REPOFF).filter(k => REPOFF[k]).map(Number), inc: Object.keys(REPOFF).filter(k => !REPOFF[k]).map(Number) }) : { ok: false, error: 'wrong_pin' });
+f.ack_super_set_report = a => {
+  if(!(roles[a.p_staff_id] || {}).super) return { ok: false, error: 'forbidden' };
+  REPOFF[a.p_target] = !a.p_include; return { ok: true };
 };
 
 window.__F=f;
@@ -2116,7 +2129,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#6b2737"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#e8b4a0"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#f6e9e4"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; <span class="appv">v1.6</span></div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; <span class="appv">v1.10</span></div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2127,7 +2140,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; <span class="appv">v1.6</span></footer>
+<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; <span class="appv">v1.10</span></footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2167,7 +2180,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.10';
 document.querySelectorAll('.appv').forEach(function(e){ e.textContent = 'v' + APP_VERSION; });   // the labels under the title and in the footer always follow the real version
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
@@ -2179,6 +2192,10 @@ const CFG = {
 const LIBS = window.__LIBS || ['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'];
 
 /* section colour families (keep in step with the CSS) */
+/* v1.7: hero palette (dark, mid, glow) - muted, one per sub-tab */
+const HP = { hred:['#3f0f14','#7a2128','#b24a50'], hrose:['#4a1a2c','#8a3a58','#c47a96'], hblue:['#0a2f55','#2a6fb0','#6aa3d8'], hnavy:['#14264a','#46689e','#86a4d6'], hteal:['#073a36','#2a9d8f','#6fd0c4'], hgreen:['#2f4a38','#6f9a7f','#a5c9b1'], hgrey:['#2c3644','#6b7a8d','#a2b0c1'], hsky:['#0b3f5c','#3a8fb7','#8cc6e0'], hamber:['#4d3410','#a0722a','#d7b06a'] };
+const AD_HK = { reminder:'hteal', bulletins:'hblue', log:'hgrey', insights:'hgreen', staff:'hred', operators:'hsky', super:'hnavy' };
+const OV_HK = { general:'hblue', detailed:'hteal', team:'hgreen', perf:'hsky' };
 const PAL = { teal: ['#2563a8', '#2f78c4'], blue: ['#1e4d8c', '#2f78c4'], steel: ['#3b6a8f', '#5b8fb6'], peri: ['#5568b8', '#7b8fd6'], green: ['#5f8f6f', '#7fae8d'], slate: ['#566579', '#7a889b'] };
 
 /* ====================== TEXT (Thai / English) ====================== */
@@ -2571,12 +2588,21 @@ function bulletinBarsHTML(bl, L){
       '<span class="sv">' + b.acked + ' / ' + b.required + '</span></div>';
   }).join('');
 }
-function banner(icon, eye, title, desc){
+/* v1.7: keep the selected sub-tab pill in view on a phone */
+function segCenter(){
+  document.querySelectorAll('.seg.col').forEach(function(sg){ const b = sg.querySelector('button.on'); if(b && sg.scrollWidth > sg.clientWidth) sg.scrollLeft = Math.max(0, b.offsetLeft - (sg.clientWidth - b.offsetWidth) / 2); });
+}
+(function(){ const r0 = render; render = function(){ const x = r0.apply(this, arguments); try { segCenter(); } catch(e) {} return x; }; })();
+function banner(icon, eye, title, desc, hk){
+  if(hk && HP[hk]){
+    const h = HP[hk];
+    return '<div class="banner hz fade" style="--h1:' + h[0] + ';--h2:' + h[1] + ';--h3:' + h[2] + '"><span class="hzg"></span><span class="hzbig">' + ico(icon, 96) + '</span><div class="orb">' + ico(icon, 24) + '</div><div class="bt">' + (eye ? '<div class="eyebrow">' + esc(eye) + '</div>' : '') + '<h2>' + esc(title) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div></div>';
+  }
   return '<div class="banner fade"><div class="orb">' + ico(icon, 26) + '</div><div class="bt">' + (eye ? '<div class="eyebrow">' + esc(eye) + '</div>' : '') + '<h2>' + esc(title) + '</h2>' + (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div></div>';
 }
 function subseg(items, active, fn){
   return '<div class="seg col">' + items.map(function(it){
-    const p = PAL[it[3]];
+    const hp = HP[it[3]], p = hp ? [hp[1], hp[0]] : PAL[it[3]];
     return '<button class="' + (active === it[0] ? 'on' : '') + '" style="--c1:' + p[0] + ';--c2:' + p[1] + '" onclick="' + fn + '(\'' + it[0] + '\')"><span class="ni">' + ico(it[2], 16) + '</span>' + esc(it[1]) + '</button>';
   }).join('') + '</div>';
 }
@@ -2624,7 +2650,7 @@ async function loadPublic(){
   pubLoaded = true;
   render();
 }
-function setAdmin(d){ admin = d; comp = computeAdmin(d, bkkToday()); if(head && head.view && tmDivSel) mkViewHead(); }
+function setAdmin(d){ admin = hideOffStaff(d); comp = computeAdmin(d, bkkToday()); if(head && head.view && tmDivSel) mkViewHead(); }
 async function loadAdmin(silent){
   if(!isCT()) return false;
   const r = await rpc('ack_admin_data', { p_staff_id: me.id, p_pin: me.pin });
@@ -2655,6 +2681,7 @@ async function fetchAll(withStaff){
     jobs.push(softRpc('ack_cards_list', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.cards = r; }));
     if(tab === 'loa' || (tab === 'terminal' && LOA.state !== 'missing') || (tab === 'admin' && adTab === 'operators')) jobs.push(softRpc('ack_loa_list', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.loa = r; }));
     if(ACT.state !== 'missing' && (tab === 'acting' || tab === 'terminal')) jobs.push(softRpc('ack_acting_list', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.acting = r; }));
+    jobs.push(softRpc('ack_report_off_ids', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.roff = r; }));
     if(isCT()) jobs.push(rpc('ack_admin_data', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.admin = r; }));
     if(isSuper() && superData) jobs.push(rpc('ack_super_data', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.sup = r; }));
     if(tab === 'perf' && PF.state !== 'missing') jobs.push(softRpc('ack_my_performance', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.perf = r; }));
@@ -2663,9 +2690,10 @@ async function fetchAll(withStaff){
   await Promise.all(jobs);
   return o;
 }
-function sigOf(o){ try { return JSON.stringify([o.pub && o.pub.data, o.mine && o.mine.data, o.admin && o.admin.data, o.sup && o.sup.data, o.head && o.head.data, o.staff && o.staff.data, o.extra && o.extra.data, o.gates && o.gates.data, o.cards && o.cards.data, o.loa && o.loa.data, o.acting && o.acting.data, o.banner && o.banner.data, o.perf && o.perf.data]); } catch(e){ return String(Math.random()); } }
+function sigOf(o){ try { return JSON.stringify([o.pub && o.pub.data, o.mine && o.mine.data, o.admin && o.admin.data, o.sup && o.sup.data, o.head && o.head.data, o.staff && o.staff.data, o.extra && o.extra.data, o.gates && o.gates.data, o.cards && o.cards.data, o.loa && o.loa.data, o.acting && o.acting.data, o.banner && o.banner.data, o.perf && o.perf.data, o.roff && o.roff.data]); } catch(e){ return String(Math.random()); } }
 function applyAll(o){
   LASTUP = Date.now();
+  if(o.roff){ if(o.roff.missing) ROFF_STATE = 'missing'; else if(!o.roff.error && o.roff.data && o.roff.data.ok){ const m = {}; (o.roff.data.ids || []).forEach(function(i){ m[i] = true; }); (o.roff.data.inc || []).forEach(function(i){ m[i] = false; }); REP_F = m; ROFF_STATE = 'ok'; } }
   if(o.banner){ if(o.banner.missing) BN.state = 'missing'; else if(!o.banner.error && o.banner.data && o.banner.data.ok){ BN.data = o.banner.data; BN.state = 'ok'; } }
   if(o.pub){ if(o.pub.error) pubError = true; else { pub = o.pub.data; pubError = false; } pubLoaded = true; }
   if(o.staff && !o.staff.error) staffList = o.staff.data;
@@ -2731,7 +2759,32 @@ function liveStart(){
 }
 
 /* ====================== ADMIN COMPUTATION ====================== */
-function computeAdmin(d, today){ return addPerf(computeAdminRaw(Object.assign({}, d, { bulletins: d.bulletins.filter(yearOk) }), today)); }
+/* v1.8: "Include in reports". People who left (Inactive) are OFF by default; active people are ON.
+   A Super Admin can switch either way; that choice is kept in SQL 26 (REP_F: true = left out, false = included).
+   v1.10: SQL 27 applies the same rule on the server to ack_public_overview and ack_my_performance.
+   People left out are removed from every report, dashboard and total. Their rows stay in the database. */
+let REP_F = {}, ROFF_STATE = 'unknown';
+function repHasF(id){ return Object.prototype.hasOwnProperty.call(REP_F, id); }
+function repOut(s){ if(!s) return false; return repHasF(s.id) ? !!REP_F[s.id] : !s.active; }
+function adminRaw(){ return admin && admin._raw ? admin._raw : admin; }
+function dropRepOff(d){
+  if(!d || !d.staff) return d;
+  const m = {}; let any = false;
+  d.staff.forEach(function(x){ if(repOut(x)){ m[x.id] = 1; any = true; } });
+  if(!any) return d;
+  return Object.assign({}, d, {
+    staff: d.staff.filter(function(x){ return !m[x.id]; }),
+    required: (d.required || []).filter(function(p){ return !m[p[1]]; }),
+    acks: (d.acks || []).filter(function(a){ return !m[a.s]; })
+  });
+}
+function hideOffStaff(d){
+  if(!d || !d.staff) return d;
+  const o = isSuper() ? Object.assign({}, d) : Object.assign({}, d, { staff: d.staff.filter(function(x){ return !repOut(x); }) });
+  Object.defineProperty(o, '_raw', { value: d, enumerable: false });
+  return o;
+}
+function computeAdmin(d, today){ if(d && d._raw) d = d._raw; d = dropRepOff(d); return addPerf(computeAdminRaw(Object.assign({}, d, { bulletins: d.bulletins.filter(yearOk) }), today)); }
 function computeAdminRaw(d, today){
   const staffById = {}; d.staff.forEach(function(s){ staffById[s.id] = s; });
   const ackAt = {}; d.acks.forEach(function(a){ ackAt[a.b + '_' + a.s] = a.at; });
@@ -2907,7 +2960,7 @@ function unavailableHTML(){
 function retryLoad(){ pubLoaded = false; render(); loadPublic(); }
 
 /* ====================== TAB: ACKNOWLEDGE ====================== */
-function ackBanner(){ return banner('check', '', t('b_ack_title'), ''); }
+function ackBanner(){ return banner('check', '', t('b_ack_title'), '', 'hteal'); }
 function viewAck(){
   if(!pubLoaded) return ackBanner() + spinner();
   if(pubError) return ackBanner() + unavailableHTML();
@@ -3219,8 +3272,8 @@ async function onAckClick(){
 
 function viewOverview(){
   const seg = '<div class="segrow">' + ovSeg(ovTab) + yearSegHTML() + '<button class="btn ghost sm" onclick="openWall()">' + ico('tv', 15) + esc(t('wall_btn')) + '</button></div>';
-  if(ovTab === 'general') return banner('chart', '', t('b_ov_title'), '') + seg + viewGeneral();
-  return banner('chart', '', t('b_ov_title'), '') + seg + viewDetailed();
+  if(ovTab === 'general') return banner('chart', '', t('b_ov_title'), '', OV_HK.general) + seg + viewGeneral();
+  return banner('chart', '', t('b_ov_title'), '', OV_HK.detailed) + seg + viewDetailed();
 }
 function setOv(k){
   if(k === 'detailed' && !isCT()) k = 'general';
@@ -3315,6 +3368,16 @@ function perfKpis(T){
     '<p class="muted" style="margin:-6px 4px 14px;font-size:12.5px">On time = acknowledged on or before the deadline. Counted only for bulletins already acknowledged or past their deadline.</p>';
 }
 function firstName(n){ return String(n).replace(/\s+[A-Za-z]\.?$/, ''); }
+/* v1.7: signatures are off in every message and email unless the sender ticks Include signature */
+let SIG_ON = false;
+function sigTickHTML(){ return '<label class="sigtick"><input type="checkbox" class="sigOnCb"' + (SIG_ON ? ' checked' : '') + ' onchange="setSig(this.checked)"><span>Include signature</span></label>'; }
+function setSig(on){
+  SIG_ON = !!on;
+  document.querySelectorAll('.sigOnCb').forEach(function(e){ e.checked = SIG_ON; });
+  if($('remPrev')) refreshReminder();
+  if($('tmPrev')) refreshTeamEmail();
+  if(typeof DR !== 'undefined' && DR && DR.list && $('drBody')) draftUpdate();
+}
 function sigName(){ return me ? me.name : ''; }
 /* v4.45: Anan T. is locked as Super Admin. Names are compared without capitals, spaces or full stops; SQL 23 enforces the same lock in the database. */
 const LOCK_SUPER = ['anant', 'anantulyathan', 'อนันต์ต', 'อนันต์ตุลยธัญ'];
@@ -3340,8 +3403,8 @@ function remindText(p, sender, role, L, today){
     const due = b.overdue ? (th ? 'เกินกำหนด ' + b.daysOver + ' วัน' : 'OVERDUE ' + b.daysOver + ' day(s)') : dueText(b.deadline, today, L);
     return (i + 1) + '. ' + b.number + ' - ' + b.title + '\n   ' + (th ? 'ออกเมื่อ ' : 'Issued ') + fmtShort(b.created_at, L) + ' | ' + (th ? 'กำหนด ' : 'Due ') + fmtShort(b.deadline, L) + ' | ' + due;
   });
-  if(th) return 'เรียน คุณ ' + firstName(p.name) + '\n\nขอเรียนเตือนว่า ท่านยังไม่ได้รับทราบ OPS Bulletin จำนวน ' + n + ' ฉบับ\n\n' + lines.join('\n') + '\n\nกรุณารับทราบผ่านระบบ: ' + link + '\n\nขอขอบคุณ\n' + sender + (role ? '\n' + role : '');
-  return 'Dear Khun ' + firstName(p.name) + ',\n\nA gentle reminder: you have ' + n + ' OPS Bulletin' + (n > 1 ? 's' : '') + ' not yet acknowledged.\n\n' + lines.join('\n') + '\n\nPlease acknowledge in the OPS Bulletin app: ' + link + '\n\nThank you,\n' + sender + (role ? '\n' + role : '');
+  if(th) return 'เรียน คุณ ' + firstName(p.name) + '\n\nขอเรียนเตือนว่า ท่านยังไม่ได้รับทราบ OPS Bulletin จำนวน ' + n + ' ฉบับ\n\n' + lines.join('\n') + '\n\nกรุณารับทราบผ่านระบบ: ' + link + '\n\nขอขอบคุณ' + (SIG_ON ? '\n' + sender + (role ? '\n' + role : '') : '');
+  return 'Dear Khun ' + firstName(p.name) + ',\n\nA gentle reminder: you have ' + n + ' OPS Bulletin' + (n > 1 ? 's' : '') + ' not yet acknowledged.\n\n' + lines.join('\n') + '\n\nPlease acknowledge in the OPS Bulletin app: ' + link + (SIG_ON ? '\n\nThank you,\n' + sender + (role ? '\n' + role : '') : '\n\nThank you.');
 }
 function remindFor(id, scope, L){
   const c = scope === 'team' ? (head && head.comp) : comp; if(!c) return null;
@@ -3457,6 +3520,7 @@ function pinChip(p){
 }
 /* ---------- v1.5: Manage staff overview, ledger cards, badges and labels ---------- */
 const SXI = {
+  eyeoff: '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M3 3l18 18"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3"/>',
   keyoff: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M3 3l18 18"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
@@ -3478,7 +3542,7 @@ function sxPin(s){
   if(s.code_pending) return sxC('ci', 'mail', 'Code issued');
   return sxC('np', 'keyoff', 'No PIN');
 }
-function sxStatus(s){ return s.active ? sxC('ac', 'ok', 'Active') : sxC('ia', 'useroff', 'Inactive'); }
+function sxStatus(s){ return (s.active ? sxC('ac', 'ok', 'Active') : sxC('ia', 'useroff', 'Inactive')) + (repOut(s) ? ' ' + sxC('st', 'eyeoff', 'Not in reports') : ''); }
 function sxAccess(s){
   const o = [];
   if(s.is_super) o.push(sxC('sa', 'shieldck', 'Super Admin'));
@@ -3516,12 +3580,16 @@ function sxOverviewHTML(){
   const dv = {}; act.forEach(function(x){ dv[x.division] = (dv[x.division] || 0) + 1; });
   const dk = Object.keys(dv).sort(cmpDiv);
   const tile = function(lbl, num, fn, cls, on){ return '<button type="button" class="sxtile ' + cls + (on ? ' on' : '') + '" onclick="' + fn + '"><small>' + lbl + '</small><b>' + num + '</b></button>'; };
-  const anyF = !!(st.div || st.pin || st.role || st.lv || st.hd || st.q);
+  const anyF = !!(st.div || st.pin || st.role || st.lv || st.hd || st.q), BS = bulkSets();
   return '<div class="card sxov">' + ch('users', 'Staff overview') +
     '<div class="sxtiles">' + tile('Total', all.length, "sxFilt('all')", '', false) + tile('Active', act.length, "sxFilt('all')", '', false) + tile('Inactive', ina, 'sxGoIna()', 'ina', false) + '</div>' +
     '<div class="sxsub">PIN status &middot; active people</div>' +
-    '<div class="sxbar" role="img" aria-label="PIN status of active people">' + pc.map(function(x){ return x[4] ? '<span title="' + x[2] + ' ' + x[4] + '" style="flex:' + x[4] + ';background:' + col[x[0]] + '"></span>' : ''; }).join('') + '</div>' +
-    '<div class="sxfl">' + pc.map(function(x){ return '<button type="button" class="sxfb' + (st.pin === x[3] ? ' on' : '') + '" onclick="sxFilt(\'pin\',\'' + x[3] + '\')">' + sxC(x[0], x[1], x[2] + ' · ' + x[4]) + '</button>'; }).join('') + '</div>' +
+    '<div class="sxp4">' + [
+      ['pa', 'set', 'PIN active', pc[0][4], '', '', 'sxp-ok'],
+      ['np', 'none', 'No code yet', pc[2][4], 'Issue codes', "bulkIssue('none')", 'sxp-bl', BS.none.length],
+      ['ci', 'code', 'Code sent, unused', pc[1][4], 'Renew codes', "bulkIssue('pend')", 'sxp-am', BS.pend.length],
+      ['lk', 'locked', 'Locked', pc[3][4], 'Unlock', 'bulkUnlock()', 'sxp-rd', BS.lock.length]
+    ].map(function(x){ return '<div class="sxp ' + x[6] + (st.pin === x[1] ? ' on' : '') + '"><span class="sxpg"></span><button type="button" class="sxpn" onclick="sxFilt(\'pin\',\'' + x[1] + '\')"><b>' + x[3] + '</b><small>' + x[2] + '</small></button>' + (x[4] ? '<button type="button" class="sxpa"' + (x[7] ? '' : ' disabled') + ' onclick="' + x[5] + '">' + x[4] + '</button>' : '') + '</div>'; }).join('') + '</div>' +
     '<div class="sxsub">People per division &middot; active</div>' +
     '<div class="sxfl" style="margin-top:0">' + dk.map(function(d){ return '<button type="button" class="sxdvc' + (st.div === d ? ' on' : '') + '" data-v="' + esc(d) + '" onclick="sxFilt(\'div\',this.dataset.v)">' + esc(d) + '<b>' + dv[d] + '</b></button>'; }).join('') + '</div>' +
     '<p class="muted sxnote">Tap a count to filter the list below' + (anyF ? '. Tap it again, or Total, to clear.' : '.') + '</p></div>';
@@ -3796,7 +3864,7 @@ function viewAdmin(){
   if(!admin) return top + spinner();
   if(adTab === 'super' && !isSuper()) adTab = 'reminder';
   const B = AD_BANNER[adTab];
-  let h = top + banner(B[0], '', B[2], '') + '<div class="segrow">' + subseg([['reminder', 'Reminder', 'bell', 'peri'], ['bulletins', 'Manage Bulletins', 'file', 'green'], ['log', 'Log', 'chart', 'blue'], ['insights', 'Insights', 'trend', 'steel'], ['staff', 'Staff', 'users', 'slate'], ['operators', 'Air operators', 'plane', 'steel']].concat(isSuper() ? [['super', 'Super Admin Only', 'lock', 'steel']] : []), adTab, 'setAd') + yearSegHTML() + '</div>';
+  let h = top + banner(B[0], '', B[2], B[3], AD_HK[adTab]) + '<div class="segrow">' + subseg([['reminder', 'Reminder', 'bell', AD_HK.reminder], ['bulletins', 'Manage Bulletins', 'file', AD_HK.bulletins], ['log', 'Log', 'chart', AD_HK.log], ['insights', 'Insights', 'trend', AD_HK.insights], ['staff', 'Staff', 'users', AD_HK.staff], ['operators', 'Air operators', 'plane', AD_HK.operators]].concat(isSuper() ? [['super', 'Super Admin Only', 'lock', AD_HK.super]] : []), adTab, 'setAd') + yearSegHTML() + '</div>';
   if(adTab === 'reminder') h += adReminderHTML();
   else if(adTab === 'bulletins') h += adBulletinsHTML();
   else if(adTab === 'log') h += adLogHTML();
@@ -3829,7 +3897,7 @@ function adReminderHTML0(){
     '<div><label class="lbl" style="margin-top:0">Reminder stage</label>' + remSeg('stage', STAGES) + '</div></div>' +
     '<label class="lbl">Subject</label><div class="row"><input id="remSubject" type="text" class="grow" style="flex:1" readonly><button class="btn ghost sm" onclick="copySubject()">' + ico('copy', 15) + 'Copy subject</button></div>' +
     '<label class="lbl">Email body (you can edit it here before copying)</label><div id="remPrev" class="preview" contenteditable="true"></div>' +
-    '<div class="row" style="margin-top:14px"><button class="btn" onclick="copyBody()">' + ico('copy', 16) + 'Copy email body</button><span class="muted">Paste into a new Outlook email with Ctrl+V. Formatting is kept.</span></div></div>';
+    '<div class="row" style="margin-top:14px"><button class="btn" onclick="copyBody()">' + ico('copy', 16) + 'Copy email body</button><span class="muted">Paste into a new Outlook email with Ctrl+V. Formatting is kept.</span></div>' + sigTickHTML() + '</div>';
 }
 function reminderBlock(L, list, today, c, opt, team){
   const D = L === 'th';
@@ -3881,13 +3949,11 @@ function reminderBlock(L, list, today, c, opt, team){
   }
   if(team){
     h += p(D ? 'ขอบคุณสำหรับความร่วมมือ' : 'Thank you for your cooperation.');
-    h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,');
-    h += p(esc(sigName()) + sigTailH(D));
+    if(SIG_ON){ h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,'); h += p(esc(sigName()) + sigTailH(D)); }
     return h;
   }
   h += p(D ? 'จึงเรียนมาเพื่อโปรดดำเนินการรับทราบผ่านลิงก์ข้างต้นภายในกำหนด หากมีข้อสงสัยกรุณาติดต่อ CT' : 'Please acknowledge through the links above by the deadline. For any questions, please contact CT.');
-  h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,');
-  h += p(esc(sigName()) + sigTailH(D) + '<br><br>' + sig);
+  if(SIG_ON){ h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,'); h += p(esc(sigName()) + sigTailH(D) + '<br><br>' + sig); }
   return h;
 }
 function buildReminder(c, opt, team){
@@ -4320,11 +4386,9 @@ function adStaffHTML(){
   divs.sort(cmpDiv);
   let h = '<div id="sxov_w">' + sxOverviewHTML() + '</div>' + leaveCardHTML() + '<div class="card">' + ch('plus', 'Add a person') + '<div class="cols"><div><label class="lbl" style="margin-top:0">Name (first name + initial of surname)</label><input id="sName" type="text" placeholder="e.g. Somchai K."></div>' +
     '<div><label class="lbl" style="margin-top:0">Division</label><input id="sDiv" type="text" list="divList" placeholder="e.g. FO" oninput="adDivChange(this.value)" onchange="adDivChange(this.value)"><datalist id="divList">' + divs.map(function(d){ return '<option value="' + esc(d) + '">'; }).join('') + '</datalist></div></div>' +
-    (isSuper() ? '<label class="lbl" style="font-weight:500"><input type="checkbox" id="sGo"> GO access (can edit the Acting OPS Manager calendar). Super Admin only.</label>' : '') +
     '<label class="lbl" id="sAllRow" style="font-weight:500"><input type="checkbox" id="sAll"> Also required for bulletins already issued (otherwise only for new bulletins)</label>' +
     '<div class="muted" id="sGoNote" style="display:none;margin-top:12px;font-size:13.5px">GO Division does not acknowledge bulletins.</div>' +
     '<p><button class="btn" onclick="adAddStaff()">' + ico('plus', 16) + 'Add person</button></p></div>';
-  h += bulkCardHTML();
   const stc = function(h){ return h.replace('class="sortable"', 'class="sortable stc"'); };
   const head0 = '<thead><tr>' + sortTh('name', 'Name') + stc(sortTh('division', 'Division')) + stc(sortTh('role', 'Role')) + stc(sortTh('head', 'Head of')) + '<th>Status</th>' + stc(sortTh('pin', 'PIN')) + '<th></th></tr></thead>';
   const stfParts = function(){
@@ -4368,7 +4432,6 @@ let adAdding = false;
 async function adAddStaff(){
   if(adAdding) return;
   const n = val('sName'), d = normDiv(val('sDiv')), all = !isGoDiv(d) && !!($('sAll') && $('sAll').checked);
-  const go = !!($('sGo') && $('sGo').checked) && isSuper();
   if(!n || !d){ toast('Name and division are required', 'error'); return; }
   adAdding = true;
   try {
@@ -4376,11 +4439,6 @@ async function adAddStaff(){
     if(!adminOk(r)) return;
     const id = r.data.id, failed = [];
     let code = null;
-    if(go){
-      const r3 = await rpc('ack_super_set_role', { p_staff_id: me.id, p_pin: me.pin, p_target: id, p_role: 'go', p_on: true });
-      if(r3.error || !r3.data || !r3.data.ok) failed.push('GO access');
-      else code = r3.data.code || null;
-    }
     let codeFail = false;
     if(!code){
       const r4 = await rpc('ack_admin_reset_pin', { p_staff_id: me.id, p_pin: me.pin, p_id: id });
@@ -4391,7 +4449,7 @@ async function adAddStaff(){
     if(failed.length) toast('Person added, but ' + failed.join(' and ') + ' was not saved. Set it from the staff list.', 'error');
     else if(codeFail) toast('Person added, but the code was not created. Use Issue code on their row.', 'error');
     else toast('Person added', 'success');
-    if(code) codeModal(n, code, go ? 'GO access needs a code for the first sign-in.' : '');
+    if(code) codeModal(n, code, '');
   } finally { adAdding = false; }
 }
 const CODE_DAYS = 3;
@@ -4399,7 +4457,7 @@ let CODE_CUR = null;
 function codeExpiry(){ return new Date(Date.now() + CODE_DAYS * 86400000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Bangkok' }); }
 function draftText(p){
   const ln = sigLine(false);
-  return 'Hi ' + p.name + ',\n\nYour one-time code for OPS Terminal is ' + p.code + '\n\nOpen: ' + myBaseUrl() + '\nChoose your name, enter this code and create your new PIN.\nThe code can be used once and is valid until about ' + (p.when || codeExpiry()) + ' (Bangkok time).\n\nPlease do not share it.\n\nRegards,\n' + sigName() + (ln ? '\n' + ln : '');
+  return 'Hi ' + p.name + ',\n\nYour one-time code for OPS Terminal is ' + p.code + '\n\nOpen: ' + myBaseUrl() + '\nChoose your name, enter this code and create your new PIN.\nThe code can be used once and is valid until about ' + (p.when || codeExpiry()) + ' (Bangkok time).\n\nPlease do not share it.' + (SIG_ON ? '\n\nRegards,\n' + sigName() + (ln ? '\n' + ln : '') : '');
 }
 function codeMsg(){ return draftText(CODE_CUR || { name: '', code: '' }); }
 function codeCopy(){ if(CODE_CUR) copyText(CODE_CUR.code, 'Code copied'); }
@@ -4430,7 +4488,7 @@ function draftOpen(list){
     '<div class="drenv"><div class="drseal" id="drSeal"></div><div class="drto" id="drTo"></div><div class="drpap" id="drBody"></div>' +
     '<div class="drrow"><button type="button" class="drb" id="drBack" onclick="draftGo(-1)">' + CHV_L + 'Back</button><button type="button" class="drb" id="drNext" onclick="draftGo(1)">Next' + CHV_R + '</button></div>' +
     '<div class="drrow"><button type="button" class="drs" onclick="draftCopy()">' + ico('copy', 13) + 'Copy</button><button type="button" class="drs" onclick="draftMail()">' + ico('send', 13) + 'Open in Mail</button></div></div>' +
-    '<p class="drwarn" id="drWarn" style="display:none"></p>' +
+    '<div style="margin-top:10px">' + sigTickHTML() + '</div><p class="drwarn" id="drWarn" style="display:none"></p>' +
     '<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="drDone" onclick="draftDone()">Done</button></div>');
   draftUpdate();
 }
@@ -4459,30 +4517,19 @@ function draftDone(){ if(draftUnseen() > 0 && !DR.warn){ DR.warn = true; draftUp
 /* ---------- v4.41: codes for everyone (Staff tab) ---------- */
 let bulkBusy = false;
 function bulkSets(){
-  const act = (admin && admin.staff ? admin.staff : []).filter(function(x){ return x.active && (!isGoDiv(x.division) || x.is_go); });
+  const act = (admin && admin.staff ? admin.staff : []).filter(function(x){ return x.active; });
   return {
     none: act.filter(function(x){ return !x.has_pin && !x.code_pending && !x.locked; }),
     pend: act.filter(function(x){ return !x.has_pin && x.code_pending && !x.locked; }),
     lock: (admin && admin.staff ? admin.staff : []).filter(function(x){ return x.active && x.locked && (isSuper() || !x.is_super); })
   };
 }
-function bulkCardHTML(){
-  if(!admin || !admin.staff) return '';
-  const S = bulkSets(), a = S.none.length, b = S.pend.length, c = S.lock.length;
-  const row = function(n, label, cls){ return '<div class="bkrow"><span class="chip ' + cls + '">' + n + '</span><span>' + label + '</span></div>'; };
-  let h = '<div class="card">' + ch('send', 'Codes for everyone') + '<p class="muted" style="margin-top:-4px">Issue a one-time code to every active person who has no PIN, then send each person a draft message. You can also unlock all locked people in one go.</p>' +
-    '<div class="bkrows">' + row(a, 'No PIN and no code yet', 'blue') + row(b, 'Code issued, not used yet', 'amber') + row(c, 'Locked after wrong tries', 'red') + '</div>';
-  if(b) h += '<label class="lbl" style="font-weight:500"><input type="checkbox" id="bulkPend"> Also issue new codes to the ' + b + ' with a pending code. This replaces their old code, so tell them to use the new one.</label>';
-  h += '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" onclick="bulkIssue()"' + (a || b ? '' : ' disabled') + '>' + ico('send', 16) + 'Issue codes and draft messages</button>' +
-    (c ? '<button class="btn ghost" onclick="bulkUnlock()">' + ico('lock', 16) + 'Unlock ' + c + ' locked</button>' : '') + '</div></div>';
-  return h;
-}
-async function bulkIssue(){
+async function bulkIssue(which){
   if(bulkBusy) return;
-  const S = bulkSets(), inc = !!($('bulkPend') && $('bulkPend').checked);
-  const list = S.none.concat(inc ? S.pend : []).sort(staffCmp);
+  const S = bulkSets(), renew = which === 'pend';
+  const list = (renew ? S.pend : S.none).slice().sort(staffCmp);
   if(!list.length){ toast('Nobody to issue codes to', 'error'); return; }
-  const ok = await confirmDialog('Issue ' + list.length + ' one-time codes?', 'This creates a one-time code for each of the ' + list.length + ' people with no PIN. Nothing is deleted and people who already have a PIN are not touched. The codes are shown only once, on the next screen, so send the drafts before you close it.', 'Issue codes', 'Cancel');
+  const ok = await confirmDialog((renew ? 'Renew ' : 'Issue ') + list.length + ' one-time codes?', renew ? 'This replaces the unused code of each of the ' + list.length + ' people who were sent one. Their old code stops working, so tell them to use the new one. People who already have a PIN are not touched. The codes are shown only once, on the next screen, so send the drafts before you close it.' : 'This creates a one-time code for each of the ' + list.length + ' people with no PIN. Nothing is deleted and people who already have a PIN are not touched. The codes are shown only once, on the next screen, so send the drafts before you close it.', renew ? 'Renew codes' : 'Issue codes', 'Cancel');
   if(!ok) return;
   bulkBusy = true; toast('Issuing codes...');
   const out = [], fail = [];
@@ -4519,10 +4566,13 @@ function adEditStaff(id){
   openModal('<h2>Edit person</h2><label class="lbl" style="margin-top:0">Name</label><input id="esName" type="text" value="' + esc(s.name) + '"' + (isLockedSuper(s) ? ' readonly' : '') + '>' +
     '<label class="lbl">Division</label><input id="esDiv" type="text" value="' + esc(s.division) + '" list="divList"><div class="muted" style="margin-top:4px;font-size:12.5px">If you change the division, past bulletins stay under the old division in the history.</div>' +
     '<label class="lbl">Head of (this person can see the dashboard for that Division)</label><select id="esHead"><option value="">Not a head</option>' + headDivs().map(function(d){ return '<option value="' + esc(d) + '"' + (s.head_of === d ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>' +
-    '<label class="lbl" style="font-weight:500"><input type="checkbox" id="esActive"' + (s.active ? ' checked' : '') + (isLockedSuper(s) ? ' disabled' : '') + '> Active (untick when the person leaves; their history is kept)</label>' +
+    '<label class="lbl" style="font-weight:500"><input type="checkbox" id="esActive"' + (s.active ? ' checked' : '') + (isLockedSuper(s) ? ' disabled' : '') + ' onchange="esActChg(' + s.id + ')"> Active (untick when the person leaves; their history is kept)</label>' +
+    (isSuper() ? '<label class="lbl" style="font-weight:500"><input type="checkbox" id="esRep"' + (repOut(s) ? '' : ' checked') + (ROFF_STATE === 'missing' ? ' disabled' : '') + '> Include in reports (dashboards, totals and reports count this person)</label>' + (ROFF_STATE === 'missing' ? '<div class="muted" style="font-size:12.5px;margin-top:2px">Not available yet. CT needs to run SQL update 26.</div>' : '<div class="muted" style="font-size:12.5px;margin-top:2px">On for active people and off for people who left (Inactive). When it is off, the person is left out of every report, dashboard and total. Their acknowledgements stay in the database and you can change it at any time.</div>') : '') +
     '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="adSaveStaff(' + id + ')">Save</button></div>');
 }
 function headDivs(){ const o = []; admin.staff.forEach(function(x){ if(x.active && o.indexOf(x.division) < 0) o.push(x.division); }); return o.sort(cmpDiv); }
+/* v1.8: unticking Active also unticks Include in reports, unless a Super Admin set it by hand before */
+function esActChg(id){ const r = $('esRep'), a = $('esActive'); if(r && a && !r.disabled && !repHasF(id)) r.checked = a.checked; }
 async function adSaveStaff(id){
   const n = val('esName'), d = normDiv(val('esDiv')), a = $('esActive').checked;
   if(!n || !d){ toast('Name and division are required', 'error'); return; }
@@ -4535,6 +4585,11 @@ async function adSaveStaff(id){
   if(old && (old.head_of || '') !== hv){
     const r2 = await rpc('ack_admin_set_head', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_head_of: hv });
     if(!adminOk(r2)) return;
+  }
+  const want = $('esRep') ? $('esRep').checked : null;
+  if(isSuper() && want !== null && !$('esRep').disabled && (repHasF(id) ? (!REP_F[id]) !== want : want !== a)){
+    const r3 = await rpc('ack_super_set_report', { p_staff_id: me.id, p_pin: me.pin, p_target: id, p_include: want });
+    if(r3.error || !r3.data || !r3.data.ok){ toast('Saved, but the report setting was not saved', 'error'); closeModal(); await reloadAll(); return; }
   }
   closeModal(); toast('Saved', 'success'); await reloadAll();
 }
@@ -4703,25 +4758,28 @@ async function adAuditDelete(id){
   if(!adminOk(r)) return;
   toast('Removed'); await loadSuper(); render();
 }
-/* Data Controls: every required acknowledgment (bulletin x person) with filters */
+/* Data Controls: every required acknowledgment (bulletin x person) with filters.
+   v1.9: reads the full database list (people not in reports are hidden by default, with a filter to show them). */
+function rawAckAt(){ const m = {}; (adminRaw().acks || []).forEach(function(a){ m[a.b + '_' + a.s] = a.at; }); return m; }
 function dcBarHTML(){
   const seen = {}, people = [];
-  admin.required.forEach(function(p){ if(seen[p[1]]) return; seen[p[1]] = 1; const x = admin.staff.find(function(y){ return y.id === p[1]; }); if(x) people.push(x); });
+  adminRaw().required.forEach(function(p){ if(seen[p[1]]) return; seen[p[1]] = 1; const x = adminRaw().staff.find(function(y){ return y.id === p[1]; }); if(x) people.push(x); });
   people.sort(function(a, b){ return cmpDiv(a.division, b.division) || a.name.localeCompare(b.name); });
   const divs = []; admin.required.forEach(function(p){ if(divs.indexOf(p[2]) < 0) divs.push(p[2]); }); divs.sort(cmpDiv);
   LR.dc = dcRows;
   return lsBar('dc', { ph: 'Search person or bulletin', def: 'newest', sortLabel: 'Sort: ', sorts: [['newest', 'Newest bulletin'], ['person', 'Person'], ['division', 'Division'], ['status', 'Status']],
     filters: [{ key: 'status', label: 'All', options: [['pending', 'Not acknowledged'], ['done', 'Acknowledged']] },
       { key: 'div', label: 'All divisions', options: divs.map(function(d){ return [d, d]; }) },
-      { key: 'person', label: 'All persons', options: people.map(function(x){ return [String(x.id), x.name + ' (' + x.division + ')']; }) },
+      { key: 'person', label: 'All persons', options: people.map(function(x){ return [String(x.id), x.name + ' (' + x.division + ')' + (repOut(x) ? ' - not in reports' : '')]; }) },
+      { key: 'rep', label: 'Hide people not in reports', options: [['show', 'Show people not in reports']] },
       { key: 'bulletin', label: 'All bulletins', options: comp.bullets.map(function(b){ return [String(b.id), b.number]; }) }] });
 }
 function dcRows(){
   const st = lsGet('dc', 'newest'), q = (st.q || '').toLowerCase();
   const bmap = {}; comp.bullets.forEach(function(b){ bmap[b.id] = b; });
-  const smap = {}; admin.staff.forEach(function(x){ smap[x.id] = x; });
-  let rows = [];
-  admin.required.forEach(function(p){ const b = bmap[p[0]], x = smap[p[1]]; if(b && x) rows.push({ b: b, s: x, div: p[2], at: comp.ackAt[p[0] + '_' + p[1]] || null }); });
+  const R = adminRaw(), aa = rawAckAt(), smap = {}; R.staff.forEach(function(x){ smap[x.id] = x; });
+  let rows = [], hid = 0;
+  R.required.forEach(function(p){ const b = bmap[p[0]], x = smap[p[1]]; if(!b || !x) return; if(st.rep !== 'show' && repOut(x)){ hid++; return; } rows.push({ b: b, s: x, div: p[2], at: aa[p[0] + '_' + p[1]] || null }); });
   const total = rows.length;
   rows = rows.filter(function(r){
     return (!st.status || (st.status === 'done') === !!r.at) && (!st.div || r.div === st.div) && (!st.person || String(r.s.id) === st.person) && (!st.bulletin || String(r.b.id) === st.bulletin) &&
@@ -4734,11 +4792,12 @@ function dcRows(){
     if(st.sort === 'status') return ((a.at ? 1 : 0) - (b.at ? 1 : 0)) || nb(a, b) || a.s.name.localeCompare(b.s.name);
     return nb(a, b) || cmpDiv(a.div, b.div) || a.s.name.localeCompare(b.s.name);
   });
-  if(!rows.length) return '<div class="hint">No records match these filters.</div>';
+  const hn = hid ? '<p class="muted" style="margin:0 0 6px;font-size:12.5px">' + hid + ' record' + (hid === 1 ? '' : 's') + ' of people not in reports hidden. Choose <b>Show people not in reports</b> to see them.</p>' : '';
+  if(!rows.length) return hn + '<div class="hint">No records match these filters.</div>';
   const MAX = 200, shown = rows.slice(0, MAX);
-  return '<p class="muted" style="margin:0 0 6px">' + rows.length + (rows.length === total ? '' : ' of ' + total) + ' records' + (rows.length > MAX ? ' (first ' + MAX + ' shown - use the filters to narrow down)' : '') + '</p>' +
+  return hn + '<p class="muted" style="margin:0 0 6px">' + rows.length + (rows.length === total ? '' : ' of ' + total) + ' records' + (rows.length > MAX ? ' (first ' + MAX + ' shown - use the filters to narrow down)' : '') + '</p>' +
     '<div class="tablewrap"><table><thead><tr><th>Bulletin</th><th>Person</th><th>Division</th><th>Status</th><th>Acknowledged on</th><th></th></tr></thead><tbody>' + shown.map(function(r){
-      return '<tr><td>' + bno(r.b, true) + '</td><td><b>' + esc(r.s.name) + '</b>' + (r.s.active ? '' : ' <span class="chip grey">left</span>') + '</td><td>' + divTag(r.div) + '</td><td>' +
+      return '<tr><td>' + bno(r.b, true) + '</td><td><b>' + esc(r.s.name) + '</b>' + (r.s.active ? '' : ' <span class="chip grey">left</span>') + (repOut(r.s) ? ' <span class="chip grey">not in reports</span>' : '') + '</td><td>' + divTag(r.div) + '</td><td>' +
         (r.at ? '<span class="chip green">Acknowledged</span>' : '<span class="chip amber">Not acknowledged</span>') + '</td><td style="white-space:nowrap">' + (r.at ? esc(fmtBkk(r.at)) : '<span class="muted">-</span>') + '</td>' +
         '<td><button class="btn sm c-blue" onclick="dcPick(' + r.b.id + ',' + r.s.id + ')">' + (r.at ? 'Edit time' : 'Set time') + '</button></td></tr>';
     }).join('') + '</tbody></table></div>';
@@ -4754,7 +4813,7 @@ function dcPick(bid, sid){
 function amRefresh(){
   const b = val('amB'), pn = pkVal('amP'), info = $('amInfo'), at = $('amAt'); if(!info || !comp) return;
   if(!b || !pn){ info.textContent = ''; return; }
-  const cur = comp.ackAt[b + '_' + pn];
+  const cur = rawAckAt()[b + '_' + pn];
   const req = comp.bullets.find(function(x){ return String(x.id) === String(b); });
   if(cur){ info.innerHTML = 'Currently acknowledged on <b>' + esc(fmtBkk(cur)) + '</b>.'; at.value = fmtBkkLocalInput(cur); }
   else { info.innerHTML = 'Not acknowledged yet. Saving will set the acknowledgment time for this person' + (req ? ' (issued ' + esc(fmtBkk(req.created_at)) + ')' : '') + '.'; at.value = ''; }
@@ -4859,7 +4918,7 @@ function pfSrv(key){ return (PF.state === 'ok' && PF.data && PF.data.periods && 
 
 function viewPerf(){
   if(!me) return signinHTML('');
-  const top = banner('chart', '', t('b_ov_title'), '') + '<div class="segrow">' + ovSeg('perf') + '</div>';
+  const top = banner('chart', '', t('b_ov_title'), '', OV_HK.perf) + '<div class="segrow">' + ovSeg('perf') + '</div>';
   if(!pubLoaded || !me.list) return top + spinner();
   const rows = pfRows();
   if(!rows.length) return top + '<div class="card"><div class="hint">' + esc(t('pf_empty')) + '</div></div>';
@@ -5081,7 +5140,7 @@ function viewTeam(){
   }
   const c = head.comp, T = c.totals;
   const tb = function(icon, label, fn){ return '<button class="btn ghost sm" onclick="' + fn + '">' + ico(icon, 15) + label + '</button>'; };
-  let h = banner('chart', '', t('b_ov_title'), '') + '<div class="segrow">' + ovSeg('team') + yearSegHTML() + '</div>';
+  let h = banner('chart', '', t('b_ov_title'), '', OV_HK.team) + '<div class="segrow">' + ovSeg('team') + yearSegHTML() + '</div>';
   h += divPickHTML() + '<div class="card"' + CK('m_head') + '><div class="row"><span class="grow muted">' + esc(head.division) + ' team &middot; As of ' + esc(fmtDateL(c.today, 'en')) + '</span>' +
     tb('refresh', 'Refresh', 'headRefresh()') + '</div>' +
     '<div class="row" style="margin-top:12px">' + reportBtns('team') + '</div></div>';
@@ -5096,7 +5155,7 @@ function viewTeam(){
     '<div><label class="lbl" style="margin-top:0">Reminder stage</label>' + tmSeg('stage', STAGES) + '</div></div>' +
     '<label class="lbl">Subject</label><div class="row"><input id="tmSubject" type="text" class="grow" style="flex:1" readonly><button class="btn ghost sm" onclick="copySubject(\'tmSubject\')">' + ico('copy', 15) + 'Copy subject</button></div>' +
     '<label class="lbl">Email body (you can edit it here before copying)</label><div id="tmPrev" class="preview" contenteditable="true"></div>' +
-    '<div class="row" style="margin-top:14px"><button class="btn" onclick="copyBody(\'tmPrev\')">' + ico('copy', 16) + 'Copy email body</button></div></div>';
+    '<div class="row" style="margin-top:14px"><button class="btn" onclick="copyBody(\'tmPrev\')">' + ico('copy', 16) + 'Copy email body</button></div>' + sigTickHTML() + '</div>';
   return h;
 }
 function tmSeg(key, opts){
@@ -5180,7 +5239,7 @@ async function exportExcel(scope){
     Object.keys(c.staffById).map(function(k){ return c.staffById[k]; }).sort(function(a, b){ return a.name.localeCompare(b.name); }).forEach(function(s){ stf.push([s.name, s.division, s.active ? 'Yes' : 'No']); });
   } else {
     stf = [['Name', 'Division', 'Active', 'Counted from', 'Head of', 'PIN set', 'PIN set on (Bangkok)']];
-    admin.staff.slice().sort(function(a, b){ return cmpDiv(a.division, b.division) || a.name.localeCompare(b.name); }).forEach(function(s){
+    admin.staff.filter(function(s){ return !repOut(s); }).sort(function(a, b){ return cmpDiv(a.division, b.division) || a.name.localeCompare(b.name); }).forEach(function(s){
       stf.push([s.name, s.division, s.active ? 'Yes' : 'No', s.active_from ? bkkDate(s.active_from) : '', s.head_of || '', s.has_pin ? 'Yes' : 'No', s.pin_set_at ? fmtBkk(s.pin_set_at) : '']);
     });
   }
@@ -5360,7 +5419,7 @@ async function reportPDF(scope, mode, L){
   if(mode === 'download'){ saveBlob(blob, name); toast('PDF downloaded', 'success'); return; }
   const subject = (cx.mg ? RM[L].title : R[L].title) + (cx.team ? ' - ' + R[L].team + ' ' + cx.div : '') + ' - ' + fmtDateL(cx.c.today, L);
   const bodyTxt = (L === 'th' ? 'เรียน ผู้เกี่ยวข้อง\n\nขอส่งรายงานการรับทราบ OPS Bulletin ตามไฟล์ PDF ที่แนบ' : 'Dear all,\n\nPlease find attached the OPS Bulletin acknowledgment report (PDF).') +
-    '\n\n' + (L === 'th' ? 'ขอแสดงความนับถือ' : 'Best regards,') + '\n' + sigName() + sigTail(L === 'th');
+    (SIG_ON ? '\n\n' + (L === 'th' ? 'ขอแสดงความนับถือ' : 'Best regards,') + '\n' + sigName() + sigTail(L === 'th') : '');
   const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const file = new File([blob], name, { type: 'application/pdf' });
   if(isApple && navigator.canShare && navigator.canShare({ files: [file] })){
@@ -5698,8 +5757,8 @@ document.addEventListener('keydown', function(e){
 /* ====================== V3: CT SCREENS (quiz editor, QR, revised bulletins, leave, backup, batch) ====================== */
 function adBulletinById(id){ return (admin && admin.bulletins || []).find(function(x){ return x.id === id; }); }
 function pendingOf(bid){
-  const acked = {}; admin.acks.forEach(function(a){ if(a.b === bid) acked[a.s] = true; });
-  return admin.required.filter(function(p){ return p[0] === bid && !acked[p[1]]; }).map(function(p){ return p[1]; });
+  const R = adminRaw(), acked = {}, act = {}; R.acks.forEach(function(a){ if(a.b === bid) acked[a.s] = true; }); R.staff.forEach(function(x){ if(x.active) act[x.id] = 1; });
+  return R.required.filter(function(p){ return p[0] === bid && !acked[p[1]] && act[p[1]]; }).map(function(p){ return p[1]; });
 }
 function revOptions(selfId, cur){
   return (admin.bulletins || []).filter(function(b){ return b.id !== selfId; }).map(function(b){
@@ -6039,8 +6098,7 @@ function briefBlock(L, c, today){
   const lv = c.people.filter(function(x){ return onLeaveToday(x.id); });
   if(lv.length && bf.names) h += p((D ? '<b>อยู่ระหว่างลา</b>: ' : '<b>On leave now</b>: ') + esc(lv.map(function(x){ return x.name; }).sort().join(', ')));
   if(!open.length) h += p(D ? 'ขณะนี้ไม่มี Bulletin ที่ค้างรับทราบ ขอบคุณทุกท่าน' : 'Nothing is outstanding right now. Thank you, everyone.');
-  h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,');
-  h += p(esc(sigName()) + sigTailH(D));
+  if(SIG_ON){ h += p(D ? 'ขอแสดงความนับถือ' : 'Best regards,'); h += p(esc(sigName()) + sigTailH(D)); }
   return h;
 }
 
@@ -6638,7 +6696,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -6726,10 +6784,10 @@ function yearSel(){
 
 /* ====================== v3.53: LEAN ====================== */
 function ovSeg(active){
-  const items = [['general', t('ov_general'), 'chart', 'blue']];
-  if(isCT()) items.push(['detailed', t('ov_detailed'), 'lock', 'steel']);
-  if(canTeam()) items.push(['team', t('tab_team'), 'users', 'green']);
-  if(me) items.push(['perf', t('tab_perf'), 'trend', 'teal']);
+  const items = [['general', t('ov_general'), 'chart', OV_HK.general]];
+  if(isCT()) items.push(['detailed', t('ov_detailed'), 'lock', OV_HK.detailed]);
+  if(canTeam()) items.push(['team', t('tab_team'), 'users', OV_HK.team]);
+  if(me) items.push(['perf', t('tab_perf'), 'trend', OV_HK.perf]);
   return subseg(items, active, 'setOv').replace('class="seg col"', 'class="seg col wrapseg"');
 }
 function acctSync(){
@@ -9372,7 +9430,6 @@ const PM_ROWS = [
   ['Staff: see, find, filter, sort', 'nnnnyny'],
   ['Staff: add, edit, leave, set head', 'nnnnyny'],
   ['Issue a code, reset or unlock a PIN', 'nnnnyny'],
-  ['Tick GO access when adding a person', 'nnnnnny'],
   ['Air operators: see the list', 'nnnnyny'],
   ['Air operators: add, edit, hide', 'nnnnyny'],
   'Super Admin Only tab',
@@ -9556,6 +9613,39 @@ init();
 #demoBar button.on{background:#2a9d8f;border-color:#2a9d8f;color:#fff}
 body{padding-top:46px!important}
 .acctpop{top:110px!important}
+
+/* v1.7: tall hero banner + gradient pills, colour follows the sub-tab */
+:root body[data-sec] .banner.hz{position:relative;overflow:hidden;color:#fff;min-height:96px;padding:18px 20px;border:0;background:radial-gradient(circle at 85% 20%,var(--h3),transparent 55%),linear-gradient(160deg,var(--h1),var(--h2));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 28px -14px var(--h2);border-radius:22px 22px 22px 22px}
+.banner.hz .hzg{position:absolute;width:130px;height:130px;border-radius:50%;left:-34px;top:-70px;background:rgba(255,255,255,.14);animation:hzdrift 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes hzdrift{from{transform:translate(0,0)}to{transform:translate(24px,10px)}}
+.banner.hz .hzbig{position:absolute;right:-6px;bottom:-16px;opacity:.15;color:#fff;display:flex;transition:transform .5s;pointer-events:none}
+.banner.hz:hover .hzbig{transform:rotate(-8deg) scale(1.08)}
+.banner.hz .orb{position:relative;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);width:46px;height:46px}
+.banner.hz .bt{position:relative}
+:root body[data-sec] .banner.hz h2{color:#fff}
+:root body[data-sec] .banner.hz p{color:rgba(255,255,255,.88)}
+:root body[data-sec] .banner.hz .eyebrow{color:rgba(255,255,255,.8)}
+.seg.col button{transition:background .25s,transform .25s,box-shadow .25s}
+.seg.col button.on{transform:translateY(-1px)}
+@media (max-width:640px){:root body[data-sec] .banner.hz{min-height:80px;padding:14px}.banner.hz .hzbig svg{width:76px;height:76px}.banner.hz .orb{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.banner.hz .hzg{animation:none}.banner.hz .hzbig{transition:none}}
+
+/* v1.7: Staff Overview panels (D1) */
+.sxp4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.sxp{position:relative;overflow:hidden;border-radius:14px;padding:10px 11px 10px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:84px}
+.sxp-ok{background:linear-gradient(160deg,#073a36,#2a9d8f)}.sxp-bl{background:linear-gradient(160deg,#0a2f55,#2a6fb0)}.sxp-am{background:linear-gradient(160deg,#4d3410,#a0722a)}.sxp-rd{background:linear-gradient(160deg,#4a1217,#8b2c33)}
+.sxpg{position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-40px;background:rgba(255,255,255,.14);animation:hzdrift 6s ease-in-out infinite alternate;pointer-events:none}
+.sxp .sxpn{position:relative;background:transparent;border:0;color:#fff;text-align:left;padding:0;font:inherit;cursor:pointer}
+.sxp .sxpn b{display:block;font-size:28px;font-weight:600;line-height:1.1;color:#fff}
+.sxp .sxpn small{display:block;font-size:11.5px;opacity:.9;color:#fff;font-weight:500}
+.sxp .sxpa{position:relative;margin-top:auto;border:0;border-radius:8px;padding:6px;background:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.sxp-bl .sxpa{color:#0c447c}.sxp-am .sxpa{color:#4d3410}.sxp-rd .sxpa{color:#4a1217}
+.sxp .sxpa:disabled{opacity:.45;cursor:default}
+.sxp.on{outline:2px solid var(--sec-2);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.sxpg{animation:none}}
+
+.sigtick{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:500;cursor:pointer}
+.sigtick input{width:18px;height:18px;accent-color:#2a6fb0;margin:0;cursor:pointer}
 </style>
 <div id="demoBar"><span class="dtag">DEMO &middot; PIN 1111 &middot; code 1111</span>
 <button data-k="out">Signed out</button><button data-k="5">Staff</button><button data-k="4">Head</button><button data-k="3">OPS Manager</button><button data-k="2">CT Admin</button><button data-k="6">GO</button><button data-k="1">Super Admin</button></div>
