@@ -1872,6 +1872,59 @@ header.hd #acctBtn,header.hd #refBtn{height:34px;box-sizing:border-box}
   .stpop button{min-height:44px;font-size:15px}
 }
 
+/* v1.5: Manage staff overview, ledger cards, HEAD and MANAGER badges, status labels */
+:root{--sx-pa-bg:#d5f0ea;--sx-pa-fg:#0b5e57;--sx-pa-bd:#7fcfc2;--sx-ci-bg:#dce9fa;--sx-ci-fg:#1b4a85;--sx-ci-bd:#a9c6ee;--sx-np-bg:#f7e9c8;--sx-np-fg:#7a5410;--sx-np-bd:#e3c378;--sx-lk-bg:#fadcdc;--sx-lk-fg:#9b2c2c;--sx-lk-bd:#eaa5a5;--sx-ac-bg:#e6f1cf;--sx-ac-fg:#476a14;--sx-ac-bd:#b9d68a;--sx-ia-bg:#f9d3d8;--sx-ia-fg:#a02035;--sx-ia-bd:#e68b98;--sx-mg-bg:#dde5f3;--sx-mg-fg:#2f4672;--sx-mg-bd:#c3d0e6;--sx-st-bg:#e8edf3;--sx-st-fg:#4d5f78;--sx-st-bd:#d3dbe6;--sx-go-bg:#d9edf9;--sx-go-fg:#1d5f87;--sx-go-bd:#9bcbe6;--sx-dc-bg:#eef2f7;--sx-dc-fg:#3d5170;--sx-dc-bd:#cfd9e6;--sx-k:#6b7a8f;--sx-ld:rgba(100,120,150,.38)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sx-pa-bg:#0d4a47;--sx-pa-fg:#86e0cb;--sx-pa-bd:#1f8a80;--sx-ci-bg:#1b3557;--sx-ci-fg:#8cb8ee;--sx-ci-bd:rgba(140,184,238,.4);--sx-np-bg:#4a3a14;--sx-np-fg:#f0c36a;--sx-np-bd:rgba(240,195,106,.4);--sx-lk-bg:#4a1d22;--sx-lk-fg:#f2a1a1;--sx-lk-bd:rgba(242,161,161,.4);--sx-ac-bg:#2f4a1e;--sx-ac-fg:#bfe08f;--sx-ac-bd:rgba(191,224,143,.4);--sx-ia-bg:#5a1a24;--sx-ia-fg:#ffb3b3;--sx-ia-bd:rgba(255,120,120,.55);--sx-mg-bg:#2a3b5a;--sx-mg-fg:#b9cdee;--sx-mg-bd:rgba(185,205,238,.3);--sx-st-bg:#26324a;--sx-st-fg:#9fb2cf;--sx-st-bd:rgba(159,178,207,.25);--sx-go-bg:#17405c;--sx-go-fg:#9bd3f2;--sx-go-bd:rgba(155,211,242,.45);--sx-dc-bg:rgba(255,255,255,.06);--sx-dc-fg:#b9cdee;--sx-dc-bd:rgba(255,255,255,.14);--sx-k:#7f94b5;--sx-ld:rgba(142,163,194,.35)}}
+:root[data-theme=dark]{--sx-pa-bg:#0d4a47;--sx-pa-fg:#86e0cb;--sx-pa-bd:#1f8a80;--sx-ci-bg:#1b3557;--sx-ci-fg:#8cb8ee;--sx-ci-bd:rgba(140,184,238,.4);--sx-np-bg:#4a3a14;--sx-np-fg:#f0c36a;--sx-np-bd:rgba(240,195,106,.4);--sx-lk-bg:#4a1d22;--sx-lk-fg:#f2a1a1;--sx-lk-bd:rgba(242,161,161,.4);--sx-ac-bg:#2f4a1e;--sx-ac-fg:#bfe08f;--sx-ac-bd:rgba(191,224,143,.4);--sx-ia-bg:#5a1a24;--sx-ia-fg:#ffb3b3;--sx-ia-bd:rgba(255,120,120,.55);--sx-mg-bg:#2a3b5a;--sx-mg-fg:#b9cdee;--sx-mg-bd:rgba(185,205,238,.3);--sx-st-bg:#26324a;--sx-st-fg:#9fb2cf;--sx-st-bd:rgba(159,178,207,.25);--sx-go-bg:#17405c;--sx-go-fg:#9bd3f2;--sx-go-bd:rgba(155,211,242,.45);--sx-dc-bg:rgba(255,255,255,.06);--sx-dc-fg:#b9cdee;--sx-dc-bd:rgba(255,255,255,.14);--sx-k:#7f94b5;--sx-ld:rgba(142,163,194,.35)}
+.sxc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1.3;padding:3px 10px 3px 8px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.sxc svg{flex:none}
+.sxc.pa{background:var(--sx-pa-bg);color:var(--sx-pa-fg);border-color:var(--sx-pa-bd)}
+.sxc.ci{background:var(--sx-ci-bg);color:var(--sx-ci-fg);border-color:var(--sx-ci-bd)}
+.sxc.np{background:var(--sx-np-bg);color:var(--sx-np-fg);border-color:var(--sx-np-bd)}
+.sxc.lk{background:var(--sx-lk-bg);color:var(--sx-lk-fg);border-color:var(--sx-lk-bd)}
+.sxc.ac{background:var(--sx-ac-bg);color:var(--sx-ac-fg);border-color:var(--sx-ac-bd)}
+.sxc.ia{background:var(--sx-ia-bg);color:var(--sx-ia-fg);border-color:var(--sx-ia-bd)}
+.sxc.mg{background:var(--sx-mg-bg);color:var(--sx-mg-fg);border-color:var(--sx-mg-bd)}
+.sxc.st{background:var(--sx-st-bg);color:var(--sx-st-fg);border-color:var(--sx-st-bd)}
+.sxc.go{background:var(--sx-go-bg);color:var(--sx-go-fg);border-color:var(--sx-go-bd)}
+.sxc.sa{background:linear-gradient(135deg,#05070d,#14213d 60%,#1c3a63);color:#bcd6ff;border-color:rgba(140,184,238,.5);box-shadow:0 0 10px rgba(70,130,220,.38)}
+.sxb{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:2px 8px 2px 6px;border-radius:10px;white-space:nowrap;vertical-align:1px;margin-left:7px;line-height:1.3}
+.sxb b{font-weight:600!important;padding-left:5px;border-left:1px solid rgba(255,255,255,.4)}
+.sxb.hd{background:linear-gradient(135deg,#0c2f4d 0%,#16607f 100%);color:#d6f1ff!important;border:1px solid rgba(120,200,235,.55);box-shadow:0 0 8px rgba(70,170,220,.3)}
+.sxb.hd b{color:#8fe3f0!important}
+.sxb.mg{background:linear-gradient(135deg,#1c2b49 0%,#3b5b8f 100%);color:#e3ecfb!important;border:1px solid rgba(150,180,230,.5);box-shadow:0 0 8px rgba(120,160,220,.28)}
+.sxb.mg b{color:#a9c4ee!important}
+.sxdc{flex:none;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sx-dc-fg);padding:2px 9px;border-radius:7px;background:var(--sx-dc-bg);border:1px solid var(--sx-dc-bd)}
+.sfg.sx{display:block;padding:10px 12px}
+.sfg.sx.sxoff{border-color:rgba(224,106,106,.45)}
+.sfw.sxoffw{opacity:.85}
+.sxr1{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.sxnm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.sxnm>b{font-size:15px;color:var(--navy)}
+.sxnm .sxb{margin-left:0}
+.sxrt{display:flex;align-items:center;gap:8px;flex:none}
+.sfg.sx .stdt{width:38px;height:34px;font-size:19px}
+.sxlg{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--sx-ld);font-size:12.5px}
+.sxlg:first-of-type{margin-top:6px}
+.sxk{color:var(--sx-k);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.sxld{flex:1;border-bottom:1px dotted var(--sx-ld);height:1px;transform:translateY(3px);min-width:10px}
+.sxpl{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.sxov .sxtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sxov button{font:inherit;cursor:pointer}
+.sxtile{text-align:left;background:var(--grey-pale);border:1px solid var(--grey-light);border-radius:10px;padding:8px 10px;color:var(--grey-mid)}
+.sxtile small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sx-k)}
+.sxtile b{display:block;font-size:22px;font-weight:600;color:var(--navy);line-height:1.2}
+.sxtile.ina b{color:var(--sx-ia-fg)}
+.sxsub{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--sx-k);margin:14px 0 6px}
+.sxbar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--grey-light)}
+.sxbar span{display:block;min-width:4px}
+.sxfl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sxfb{background:none;border:0;padding:2px;border-radius:14px;color:inherit}
+.sxfb.on,.sxdvc.on,.sxtile.on{outline:2px solid var(--sec-2);outline-offset:1px}
+.sxdvc{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--sx-dc-fg);padding:3px 4px 3px 9px;border-radius:8px;background:var(--sx-dc-bg);border:1px solid var(--sx-dc-bd)}
+.sxdvc b{font-weight:600;color:var(--navy);background:rgba(120,140,170,.18);border-radius:6px;padding:0 6px;min-width:20px;text-align:center}
+.sxnote{font-size:12px;margin:8px 0 0}
+
 /* v4.25 terminal header: text sits on the runway sky */
 @property --hA{syntax:'<color>';inherits:false;initial-value:#030811}
 @property --hM{syntax:'<color>';inherits:false;initial-value:#040a15}
@@ -2008,7 +2061,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .pqbp{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:400}
 .pqbar{flex:1;height:6px;border-radius:4px;background:var(--grey-light);overflow:hidden}.pqbar i{display:block;height:100%;background:#2a9d8f}
 
-/* v1.4: small Thai and English flags on the TH and EN labels; Thai wording is ชื่อตำแหน่ง. v1.3: signatures are edited inside the Acting OPS Managers card. v1.2: Acting calendar shortcuts and View Signatures. v1.1: staff list actions in one three-dot menu, with swipe on the phone. v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
+/* v1.6: Thai for Gate is ประตูขึ้นเครื่อง. v1.5: Manage staff overview, ledger cards, badges (same as the real app). v1.4: small Thai and English flags on the TH and EN labels; Thai wording is ชื่อตำแหน่ง. v1.3: signatures are edited inside the Acting OPS Managers card. v1.2: Acting calendar shortcuts and View Signatures. v1.1: staff list actions in one three-dot menu, with swipe on the phone. v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
 .rkrow{padding-left:14px}
 .chip.done{background:linear-gradient(180deg,#38a898,#2a8277);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(42,157,143,.45),0 3px 12px -2px rgba(42,157,143,.55)}
 .bitem.done{padding-left:12px;padding-right:8px;margin:0 -2px;border-radius:12px;background:linear-gradient(90deg,rgba(42,157,143,.14),rgba(42,157,143,.03) 75%);box-shadow:inset 3px 0 0 #2a9d8f,0 0 18px -9px rgba(42,157,143,.6)}
@@ -2063,7 +2116,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#6b2737"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#e8b4a0"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#f6e9e4"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; v1.4</div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; v1.6</div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2074,7 +2127,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; v1.4</footer>
+<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; v1.6</footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2114,7 +2167,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.6';
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
   // Signature blocks used in the reminder email and the PDF report (edit here if the official wording differs)
@@ -3401,6 +3454,77 @@ function pinChip(p){
   if(p.code_pending) return '<span class="chip blue">Code issued</span>';
   return '<span class="chip amber">No PIN</span>';
 }
+/* ---------- v1.5: Manage staff overview, ledger cards, badges and labels ---------- */
+const SXI = {
+  key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3"/>',
+  keyoff: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M3 3l18 18"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  shieldck: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/>',
+  useroff: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1M3 3l18 18"/>',
+  userstar: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h2"/><path d="M17.8 20.8l-2.8 1.5.5-3.1-2.3-2.2 3.2-.5 1.4-2.9 1.4 2.9 3.2.5-2.3 2.2.5 3.1z"/>',
+  cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><rect x="8" y="14" width="3" height="3"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>'
+};
+function sxIco(n, z){ return '<svg width="' + (z || 13) + '" height="' + (z || 13) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SXI[n] + '</svg>'; }
+function sxC(k, ic, label){ return '<span class="sxc ' + k + '">' + sxIco(ic) + esc(label) + '</span>'; }
+function sxPin(s){
+  if(s.locked) return sxC('lk', 'lock', 'Locked');
+  if(s.has_pin) return sxC('pa', 'key', 'PIN active');
+  if(s.code_pending) return sxC('ci', 'mail', 'Code issued');
+  return sxC('np', 'keyoff', 'No PIN');
+}
+function sxStatus(s){ return s.active ? sxC('ac', 'ok', 'Active') : sxC('ia', 'useroff', 'Inactive'); }
+function sxAccess(s){
+  const o = [];
+  if(s.is_super) o.push(sxC('sa', 'shieldck', 'Super Admin'));
+  if(s.is_ct) o.push(sxC('mg', 'shield', 'CT Admin'));
+  if(s.is_manager) o.push(sxC('mg', 'brief', 'OPS Manager'));
+  if(!o.length) o.push(sxC('st', 'user', 'Staff'));
+  if(s.is_go) o.push(sxC('go', 'cal', 'GO access'));
+  return o.join('');
+}
+function sxBadges(s){
+  let h = '';
+  if(s.head_of) h += '<span class="sxb hd">' + sxIco('userstar', 12) + 'HEAD<b>' + esc(s.head_of) + '</b></span>';
+  if(s.is_manager) h += '<span class="sxb mg">' + sxIco('brief', 12) + 'MANAGER<b>OPS</b></span>';
+  return h;
+}
+function sxDcHide(s){ const d = String(s.division || '').toLowerCase(); return !!((s.head_of && String(s.head_of).toLowerCase() === d) || (s.is_manager && d === 'manager')); }
+function sxRow(k, inner){ return '<div class="sxlg"><span class="sxk">' + k + '</span><span class="sxld"></span><div class="sxpl">' + inner + '</div></div>'; }
+function sxFilt(k, v){
+  const s = lsGet('stf', '');
+  if(k === 'all'){ s.div = ''; s.pin = ''; s.role = ''; s.lv = ''; s.hd = ''; s.q = ''; }
+  else s[k] = (s[k] === v ? '' : v);
+  render();
+}
+function sxGoIna(){ const e = $('stf_ina'); if(e && e.firstChild && e.scrollIntoView) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); else toast('No inactive staff', 'success'); }
+function sxOverviewHTML(){
+  if(!admin || !admin.staff) return '';
+  const all = admin.staff, act = all.filter(function(x){ return x.active; }), ina = all.length - act.length, st = lsGet('stf', '');
+  const n = function(f){ return act.filter(f).length; };
+  const pc = [
+    ['pa', 'key', 'PIN active', 'set', n(function(x){ return !x.locked && x.has_pin; })],
+    ['ci', 'mail', 'Code issued', 'code', n(function(x){ return !x.locked && !x.has_pin && x.code_pending; })],
+    ['np', 'keyoff', 'No PIN', 'none', n(function(x){ return !x.locked && !x.has_pin && !x.code_pending; })],
+    ['lk', 'lock', 'Locked', 'locked', n(function(x){ return x.locked; })]];
+  const col = { pa: '#3fb59f', ci: '#4f86d1', np: '#e0a93d', lk: '#e06a6a' };
+  const dv = {}; act.forEach(function(x){ dv[x.division] = (dv[x.division] || 0) + 1; });
+  const dk = Object.keys(dv).sort(cmpDiv);
+  const tile = function(lbl, num, fn, cls, on){ return '<button type="button" class="sxtile ' + cls + (on ? ' on' : '') + '" onclick="' + fn + '"><small>' + lbl + '</small><b>' + num + '</b></button>'; };
+  const anyF = !!(st.div || st.pin || st.role || st.lv || st.hd || st.q);
+  return '<div class="card sxov">' + ch('users', 'Staff overview') +
+    '<div class="sxtiles">' + tile('Total', all.length, "sxFilt('all')", '', false) + tile('Active', act.length, "sxFilt('all')", '', false) + tile('Inactive', ina, 'sxGoIna()', 'ina', false) + '</div>' +
+    '<div class="sxsub">PIN status &middot; active people</div>' +
+    '<div class="sxbar" role="img" aria-label="PIN status of active people">' + pc.map(function(x){ return x[4] ? '<span title="' + x[2] + ' ' + x[4] + '" style="flex:' + x[4] + ';background:' + col[x[0]] + '"></span>' : ''; }).join('') + '</div>' +
+    '<div class="sxfl">' + pc.map(function(x){ return '<button type="button" class="sxfb' + (st.pin === x[3] ? ' on' : '') + '" onclick="sxFilt(\'pin\',\'' + x[3] + '\')">' + sxC(x[0], x[1], x[2] + ' · ' + x[4]) + '</button>'; }).join('') + '</div>' +
+    '<div class="sxsub">People per division &middot; active</div>' +
+    '<div class="sxfl" style="margin-top:0">' + dk.map(function(d){ return '<button type="button" class="sxdvc' + (st.div === d ? ' on' : '') + '" data-v="' + esc(d) + '" onclick="sxFilt(\'div\',this.dataset.v)">' + esc(d) + '<b>' + dv[d] + '</b></button>'; }).join('') + '</div>' +
+    '<p class="muted sxnote">Tap a count to filter the list below' + (anyF ? '. Tap it again, or Total, to clear.' : '.') + '</p></div>';
+}
 function groupsHTML(ids, byId){
   const g = namesGrouped(ids, byId);
   if(!g.length) return '<span class="muted">-</span>';
@@ -4082,10 +4206,10 @@ function hdVars(d){
 function staffRows(list, inactive){
   return list.map(function(s){
     const hdr = isDivHead(s);
-    return '<tr' + (hdr ? ' class="hdrow" style="' + hdVars(s.division) + (inactive ? 'opacity:.8' : '') + '"' : (inactive ? ' style="opacity:.8"' : '')) + '><td><b>' + esc(s.name) + '</b>' + (hdr ? ' <span class="hdtag">HEAD</span>' : '') + leaveChip(s.id) + stfPhoneName(s) + '</td><td class="stc">' + divTag(s.division) + '' + '</td><td class="stc">' + roleChip(s) + '</td>' +
+    return '<tr' + (hdr ? ' class="hdrow" style="' + hdVars(s.division) + (inactive ? 'opacity:.8' : '') + '"' : (inactive ? ' style="opacity:.8"' : '')) + '><td><b>' + esc(s.name) + '</b>' + sxBadges(s) + leaveChip(s.id) + stfPhoneName(s) + '</td><td class="stc">' + divTag(s.division) + '' + '</td><td class="stc"><div class="sxpl" style="justify-content:flex-start">' + sxAccess(s) + '</div></td>' +
       '<td class="stc">' + (s.head_of ? '<span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '<span class="muted">-</span>') + '</td>' +
-      '<td>' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + stfPhonePin(s) + '</td>' +
-      '<td class="stc">' + pinChip(s) + '</td>' +
+      '<td>' + sxStatus(s) + stfPhonePin(s) + '</td>' +
+      '<td class="stc">' + sxPin(s) + '</td>' +
       '<td class="sta"><button type="button" class="stdt" aria-label="Actions for ' + esc(s.name) + '" aria-haspopup="menu" aria-expanded="false" onclick="stfMenu(event,' + s.id + ')">&#8943;</button></td></tr>';
   }).join('');
 }
@@ -4141,13 +4265,14 @@ document.addEventListener('keydown', function(e){
 });
 function staffCards(list, inactive){
   return list.map(function(s){
-    const hdr = isDivHead(s), extra = (roleOf(s) !== 'Staff' || s.is_go) ? ' ' + roleChip(s) : '';
-    return '<div class="sfw" data-id="' + s.id + '"' + (inactive ? ' style="opacity:.8"' : '') + '>' +
+    const off = inactive || !s.active;
+    return '<div class="sfw' + (off ? ' sxoffw' : '') + '" data-id="' + s.id + '">' +
       '<button type="button" class="sft sfe" tabindex="-1" aria-hidden="true" onclick="stfTile(' + s.id + ',\'e\')">' + stIco('edit', 20) + 'Edit</button>' +
       '<button type="button" class="sft sfr" tabindex="-1" aria-hidden="true" onclick="stfTile(' + s.id + ',\'r\')">' + stIco('key', 20) + (s.has_pin ? 'Reset PIN' : 'Issue code') + '</button>' +
-      '<div class="sfg"><div class="sfn"><b>' + esc(s.name) + '</b>' + (hdr ? ' <span class="chip teal">HEAD</span>' : '') + leaveChip(s.id) +
-      '<div class="sfm">' + divTag(s.division) + ' ' + (s.active ? '<span class="chip green">Active</span>' : '<span class="chip red">Inactive</span>') + extra + (s.head_of ? ' <span class="chip teal">Head: ' + esc(s.head_of) + '</span>' : '') + ' ' + pinChip(s) + '</div></div>' +
-      '<button type="button" class="stdt" aria-label="Actions for ' + esc(s.name) + '" aria-haspopup="menu" aria-expanded="false" onclick="stfMenu(event,' + s.id + ')">&#8943;</button></div></div>';
+      '<div class="sfg sx' + (off ? ' sxoff' : '') + '"><div class="sxr1"><div class="sxnm"><b>' + esc(s.name) + '</b>' + sxBadges(s) + '</div>' +
+      '<div class="sxrt">' + (sxDcHide(s) ? '' : '<span class="sxdc">' + esc(s.division) + '</span>') +
+      '<button type="button" class="stdt" aria-label="Actions for ' + esc(s.name) + '" aria-haspopup="menu" aria-expanded="false" onclick="stfMenu(event,' + s.id + ')">&#8943;</button></div></div>' +
+      sxRow('Access', sxAccess(s)) + sxRow('PIN', sxPin(s)) + sxRow('Status', sxStatus(s) + leaveChip(s.id)) + '</div></div>';
   }).join('');
 }
 function stfTile(id, k){ stfSwClose(); if(k === 'e') adEditStaff(id); else adResetPin(id); }
@@ -4192,7 +4317,7 @@ function adStaffHTML(){
   admin.staff.forEach(function(x){ if(divs.indexOf(x.division) < 0) divs.push(x.division); });
   CFG.divOrder.forEach(function(d){ if(divs.indexOf(d) < 0) divs.push(d); });
   divs.sort(cmpDiv);
-  let h = leaveCardHTML() + '<div class="card">' + ch('plus', 'Add a person') + '<div class="cols"><div><label class="lbl" style="margin-top:0">Name (first name + initial of surname)</label><input id="sName" type="text" placeholder="e.g. Somchai K."></div>' +
+  let h = '<div id="sxov_w">' + sxOverviewHTML() + '</div>' + leaveCardHTML() + '<div class="card">' + ch('plus', 'Add a person') + '<div class="cols"><div><label class="lbl" style="margin-top:0">Name (first name + initial of surname)</label><input id="sName" type="text" placeholder="e.g. Somchai K."></div>' +
     '<div><label class="lbl" style="margin-top:0">Division</label><input id="sDiv" type="text" list="divList" placeholder="e.g. FO" oninput="adDivChange(this.value)" onchange="adDivChange(this.value)"><datalist id="divList">' + divs.map(function(d){ return '<option value="' + esc(d) + '">'; }).join('') + '</datalist></div></div>' +
     (isSuper() ? '<label class="lbl" style="font-weight:500"><input type="checkbox" id="sGo"> GO access (can edit the Acting OPS Manager calendar). Super Admin only.</label>' : '') +
     '<label class="lbl" id="sAllRow" style="font-weight:500"><input type="checkbox" id="sAll"> Also required for bulletins already issued (otherwise only for new bulletins)</label>' +
@@ -4206,7 +4331,7 @@ function adStaffHTML(){
     const ok = function(x){
       const role = x.is_super ? 'super' : (x.is_ct ? 'ct' : (x.is_manager ? 'manager' : 'staff')), pin = x.locked ? 'locked' : (x.has_pin ? 'set' : (x.code_pending ? 'code' : 'none'));
       const lv = onLeaveToday(x.id);
-      return (!q || x.name.toLowerCase().indexOf(q) >= 0) && (!st.div || x.division === st.div) && (!st.role || role === st.role) && (!st.pin || pin === st.pin) &&
+      return (!q || x.name.toLowerCase().indexOf(q) >= 0) && (!st.div || x.division === st.div) && (!st.role || (st.role === 'go' ? !!x.is_go : role === st.role)) && (!st.pin || pin === st.pin) &&
         (!st.lv || (st.lv === 'now' ? lv : !lv)) && (!st.hd || (st.hd === 'yes' ? !!x.head_of : !x.head_of));
     };
     const act = admin.staff.filter(function(x){ return x.active && ok(x); }).sort(staffCmp), ina = admin.staff.filter(function(x){ return !x.active && ok(x); }).sort(staffCmp);
@@ -4214,12 +4339,12 @@ function adStaffHTML(){
     const o = '<div class="muted lscount">Showing ' + act.length + ' of ' + totA + ' active</div>' + ((act.length ? '<div class="tablewrap stDesk"><table class="stfT">' + head0 + '<tbody>' + staffRows(act, false) + '</tbody></table></div><div class="stPh">' + staffCards(act, false) + '</div>' : '<div class="hint">No active staff match this filter.</div>') + '</div>');
     return { act: o, ina: ina.length ? ('<div class="card inactcard"><h2 style="color:#a3392f">Inactive staff (' + ina.length + (ina.length === totI ? '' : ' of ' + totI) + ')</h2><p class="muted" style="margin-top:-4px">People who left or are on hold. Their history is kept and stays in the log and statistics.</p><div class="tablewrap stDesk"><table class="stfT">' + head0 + '<tbody>' + staffRows(ina, true) + '</tbody></table></div><div class="stPh">' + staffCards(ina, true) + '</div></div>') : '' };
   };
-  LR.stf = function(){ const p = stfParts(), e = $('stf_ina'); if(e) e.innerHTML = p.ina; return p.act; };
+  LR.stf = function(){ const p = stfParts(), e = $('stf_ina'); if(e) e.innerHTML = p.ina; const ov = $('sxov_w'); if(ov) ov.innerHTML = sxOverviewHTML(); return p.act; };
   const sdivs = []; admin.staff.forEach(function(x){ if(sdivs.indexOf(x.division) < 0) sdivs.push(x.division); }); sdivs.sort(cmpDiv);
   const P0 = stfParts();
   h += '<div class="card">' + ch('users', 'Staff list') + lsBar('stf', { ph: 'Find by name', filters: [
       { key: 'div', label: 'All divisions', options: sdivs.map(function(d){ return [d, d]; }) },
-      { key: 'role', label: 'All roles', options: [['super', 'Super admin'], ['ct', 'CT'], ['manager', 'OPS Manager'], ['staff', 'Staff']] },
+      { key: 'role', label: 'All roles', options: [['super', 'Super admin'], ['ct', 'CT'], ['manager', 'OPS Manager'], ['go', 'GO access'], ['staff', 'Staff']] },
       { key: 'pin', label: 'Any PIN state', options: [['locked', 'Locked'], ['set', 'PIN active'], ['code', 'Code pending'], ['none', 'No PIN']] },
       { key: 'lv', label: 'On Leave: any', options: [['now', 'On leave now'], ['not', 'Not on leave']] },
       { key: 'hd', label: 'Head: any', options: [['yes', 'Division heads'], ['no', 'Not a head']] }] }) +
@@ -6251,7 +6376,7 @@ function pulseAnim(){ const v = $('view'); if(!v) return; v.classList.add('anim'
 ICO.arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 ICO.plane = '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>';
 Object.assign(I.en, { tm_title:'OPS Terminal', tm_desc:'One central place for the OPS tools.', th_dep:'Departures', th_bul:'Bulletin status', th_gates:'Gates', th_inst:'Install', th_open:'Open', th_soon:'Coming soon', th_a1:'Acknowledge bulletins and follow their progress.', th_a2:'Calculate AOC fees (CT / OPS).', th_a3:'Calculate the deadline for each finding level from the issue date.', th_sb:'More OPS tools will arrive at these gates.', th_counts:'Counts only. No names are shown.', th_overview:'Open overview', th_board_t:'Departures · OPS tools', th_board_b:'Bulletin status' });
-Object.assign(I.th, { tm_title:'OPS Terminal', tm_desc:'ศูนย์รวมเครื่องมือของ OPS', th_dep:'ขาออก', th_bul:'สถานะ Bulletin', th_gates:'ประตูทางออก', th_inst:'ติดตั้ง', th_open:'เปิด', th_soon:'เร็ว ๆ นี้', th_a1:'รับทราบ Bulletin และติดตามความคืบหน้า', th_a2:'คำนวณค่าธรรมเนียม AOC (CT / OPS)', th_a3:'คำนวณกำหนดเวลาของแต่ละระดับข้อตรวจพบจากวันที่ออกข้อตรวจพบ', th_sb:'เครื่องมือ OPS อื่น ๆ จะเพิ่มที่ประตูเหล่านี้', th_counts:'แสดงเฉพาะจำนวน ไม่แสดงชื่อบุคคล', th_overview:'เปิดภาพรวม', th_board_t:'ขาออก · เครื่องมือ OPS', th_board_b:'สถานะ Bulletin' });
+Object.assign(I.th, { tm_title:'OPS Terminal', tm_desc:'ศูนย์รวมเครื่องมือของ OPS', th_dep:'ขาออก', th_bul:'สถานะ Bulletin', th_gates:'ประตูขึ้นเครื่อง', th_inst:'ติดตั้ง', th_open:'เปิด', th_soon:'เร็ว ๆ นี้', th_a1:'รับทราบ Bulletin และติดตามความคืบหน้า', th_a2:'คำนวณค่าธรรมเนียม AOC (CT / OPS)', th_a3:'คำนวณกำหนดเวลาของแต่ละระดับข้อตรวจพบจากวันที่ออกข้อตรวจพบ', th_sb:'เครื่องมือ OPS อื่น ๆ จะเพิ่มที่ประตูขึ้นเครื่องเหล่านี้', th_counts:'แสดงเฉพาะจำนวน ไม่แสดงชื่อบุคคล', th_overview:'เปิดภาพรวม', th_board_t:'ขาออก · เครื่องมือ OPS', th_board_b:'สถานะ Bulletin' });
 
 const TERM_TOOLS = [
   { no: 'OPS 01', name: 'OPS Bulletin Acknowledgement', gate: 'A1', status: 'ONLINE', go: "setTab('ack')", d: 'th_a1' }
@@ -6512,7 +6637,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -7097,7 +7222,7 @@ function tkLoop(now){
 
 /* ====================== v3.59: GATES C1/C2, INTERNAL-USE NOTICE ====================== */
 Object.assign(I.en, { man_btn: 'User\u2019s Manual', man_new: 'New here? Read the User\u2019s Manual' });
-Object.assign(I.th, { man_btn: 'คู่มือผู้ใช้', man_new: 'ผู้ใช้ใหม่? อ่านคู่มือผู้ใช้' });
+Object.assign(I.th, { man_btn: 'คู่มือการใช้งาน', man_new: 'ผู้ใช้ใหม่? อ่านคู่มือการใช้งาน' });
 const MANUAL_URL = 'ops_terminal_manual.html';
 Object.assign(I.en, { sg_btn: 'View Signatures', sg_t: 'Signatures', sg_memo: 'Internal memo', sg_letter: 'Official CAAT letter', sg_copy: 'Copy', sg_copied: 'Signature copied', sg_none: 'Not set yet', sg_acting: 'acting today', sg_nobody: 'No signatures to show yet.', sg_missing: 'Signatures are not ready yet. A Super Admin needs to run SQL update 25 in Supabase.', sg_err: 'The signatures could not be loaded.', sg_close: 'Close' });
 Object.assign(I.th, { sg_btn: 'ดูชื่อตำแหน่ง', sg_t: 'ชื่อตำแหน่ง', sg_memo: 'บันทึกข้อความ', sg_letter: 'หนังสือราชการ CAAT', sg_copy: 'คัดลอก', sg_copied: 'คัดลอกชื่อตำแหน่งแล้ว', sg_none: 'ยังไม่ได้ตั้งค่า', sg_acting: 'ปฏิบัติหน้าที่วันนี้', sg_nobody: 'ยังไม่มีชื่อตำแหน่งให้แสดง', sg_missing: 'ชื่อตำแหน่งยังไม่พร้อมใช้งาน ต้องให้ Super Admin รัน SQL update 25 ใน Supabase', sg_err: 'โหลดชื่อตำแหน่งไม่สำเร็จ', sg_close: 'ปิด' });
@@ -7507,7 +7632,7 @@ Object.assign(I.en, {
 });
 Object.assign(I.th, {
   th_loa: 'จอง LOA ของผู้ดำเนินการเดินอากาศ',
-  loa_title: 'จอง LOA', loa_desc: 'จอง LOA ของผู้ดำเนินการเดินอากาศ เฉพาะผู้จอง CT หรือ Super Admin เท่านั้นที่ยกเลิกการจองได้', loa_gate: 'ประตู {g}', loa_back: 'Terminal',
+  loa_title: 'จอง LOA', loa_desc: 'จอง LOA ของผู้ดำเนินการเดินอากาศ เฉพาะผู้จอง CT หรือ Super Admin เท่านั้นที่ยกเลิกการจองได้', loa_gate: 'ประตูขึ้นเครื่อง {g}', loa_back: 'Terminal',
   loa_free: 'ว่าง', loa_resv: 'จองแล้ว', loa_past: 'เลยกำหนด', loa_f_all: 'ทั้งหมด', loa_f_free: 'ว่าง', loa_f_res: 'จองแล้ว', loa_f_mine: 'ของฉัน',
   loa_search: 'ค้นหาชื่อหรือเลข AOC', loa_applicant: 'ผู้ยื่นขอ', loa_by_you: 'คุณจองไว้', loa_by_other: 'จองแล้ว', loa_pastd: 'เลยวันที่คาดว่าจะออก',
   loa_tent: 'คาดว่าจะออก {d}', loa_in: 'อีก {n} วัน', loa_in1: 'พรุ่งนี้', loa_today: 'วันนี้', loa_ago: 'เลยมา {n} วัน', loa_ago1: 'เมื่อวาน',

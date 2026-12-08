@@ -141,7 +141,7 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 </style>
 </head>
 <body>
-<header class="top"><div class="tt">OPS Terminal <span>&middot; User&apos;s Manual &middot; คู่มือผู้ใช้</span></div><div id="bar"></div></header>
+<header class="top"><div class="tt">OPS Terminal <span>&middot; User&apos;s Manual &middot; คู่มือการใช้งาน</span></div><div id="bar"></div></header>
 <main id="view"></main>
 <nav id="pager" aria-label="Pages"></nav>
 <div id="tip" aria-hidden="true"></div>
@@ -150,7 +150,7 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 <div id="pdfStage"></div>
 <div id="toast" class="toast"></div>
 <script>
-const MAN_VERSION = '1.4';
+const MAN_VERSION = '1.6';
 /* ====================== v4.52: USER'S MANUAL. Signed-in only, text only. Read in English or Thai; print, preview or download a PDF in the chosen language. ====================== */
 const MAN = { L: null, cur: 0, turned: false };
 const MAN_DATE = { en: 'December 2026', th: 'ธันวาคม 2569' };
@@ -179,16 +179,16 @@ function manPages(){
       mH('1.2 Roles') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin and Super Admin. One person can hold more than one role, and the rights add together. Chapters 5 to 7 explain each role.') +
       mH('1.3 How to use this manual') + mP('Open this manual from <b>User&apos;s Manual</b> on the Terminal welcome card, or from <b>New here? Read the User&apos;s Manual</b> on the sign-in screen. You do not need to sign in to read it.') + mP('Everyone should read chapters 2 to 4 and chapter 9. Chapters 5 to 7 are for the roles named in them. You can switch this manual between English and Thai, and print it or save it as a PDF in either language. Turn the pages with the Previous and Next buttons at the bottom of the screen, or swipe left and right. Tap Contents to jump to a chapter.'),
     t: mP('OPS Terminal คือแอปภายในของฝ่ายมาตรฐานปฏิบัติการบิน (OPS) ใช้สำหรับอ่านและรับทราบ OPS Bulletin ติดตามความคืบหน้า และเปิดเครื่องมือของ OPS') +
-      mH('1.1 แท็บ') + mTb(['แท็บ', 'ใช้ทำอะไร'], [['Terminal', 'หน้าหลัก: การ์ดต้อนรับ bulletin ที่ยังไม่รับทราบ และประตู (Gate) ไปยังเครื่องมือของ OPS'], ['Acknowledge', 'bulletin ของท่าน: อ่านและรับทราบ'], ['Overview', 'ความคืบหน้าของทุก bulletin, My performance, My Team (หัวหน้ากองและ OPS Manager) และ Detailed (CT)'], ['Settings (CT)', 'เครื่องมือสำหรับ CT Admin และ Super Admin']]) +
+      mH('1.1 แท็บ') + mTb(['แท็บ', 'ใช้ทำอะไร'], [['Terminal', 'หน้าหลัก: การ์ดต้อนรับ bulletin ที่ยังไม่รับทราบ และประตูขึ้นเครื่อง (Gate) ไปยังเครื่องมือของ OPS'], ['Acknowledge', 'bulletin ของท่าน: อ่านและรับทราบ'], ['Overview', 'ความคืบหน้าของทุก bulletin, My performance, My Team (หัวหน้ากองและ OPS Manager) และ Detailed (CT)'], ['Settings (CT)', 'เครื่องมือสำหรับ CT Admin และ Super Admin']]) +
       mNt('ท่านจะเห็นเฉพาะส่วนที่บทบาทของท่านมีสิทธิ์ แท็บและส่วนอื่นจะถูกซ่อน') +
       mH('1.2 บทบาท') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin และ Super Admin หนึ่งคนอาจมีได้มากกว่าหนึ่งบทบาท และสิทธิ์จะรวมกัน บทที่ 5 ถึง 7 อธิบายแต่ละบทบาท') +
-      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือผู้ใช้</b> บนการ์ดต้อนรับในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือผู้ใช้</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 9 ส่วนบทที่ 5 ถึง 7 อ่านเฉพาะบทที่ตรงกับบทบาทของท่าน ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
+      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือการใช้งาน</b> บนการ์ดต้อนรับในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือการใช้งาน</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 9 ส่วนบทที่ 5 ถึง 7 อ่านเฉพาะบทที่ตรงกับบทบาทของท่าน ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
   { n: '2', en: 'How to access the apps', th: 'วิธีเข้าใช้งานแอป',
     e: mSt(['Open the OPS Terminal link that CT gave you, on your phone or computer.', 'Sign in with your name and PIN (chapter 3).', 'On the Terminal, the gates open other OPS tools, such as the calculators, the OPS Gateway and the CAAT website.', 'Bulletins open on CT SharePoint in a new browser tab.']) +
       mNt('<b>Microsoft sign-in.</b> If a link takes you to the Microsoft environment (for example SharePoint), you may be asked to sign in to your Microsoft account. We recommend choosing &quot;Stay signed in&quot; and letting your browser and/or device remember your password, where available.') +
       mNt('Use &quot;remember password&quot; only on your own phone or computer, never on a shared one.', true) +
       mNt('Tip: add OPS Terminal to your phone&apos;s home screen so it opens in one tap (section 3.4).'),
-    t: mSt(['เปิดลิงก์ OPS Terminal ที่ได้รับจาก CT ด้วยโทรศัพท์หรือคอมพิวเตอร์', 'เข้าสู่ระบบด้วยชื่อและ PIN ของท่าน (บทที่ 3)', 'บนหน้า Terminal ประตู (Gate) จะเปิดเครื่องมืออื่นของ OPS เช่น เครื่องคำนวณ OPS Gateway และเว็บไซต์ CAAT', 'Bulletin จะเปิดบน CT SharePoint ในแท็บใหม่ของเบราว์เซอร์']) +
+    t: mSt(['เปิดลิงก์ OPS Terminal ที่ได้รับจาก CT ด้วยโทรศัพท์หรือคอมพิวเตอร์', 'เข้าสู่ระบบด้วยชื่อและ PIN ของท่าน (บทที่ 3)', 'บนหน้า Terminal ประตูขึ้นเครื่อง (Gate) จะเปิดเครื่องมืออื่นของ OPS เช่น เครื่องคำนวณ OPS Gateway และเว็บไซต์ CAAT', 'Bulletin จะเปิดบน CT SharePoint ในแท็บใหม่ของเบราว์เซอร์']) +
       mNt('<b>การลงชื่อเข้าใช้ Microsoft</b> หากลิงก์พาท่านไปยังระบบของ Microsoft (เช่น SharePoint) ท่านอาจต้องลงชื่อเข้าใช้บัญชี Microsoft แนะนำให้เลือก &quot;Stay signed in&quot; และให้เบราว์เซอร์และ/หรืออุปกรณ์จดจำรหัสผ่าน ตามที่เครื่องรองรับ') +
       mNt('ใช้การจดจำรหัสผ่านเฉพาะโทรศัพท์หรือคอมพิวเตอร์ของท่านเอง ห้ามใช้กับเครื่องที่ใช้ร่วมกัน', true) +
       mNt('เคล็ดลับ: เพิ่ม OPS Terminal ไว้บนหน้าจอโทรศัพท์ เพื่อเปิดได้ในแตะเดียว (ข้อ 3.4)') },
@@ -251,6 +251,13 @@ function manPages(){
       mH('6.4 งานของ Super Admin') + mP('ส่วน <b>Super Admin Only</b> สำหรับ Super Admin ครอบคลุมการกำหนดบทบาท (Super Admin, สิทธิ์ CT, OPS Manager, GO) รายชื่อผู้ที่ปฏิบัติหน้าที่แทน ผจก.OPS ได้ (บทที่ 7) กำหนดรับทราบเริ่มต้น Gate และป้าย ป้ายประกาศโอกาสพิเศษ การตรวจสุขภาพระบบและการสำรองข้อมูล audit log และ Data Controls') +
       mNt('เฉพาะ Super Admin เท่านั้นที่ลบ bulletin ได้ และทุกการลบจะบันทึกใน audit log PIN ของ Super Admin ที่ถูกล็อก ปลดล็อกได้โดย Super Admin อื่นเท่านั้น', true) +
       mH('6.5 On Leave') + mP('ใช้ <b>On Leave</b> เมื่อบุคคลไม่อยู่ปฏิบัติงาน เปิดเมนู <b>&#8943;</b> กด <b>On Leave</b> ใส่วันที่ From และ To และหมายเหตุ (ถ้ามี) แล้วกด <b>Add leave</b>') + mP('ระหว่างที่บุคคลอยู่ระหว่างลา กำหนดรับทราบ bulletin ของผู้นั้นจะเลื่อนออกไปตามจำนวนวันลาที่อยู่ระหว่างวันที่ออกและกำหนดเดิม และผู้นั้นจะมีป้าย ' + mM('อยู่ระหว่างลา') + ' หากต้องการยกเลิก เปิด On Leave อีกครั้งแล้วกด <b>Cancel</b> ข้างรายการลา รายชื่อ Staff กรองได้ด้วย <b>On Leave: any</b>') },
+  { n: '6', cont: 1, en: 'Instructions for CT', th: 'คำแนะนำสำหรับ CT',
+    e: mH('6.6 Staff overview and labels') + mP('At the top of <b>Staff</b>, <b>Staff overview</b> shows the total, active and inactive people, the PIN status of active people and the number of active people in each division. Tap a count to filter the list below. Tap it again, or tap <b>Total</b>, to clear the filter.') +
+      mTb(['Label', 'Meaning'], [['<b>HEAD | CT</b>', 'Head of a division. The code is the division.'], ['<b>MANAGER | OPS</b>', 'OPS Manager'], ['<b>Super Admin</b> (black, blue glow)', 'Full control of the app'], ['<b>GO access</b>', 'Can edit the Acting OPS Manager calendar (section 7.1)'], ['<b>PIN active</b> (teal, key)', 'PIN is set and the person can sign in'], ['<b>Code issued</b> (blue, envelope)', 'A code was given and not used yet'], ['<b>No PIN</b> (amber, crossed key)', 'No PIN and no code yet'], ['<b>Locked</b> (red, lock)', 'Locked after 10 wrong PINs (section 9.2)'], ['<b>Active</b> (lime green) or <b>Inactive</b> (red)', 'Whether the person is still in the app']]) +
+      mP('On a phone each person has a card: name and badge at the top, the division code at the top right (left out when the badge already names the division), then <b>Access</b>, <b>PIN</b> and <b>Status</b>. The role filter has a <b>GO access</b> choice.'),
+    t: mH('6.6 ภาพรวมเจ้าหน้าที่และป้ายสถานะ') + mP('ด้านบนของหน้า <b>Staff</b> มี <b>Staff overview</b> แสดงจำนวนทั้งหมด จำนวนผู้ที่ Active และ Inactive สถานะ PIN ของผู้ที่ Active และจำนวนผู้ที่ Active ในแต่ละกอง แตะตัวเลขเพื่อกรองรายชื่อด้านล่าง แตะซ้ำหรือแตะ <b>Total</b> เพื่อล้างตัวกรอง') +
+      mTb(['ป้าย', 'ความหมาย'], [['<b>HEAD | CT</b>', 'หัวหน้ากอง รหัสคือกองนั้น'], ['<b>MANAGER | OPS</b>', 'ผจก.OPS'], ['<b>Super Admin</b> (สีดำ เรืองแสงน้ำเงิน)', 'ควบคุมแอปได้ทั้งหมด'], ['<b>GO access</b>', 'แก้ไขปฏิทินผู้ปฏิบัติหน้าที่แทน ผจก.OPS ได้ (ข้อ 7.1)'], ['<b>PIN active</b> (เขียวอมฟ้า รูปกุญแจ)', 'ตั้ง PIN แล้ว เข้าสู่ระบบได้'], ['<b>Code issued</b> (น้ำเงิน รูปซองจดหมาย)', 'ให้รหัสแล้ว แต่ยังไม่ได้ใช้'], ['<b>No PIN</b> (เหลืองอำพัน กุญแจขีดฆ่า)', 'ยังไม่มี PIN และยังไม่มีรหัส'], ['<b>Locked</b> (แดง รูปแม่กุญแจ)', 'ถูกล็อกหลังใส่ PIN ผิด 10 ครั้ง (ข้อ 9.2)'], ['<b>Active</b> (เขียวมะนาว) หรือ <b>Inactive</b> (แดง)', 'ยังอยู่ในแอปหรือไม่']]) +
+      mP('บนโทรศัพท์ แต่ละคนแสดงเป็นการ์ด ชื่อและป้ายอยู่ด้านบน รหัสกองอยู่มุมขวาบน (ไม่แสดงเมื่อป้ายระบุกองแล้ว) จากนั้นเป็นแถว <b>Access</b>, <b>PIN</b> และ <b>Status</b> ตัวกรองบทบาทมีตัวเลือก <b>GO access</b>') },
   { n: '7', en: 'Instructions for GO', th: 'คำแนะนำสำหรับ GO',
     e: mH('7.1 What GO access is') + mP('GO access lets a person edit the Acting OPS Manager calendar, which shows who acts for the OPS Manager on each day. Everything else stays the same as for normal staff.') + mP('Everyone who is signed in can see the calendar and the signatures of the acting managers (section 7.11). Only people with GO access and Super Admins can change the calendar. CT Admins and the OPS Manager can view it only.') +
       mNt('GO access is not the same as the GO Division. Members of the GO Division do not acknowledge bulletins (' + mM('GO Division does not acknowledge bulletins.') + '). GO access is given to one person, and a person from any division can have it.') +
@@ -380,12 +387,12 @@ function manPage(p, i, P, L, prn){
   const N = P.length, th = L === 'th';
   const ft = function(){ return '<div class="mft"><span>' + (th ? 'ใช้ภายในเท่านั้น' : 'Internal use only') + '</span>' + (prn ? '' : '<button class="mup" onclick="manGo(1)">' + (th ? 'กลับไปสารบัญ' : 'Back to contents') + '</button>') + '<span>' + (th ? 'หน้า ' + (i + 1) + ' จาก ' + N : 'Page ' + (i + 1) + ' of ' + N) + '</span></div>'; };
   const hd = function(left){ return '<div class="mhd"><span>' + left + '</span><span>v' + MAN_VERSION + ' &middot; ' + MAN_DATE[L] + '</span></div>'; };
-  const title = th ? 'คู่มือผู้ใช้ OPS Terminal' : 'OPS Terminal User&apos;s Manual';
+  const title = th ? 'คู่มือการใช้งาน OPS Terminal' : 'OPS Terminal User&apos;s Manual';
   if(p.id === 'cover'){
     return '<section class="mpg mcv" id="manP' + i + '"><div class="cvrw"></div><div class="cvrw b"></div><div class="cvdash"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cvin"><div>' +
       '<div class="cvorg">สำนักงานการบินพลเรือนแห่งประเทศไทย<br>Civil Aviation Authority of Thailand</div>' +
       '<div class="cvdep">ฝ่ายมาตรฐานปฏิบัติการบิน<br>Flight Operations Standards Department (OPS)</div>' +
-      '<div class="cvln"></div><div class="cvt">OPS Terminal<br>User&apos;s Manual</div><div class="cvth">คู่มือผู้ใช้</div></div>' +
+      '<div class="cvln"></div><div class="cvt">OPS Terminal<br>User&apos;s Manual</div><div class="cvth">คู่มือการใช้งาน</div></div>' +
       '<div class="cvft">Version ' + MAN_VERSION + ' &middot; ' + MAN_DATE.en + '<br>ฉบับ ' + MAN_VERSION + ' &middot; ' + MAN_DATE.th + '<br><br>Internal use only &middot; ใช้ภายในเท่านั้น</div></div></section>';
   }
   if(p.id === 'toc'){
@@ -423,7 +430,7 @@ function setPdfBusy(on){ pdfBusy = on; Array.prototype.forEach.call(document.que
 function render(){
   const L = manL(), P = manPages(), th = L === 'th';
   document.documentElement.lang = L;
-  document.title = th ? 'คู่มือผู้ใช้ OPS Terminal' : 'OPS Terminal User’s Manual';
+  document.title = th ? 'คู่มือการใช้งาน OPS Terminal' : 'OPS Terminal User’s Manual';
   $('bar').innerHTML = '<a class="mb back" href="ops_terminal.html">&lsaquo; ' + (th ? 'กลับไป OPS Terminal' : 'Back to OPS Terminal') + '</a>' +
     '<button class="mb" onclick="manGo(1)">' + (th ? 'สารบัญ' : 'Contents') + '</button>' +
     '<div class="seg" role="group" aria-label="Language"><button class="' + (L === 'en' ? 'on' : '') + '" onclick="manLang(\'en\')">English</button><button class="' + (L === 'th' ? 'on' : '') + '" onclick="manLang(\'th\')">ไทย</button></div>' +
@@ -457,7 +464,7 @@ let mpvL = 'en', pvOn = false;
 function manPreview(L){ mpvL = L || manL(); pvOn = true; mpvDraw(); }
 function mpvDraw(){
   const L = mpvL, P = manPages(), th = L === 'th';
-  $('modalRoot').innerHTML = '<div class="pv"><div class="pvbar"><b>' + (th ? 'ตัวอย่าง &middot; คู่มือผู้ใช้' : 'Preview &middot; User&apos;s Manual') + '</b>' +
+  $('modalRoot').innerHTML = '<div class="pv"><div class="pvbar"><b>' + (th ? 'ตัวอย่าง &middot; คู่มือการใช้งาน' : 'Preview &middot; User&apos;s Manual') + '</b>' +
     '<div class="seg"><button class="' + (L === 'en' ? 'on' : '') + '" onclick="mpvLang(\'en\')">English</button><button class="' + (L === 'th' ? 'on' : '') + '" onclick="mpvLang(\'th\')">ไทย</button></div>' +
     '<button class="mb pdfb" onclick="manPrint(\'' + L + '\')">' + (th ? 'พิมพ์' : 'Print') + '</button>' +
     '<button class="mb pdfb" onclick="manPDF(\'' + L + '\')">' + (th ? 'ดาวน์โหลด PDF' : 'Download PDF') + '</button>' +
