@@ -1332,12 +1332,20 @@ textarea.hota{width:100%;min-height:110px;resize:vertical}
 .wc .wcsc{appearance:none;border:.5px solid rgba(255,255,255,.3);background:transparent;color:#e6edf6;font:inherit;font-size:12px;padding:5px 11px;border-radius:99px;cursor:pointer}
 .wc .wcsc:hover{background:rgba(255,255,255,.1)}
 .wcar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.wcar .wclk{margin-top:0}
-.wcbl,.wc .wcsc.wcbl{display:inline-flex;align-items:center;gap:6px;appearance:none;font:inherit;font-size:12px;font-weight:500;color:#fff!important;cursor:pointer;text-decoration:none;padding:6px 12px;border-radius:99px;border:.5px solid #86b9ee;background:linear-gradient(180deg,#6aa6e6 0%,#2f6fb5 55%,#1f4f8a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(8,28,60,.35),0 3px 7px rgba(5,18,40,.45)}
-.wcbl svg{width:16px;height:16px;flex:none}
-.wcbl:hover,.wc .wcsc.wcbl:hover{background:linear-gradient(180deg,#78b1ec 0%,#3a7cc4 55%,#2559a0 100%)}
+.wcbl,.wc .wcsc.wcbl{display:inline-flex;align-items:center;gap:6px;appearance:none;-webkit-appearance:none;font:inherit;font-size:12px;font-weight:500;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 1px rgba(5,18,40,.6);cursor:pointer;text-decoration:none;padding:6px 12px;border-radius:99px;border:.5px solid #86b9ee;background:linear-gradient(180deg,#4f8fd8 0%,#2a64ab 55%,#1b477f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 3px rgba(8,28,60,.35),0 3px 7px rgba(5,18,40,.45)}
+.wcbl svg{width:16px;height:16px;flex:none;stroke:#fff!important}
+.wcbl:hover,.wc .wcsc.wcbl:hover{background:linear-gradient(180deg,#5b9be3 0%,#2f6fb8 55%,#205291 100%)}
 .wcbl:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(8,28,60,.5)}
 .wcbl:focus-visible{outline:2px solid #bcd9f7;outline-offset:2px}
+#actCard .wcbl,#myDay .wcbl,#myDay a.wcbl{color:#fff!important;-webkit-text-fill-color:#fff!important}
 [data-cc] .wcbl,[data-cc] .wcsc.wcbl{color:#fff!important;border-color:#86b9ee!important}
+/* v1.10: date pills filled with the acting manager colour (two-tone header band) */
+#actCard .wcd.mg{color:#fff;background:#2f72ba;background:linear-gradient(180deg,var(--c2) 0,var(--c2) 21px,var(--c1) 21px,color-mix(in srgb,var(--c1) 78%,#fff) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 8px -2px rgba(5,18,40,.55);transform:none}
+#actCard .wcd.mg:hover{filter:brightness(1.1)}
+#actCard .wcd.mg .n,#actCard .wcd.mg .dt{color:#fff;text-shadow:0 1px 1px rgba(5,20,45,.55)}
+#actCard .wcd.mg .in{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);text-shadow:0 1px 1px rgba(5,20,45,.55);filter:none}
+#actCard .wcd.mg.td{outline:1.5px solid #fff;outline-offset:-1.5px}
+#actCard .wcd.mg .me{background:#fff}
 .gbnw{margin:0 0 14px}
 .gbnw .gbn{margin:0}
 /* login finder */
@@ -9041,7 +9049,7 @@ function wcStripHTML(){
     if(a && seen.indexOf(a.id) < 0) seen.push(a.id);
     if(a && a.id === me.id) mine.n++;
     const wdw = new Date(ymd + 'T00:00:00Z').getUTCDay();
-    return '<button type="button" class="wcd' + (wdw === 0 || wdw === 6 ? ' we' : '') + (ymd === td ? ' td' : '') + '" onclick="setTab(\'acting\')" aria-label="' + esc(actDayLabel(ymd, { weekday: 'long', day: 'numeric', month: 'long' }) + (a ? ': ' + a.name : '')) + '">' +
+    return '<button type="button" class="wcd' + (a ? ' mg' : '') + (wdw === 0 || wdw === 6 ? ' we' : '') + (ymd === td ? ' td' : '') + '"' + (a ? ' style="' + actStyle(a.id) + '"' : '') + ' onclick="setTab(\'acting\')" aria-label="' + esc(actDayLabel(ymd, { weekday: 'long', day: 'numeric', month: 'long' }) + (a ? ': ' + a.name : '')) + '">' +
       '<span class="n">' + esc(actDayLabel(ymd, { weekday: 'short' })) + '</span><span class="dt">' + Number(ymd.slice(8)) + '</span>' +
       (a ? '<span class="in" style="' + actStyle(a.id) + '">' + esc(wcInit(a.name)) + '</span>' : '<span class="em" aria-hidden="true">&ndash;</span>') +
       (a && a.id === me.id ? '<span class="me" aria-hidden="true"></span>' : '') + '</button>';
