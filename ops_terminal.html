@@ -1337,6 +1337,24 @@ textarea.hota{width:100%;min-height:110px;resize:vertical}
 .wcbl:hover,.wc .wcsc.wcbl:hover{background:linear-gradient(180deg,#5b9be3 0%,#2f6fb8 55%,#205291 100%)}
 .wcbl:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(8,28,60,.5)}
 .wcbl:focus-visible{outline:2px solid #bcd9f7;outline-offset:2px}
+
+/* v1.10: X to close on every pop-up and menu; swipe down closes sheets */
+.mx{position:sticky;top:0;float:right;z-index:5;width:36px;height:36px;margin:-10px -8px 4px 10px;padding:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;appearance:none;-webkit-appearance:none;border:0;background:transparent;box-shadow:none;cursor:pointer;font:inherit;color:rgba(42,100,171,.7)}
+.mx svg{width:18px;height:18px;flex:none;fill:none;stroke:rgba(42,100,171,.65);stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(42,100,171,.35));transition:stroke .15s}
+.mx:hover svg{stroke:rgba(42,100,171,.95)}
+.mx:active{transform:scale(.92)}
+.mx:focus-visible{outline:2px solid rgba(42,100,171,.6);outline-offset:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mx svg{stroke:rgba(150,200,245,.75);filter:drop-shadow(0 0 5px rgba(111,168,232,.55))}:root:not([data-theme=light]) .mx:hover svg{stroke:rgba(190,222,250,.98)}:root:not([data-theme=light]) .mx:focus-visible{outline-color:rgba(150,200,245,.7)}}
+:root[data-theme=dark] .mx svg{stroke:rgba(150,200,245,.75);filter:drop-shadow(0 0 5px rgba(111,168,232,.55))}
+:root[data-theme=dark] .mx:hover svg{stroke:rgba(190,222,250,.98)}
+:root[data-theme=dark] .mx:focus-visible{outline-color:rgba(150,200,245,.7)}
+@media (pointer:coarse){.mx{width:44px;height:44px;margin:-14px -10px 4px 10px}}
+.mx.mxs,.acctpop .ap-n .mx.mxs,.stpop .stph .mx.mxs{position:static;float:none;width:28px;height:28px;margin:0;display:inline-flex;flex:none;padding:0;text-align:center;min-height:0}
+.acctpop .ap-n{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stpop .stph{display:flex;justify-content:flex-end;padding:2px 3px 0}
+.idwb{position:relative}
+.idwb .mx{float:right;margin:-8px -6px 0 8px}
+@media (pointer:coarse){.mx.mxs,.acctpop .ap-n .mx.mxs,.stpop .stph .mx.mxs{width:36px;height:36px}}
 #actCard .wcbl,#myDay .wcbl,#myDay a.wcbl{color:#fff!important;-webkit-text-fill-color:#fff!important}
 [data-cc] .wcbl,[data-cc] .wcsc.wcbl{color:#fff!important;border-color:#86b9ee!important}
 /* v1.10: date pills filled with the acting manager colour (two-tone header band) */
@@ -2252,7 +2270,7 @@ function idleWarnCheck(){
   const left = IDLE_MS - (Date.now() - sessLastAct());
   if(left > IDLE_WARN_MS || left <= 0 || !formDirty()) return;
   const w = document.createElement('div'); w.className = 'idw'; w.id = 'idleWarn'; w.setAttribute('role', 'alertdialog'); w.setAttribute('aria-modal', 'true');
-  w.innerHTML = '<div class="card idwb"><h2>' + esc(t('idw_t')) + '</h2><p>' + esc(t('idw_b')) + '</p><div class="idwc" id="idwC">' + refClock(left) + '</div><button class="btn wide" onclick="markAct();idleWarnHide()">' + esc(t('idw_ok')) + '</button></div>';
+  w.innerHTML = '<div class="card idwb"><button type="button" class="mx" aria-label="' + esc(t('md_close')) + '" onclick="markAct();idleWarnHide()">' + MX_SVG + '</button><h2>' + esc(t('idw_t')) + '</h2><p>' + esc(t('idw_b')) + '</p><div class="idwc" id="idwC">' + refClock(left) + '</div><button class="btn wide" onclick="markAct();idleWarnHide()">' + esc(t('idw_ok')) + '</button></div>';
   document.body.appendChild(w);
   IDW_T = setInterval(idleWarnPaint, 1000);
 }
@@ -2512,13 +2530,57 @@ async function rpc(name, args){
 }
 
 /* ---------- modal helpers (bottom sheet on phones) ---------- */
-function openModal(html){ $('modalRoot').innerHTML = '<div class="overlay"><div class="modal">' + html + '</div></div>'; }
-function closeModal(){ $('modalRoot').innerHTML = ''; }
+let MODAL_CLOSE = null;
+const MX_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function openModal(html, onClose){
+  $('modalRoot').innerHTML = '<div class="overlay"><div class="modal"><button type="button" class="mx" aria-label="' + esc(t('md_close')) + '" onclick="modalDismiss()">' + MX_SVG + '</button>' + html + '</div></div>';
+  MODAL_CLOSE = onClose || null;
+  modalSwipeInit();
+}
+function closeModal(){ MODAL_CLOSE = null; $('modalRoot').innerHTML = ''; }
+/* X, swipe down and Escape all do what the window's own Cancel / Close button does */
+function modalDismiss(){ const f = MODAL_CLOSE; if(f) f(); else closeModal(); }
+/* Swipe down from the top bar of a sheet to close it (touch screens). Scrolling inside the sheet is not affected. */
+function modalSwipeInit(){
+  const ov = document.querySelector('#modalRoot .overlay'), md = ov && ov.querySelector('.modal');
+  if(!md || md.querySelector('.qsbox')) return;   /* the search sheet has its own swipe */
+  let y0 = 0, t0 = 0, dy = 0, on = false;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  md.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    const r = md.getBoundingClientRect();
+    if(e.touches[0].clientY - r.top > 64) return;
+    if(e.target.closest && e.target.closest('button,input,select,textarea,a,label')) return;
+    on = true; y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0;
+  }, { passive: true });
+  md.addEventListener('touchmove', function(e){
+    if(!on) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    if(dy > 4){ md.style.animation = 'none'; md.style.transition = 'none'; md.style.transform = 'translateY(' + dy + 'px)'; ov.style.background = 'rgba(20,37,61,' + (0.55 * Math.max(0, 1 - dy / 420)).toFixed(3) + ')'; if(e.cancelable) e.preventDefault(); }
+  }, { passive: false });
+  const end = function(){
+    if(!on) return; on = false;
+    if(dy <= 4) return;
+    const v = dy / Math.max(1, Date.now() - t0), ms = reduce ? 0 : 180;
+    if(dy > 110 || (dy > 40 && v > 0.6)){
+      md.style.transition = 'transform ' + ms + 'ms ease'; md.style.transform = 'translateY(100%)'; ov.style.transition = 'background ' + ms + 'ms'; ov.style.background = 'rgba(20,37,61,0)';
+      setTimeout(function(){ modalDismiss(); if(md.isConnected){ md.style.transform = ''; md.style.transition = ''; ov.style.background = ''; ov.style.transition = ''; } }, ms);
+    } else {
+      md.style.transition = reduce ? 'none' : 'transform .2s ease'; md.style.transform = ''; ov.style.background = '';
+    }
+  };
+  md.addEventListener('touchend', end); md.addEventListener('touchcancel', end);
+}
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Escape' || STP) return;
+  const m = document.querySelector('#modalRoot .modal'); if(!m) return;
+  e.preventDefault(); modalDismiss();
+});
 function confirmDialog(title, body, okLabel, cancelLabel, danger){
   return new Promise(function(resolve){
     openModal('<h2>' + esc(title) + '</h2><p>' + body + '</p><div class="row" style="justify-content:flex-end;margin-top:18px">' +
       '<button class="btn ghost" id="cdNo">' + esc(cancelLabel) + '</button>' +
-      '<button class="btn ' + (danger ? 'danger' : '') + '" id="cdYes">' + esc(okLabel) + '</button></div>');
+      '<button class="btn ' + (danger ? 'danger' : '') + '" id="cdYes">' + esc(okLabel) + '</button></div>', function(){ closeModal(); resolve(false); });
     $('cdNo').onclick = function(){ closeModal(); resolve(false); };
     $('cdYes').onclick = function(){ closeModal(); resolve(true); };
   });
@@ -4188,7 +4250,7 @@ function stfMenu(ev, id){
   stfPopClose(); if(same) return;
   const s = admin.staff.find(function(x){ return x.id === id; }); if(!s) return;
   const el = document.createElement('div'); el.className = 'stpop'; el.setAttribute('role', 'menu');
-  el.innerHTML = stfItems(s).map(function(x){
+  el.innerHTML = '<div class="stph"><button type="button" class="mx mxs" aria-label="' + esc(t('md_close')) + '" onclick="stfPopClose()">' + MX_SVG + '</button></div>' + stfItems(s).map(function(x){
     return x[0] === '-' ? '<hr>' : '<button type="button" role="menuitem" onclick="stfPopClose();' + x[1] + '">' + stIco(x[2]) + esc(x[0]) + '</button>';
   }).join('');
   document.body.appendChild(el);
@@ -4198,7 +4260,7 @@ function stfMenu(ev, id){
   el.style.left = left + 'px'; el.style.top = top + 'px';
   btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
   STP = { el: el, btn: btn };
-  if(kb){ const b = el.querySelector('button'); if(b) b.focus(); }
+  if(kb){ const b = el.querySelector('button[role=menuitem]'); if(b) b.focus(); }
 }
 document.addEventListener('click', function(e){ if(STP && !e.target.closest('.stpop')) stfPopClose(); });
 window.addEventListener('scroll', function(e){ if(STP && !(e.target && e.target.closest && e.target.closest('.stpop'))) stfPopClose(); }, true);
@@ -4371,7 +4433,7 @@ function draftOpen(list){
     '<div class="drrow"><button type="button" class="drb" id="drBack" onclick="draftGo(-1)">' + CHV_L + 'Back</button><button type="button" class="drb" id="drNext" onclick="draftGo(1)">Next' + CHV_R + '</button></div>' +
     '<div class="drrow"><button type="button" class="drs" onclick="draftCopy()">' + ico('copy', 13) + 'Copy</button><button type="button" class="drs" onclick="draftMail()">' + ico('send', 13) + 'Open in Mail</button></div></div>' +
     '<div style="margin-top:10px">' + sigTickHTML() + '</div><p class="drwarn" id="drWarn" style="display:none"></p>' +
-    '<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="drDone" onclick="draftDone()">Done</button></div>');
+    '<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="drDone" onclick="draftDone()">Done</button></div>', draftDone);
   draftUpdate();
 }
 function draftHtml(p){
@@ -6683,7 +6745,7 @@ function acctMenu(ev){
   if($('acctPop')){ acctClose(); return; }
   if(!me) return;
   const d = document.createElement('div'); d.id = 'acctPop'; d.className = 'acctpop';
-  d.innerHTML = '<div class="ap-n">' + esc(me.name) + '</div><button onclick="acctClose();openChangePin()">' + esc(t('change_pin')) + '</button>' + (faceSupported() ? '<button onclick="acctClose();faceToggle()">' + esc(t(faceHas(me.id) ? 'face_off' : 'face_on')) + '</button>' : '') + '<button onclick="acctClose();meSignOut()">' + esc(t('signout')) + '</button>';
+  d.innerHTML = '<div class="ap-n"><span>' + esc(me.name) + '</span><button type="button" class="mx mxs" aria-label="' + esc(t('md_close')) + '" onclick="acctClose()">' + MX_SVG + '</button></div><button onclick="acctClose();openChangePin()">' + esc(t('change_pin')) + '</button>' + (faceSupported() ? '<button onclick="acctClose();faceToggle()">' + esc(t(faceHas(me.id) ? 'face_off' : 'face_on')) + '</button>' : '') + '<button onclick="acctClose();meSignOut()">' + esc(t('signout')) + '</button>';
   document.body.appendChild(d);
 }
 document.addEventListener('click', function(e){ if(!(e.target.closest && e.target.closest('#acctPop,#acctBtn'))) acctClose(); });
