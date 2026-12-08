@@ -143,6 +143,20 @@ f.ack_my_performance=a=>{
   return {ok:true,today:today,division:me.division,periods:out};
 };
 
+/* DEMO v1.2: sample signatures (SQL update 25 in the real app). State lives only in this page. */
+const SIGS = {
+  3: { memo_th: '(นายมานะ ตัวอย่าง)\nผู้จัดการฝ่าย OPS', memo_en: 'Manager M.\nOPS Manager', letter_th: '(นายมานะ ตัวอย่าง)\nผู้จัดการฝ่าย OPS\nโทร. 0 0000 0000', letter_en: 'Manager M.\nOPS Manager\nTel. 0 0000 0000' },
+  4: { memo_th: '(นายหัสดี ตัวอย่าง)\nหัวหน้า FO\nรักษาการแทนผู้จัดการฝ่าย OPS', memo_en: 'Head H.\nHead, FO\nActing OPS Manager', letter_th: '(นายหัสดี ตัวอย่าง)\nหัวหน้า FO\nรักษาการแทนผู้จัดการฝ่าย OPS\nตามคำสั่งฉบับที่ 000/2569\nตั้งแต่ 10 ถึง 13 ธ.ค. 2569\nโทร. 0 0000 0000', letter_en: 'Head H.\nHead, FO\nActing OPS Manager\nPer Order No. 000/2026\nFrom 10 to 13 Dec 2026\nTel. 0 0000 0000' }
+};
+f.ack_sig_list = a => (D.pin[a.p_staff_id] ? ok({ rows: Object.keys(SIGS).map(k => Object.assign({ staff_id: Number(k) }, SIGS[k])) }) : { ok: false, error: 'wrong_pin' });
+f.ack_super_set_sig = a => {
+  if(!(roles[a.p_staff_id] || {}).super) return { ok: false, error: 'forbidden' };
+  const v = [a.p_memo_th, a.p_memo_en, a.p_letter_th, a.p_letter_en].map(x => String(x || ''));
+  if(v.some(x => x.length > 1500 || (x.replace(/\s+$/, '') ? x.replace(/\s+$/, '').split('\n').length : 0) > 10)) return { ok: false, error: 'too_long' };
+  SIGS[a.p_target] = { memo_th: v[0], memo_en: v[1], letter_th: v[2], letter_en: v[3] };
+  return { ok: true };
+};
+
 window.__F=f;
 window.supabase={createClient:()=>({rpc:(n,a)=>{S.calls.push([n,a]);
  if(S.fail[n]==='missing')return Promise.resolve({data:null,error:{code:'PGRST202',message:'Could not find the function'}});
@@ -576,6 +590,26 @@ table th.sortable:hover{color:var(--navy)}
 .wcbtns{display:inline-flex;gap:6px;flex-wrap:wrap}
 a.wcsc{text-decoration:none;display:inline-block}
 a.manlink{color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.aclr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px;padding-right:12px}
+.aclr .acl{flex:1 1 180px;min-width:0}
+.acsg{flex:none;margin:8px 0 0 auto;display:inline-flex;align-items:center;gap:6px}
+.acd{-webkit-touch-callout:none;touch-action:manipulation}
+.modal:has(.sgw){max-width:640px}
+.sgw .seg{margin:0}
+.sgbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sgp{display:grid;grid-template-columns:1fr;gap:12px}
+.sgc .sgn{font-size:12.5px;color:var(--grey-mid);margin:0 0 4px}
+.sgpaper{background:#fff;color:#1c2430;border:1px solid #d5dce6;border-radius:8px;padding:12px;min-height:150px}
+.sgpaper .sl{height:6px;background:#e3e7ee;border-radius:3px;margin:6px 0}
+.sgpaper .stx{white-space:pre-line;text-align:center;font-size:13.5px;line-height:1.6;margin-top:14px}
+.sgpaper .stx.no{color:#8a94a3}
+.sgcp{margin-top:8px;display:inline-flex;align-items:center;gap:6px}
+.sgg{display:grid;grid-template-columns:1fr;gap:0 12px}
+.sgcnt{font-size:11.5px;color:var(--grey-mid)}
+.sgcnt.er{color:#b3261e;font-weight:600}
+@media(min-width:561px){.sgp{grid-template-columns:1fr 1fr}.sgsw{display:none}}
+@media(max-width:560px){.sgp .sgc.off{display:none}}
+@media(min-width:700px){.sgg{grid-template-columns:1fr 1fr}}
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .ackgrid,.ovgrid{grid-template-columns:minmax(0,1fr)}
@@ -1968,7 +2002,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .pqbp{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:400}
 .pqbar{flex:1;height:6px;border-radius:4px;background:var(--grey-light);overflow:hidden}.pqbar i{display:block;height:100%;background:#2a9d8f}
 
-/* v1.1: staff list actions in one three-dot menu, with swipe on the phone. v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
+/* v1.2: Acting calendar shortcuts and View Signatures. v1.1: staff list actions in one three-dot menu, with swipe on the phone. v1.0: production release. The User's Manual is a separate file: ops_terminal_manual.html. */
 .rkrow{padding-left:14px}
 .chip.done{background:linear-gradient(180deg,#38a898,#2a8277);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(42,157,143,.45),0 3px 12px -2px rgba(42,157,143,.55)}
 .bitem.done{padding-left:12px;padding-right:8px;margin:0 -2px;border-radius:12px;background:linear-gradient(90deg,rgba(42,157,143,.14),rgba(42,157,143,.03) 75%);box-shadow:inset 3px 0 0 #2a9d8f,0 0 18px -9px rgba(42,157,143,.6)}
@@ -2023,7 +2057,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#6b2737"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#e8b4a0"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#f6e9e4"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; v1.1</div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">DEMO &middot; v1.2</div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2034,7 +2068,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; v1.1</footer>
+<footer class="appfoot">OPS Terminal DEMO &middot; sample data &middot; v1.2</footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2074,7 +2108,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
   // Signature blocks used in the reminder email and the PDF report (edit here if the official wording differs)
@@ -4499,6 +4533,7 @@ function adSuperHTML(){
   h += roleCard('CT access', 'ct', '');
   h += roleCard('OPS Managers', 'manager', t('mgr_note'));
   h += actEligCardHTML();
+  h += sigCardHTML();
   h += roleCard('GO (Acting OPS Manager calendar)', 'go', t('go_note'));
   h += permCardHTML();
   h += batchSetCardHTML();
@@ -6472,7 +6507,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -7059,6 +7094,8 @@ function tkLoop(now){
 Object.assign(I.en, { man_btn: 'User\u2019s Manual', man_new: 'New here? Read the User\u2019s Manual' });
 Object.assign(I.th, { man_btn: 'คู่มือผู้ใช้', man_new: 'ผู้ใช้ใหม่? อ่านคู่มือผู้ใช้' });
 const MANUAL_URL = 'ops_terminal_manual.html';
+Object.assign(I.en, { sg_btn: 'View Signatures', sg_t: 'Signatures', sg_memo: 'Internal memo', sg_letter: 'Official CAAT letter', sg_copy: 'Copy', sg_copied: 'Signature copied', sg_none: 'Not set yet', sg_acting: 'acting today', sg_nobody: 'No signatures to show yet.', sg_missing: 'Signatures are not ready yet. A Super Admin needs to run SQL update 25 in Supabase.', sg_err: 'The signatures could not be loaded.', sg_close: 'Close' });
+Object.assign(I.th, { sg_btn: 'ดูลายมือชื่อ', sg_t: 'ลายมือชื่อ', sg_memo: 'บันทึกข้อความ', sg_letter: 'หนังสือราชการ CAAT', sg_copy: 'คัดลอก', sg_copied: 'คัดลอกลายมือชื่อแล้ว', sg_none: 'ยังไม่ได้ตั้งค่า', sg_acting: 'ปฏิบัติหน้าที่วันนี้', sg_nobody: 'ยังไม่มีลายมือชื่อให้แสดง', sg_missing: 'ลายมือชื่อยังไม่พร้อมใช้งาน ต้องให้ Super Admin รัน SQL update 25 ใน Supabase', sg_err: 'โหลดลายมือชื่อไม่สำเร็จ', sg_close: 'ปิด' });
 Object.assign(I.en, { ask_ct_title: 'Ask CT for your one-time code', ask_ct_body: 'CT will give you a 4-digit code. You enter it once and choose your own PIN. The code works for 3 days.', internal_note: 'This app is for internal use only. Do not share the app or the PIN outside the organization.', th_c1: 'Open the OPS Gateway on SharePoint.', th_c2: 'Open the CAAT website.', th_d1: 'Open Airport Defense.' });
 Object.assign(I.th, { ask_ct_title: 'กรุณาขอรหัสใช้ครั้งเดียวจาก CT', ask_ct_body: 'CT จะให้รหัส 4 หลักแก่ท่าน ท่านกรอกรหัสนี้เพียงครั้งเดียว แล้วตั้งรหัส PIN ของตนเอง รหัสนี้ใช้ได้ 3 วัน', internal_note: 'แอปพลิเคชันนี้ใช้ภายในองค์กรเท่านั้น ห้ามเผยแพร่แอปพลิเคชันและรหัส PIN ให้แก่บุคคลภายนอกองค์กร', th_c1: 'เปิด OPS Gateway บน SharePoint', th_c2: 'เปิดเว็บไซต์ CAAT', th_d1: 'เปิด Airport Defense' });
 
@@ -8077,7 +8114,7 @@ Object.assign(I.en, {
   act_missing: 'This page is not ready yet. A Super Admin needs to run SQL update 9 in Supabase.', act_err: 'The calendar could not be loaded.',
   act_pick: 'Select days',
   act_n1: '1 day selected', act_n: '{n} days selected', act_desel: 'Deselect', act_else: 'Assign Acting OPS Manager', act_clear: 'Clear days',
-  act_pick_t: 'Choose who will act', act_search: 'Search name or division', act_none_p: 'Nobody found.',
+  act_pick_t: 'Assign Acting OPS Manager', act_search: 'Search name or division', act_none_p: 'Nobody found.',
   act_rep_t: 'Replace existing assignments?', act_rep_b: '{n} of the selected days already have someone else acting. They will be replaced.', act_replace: 'Replace',
   act_clr_t: 'Clear the selected days?', act_clr_b: '{n} of the selected days will have nobody acting.', act_clr_ok: 'Clear', act_nothing: 'None of the selected days has anyone assigned.',
   act_saved: 'Saved: {n} for {name}', act_cleared: 'Cleared {n}', act_d1: '1 day', act_dn: '{n} days', act_none_m: 'Nobody is assigned this month.',
@@ -8091,7 +8128,7 @@ Object.assign(I.th, {
   act_missing: 'หน้านี้ยังไม่พร้อมใช้งาน ต้องให้ Super Admin รัน SQL update 9 ใน Supabase', act_err: 'โหลดปฏิทินไม่สำเร็จ',
   act_pick: 'เลือกวันที่',
   act_n1: 'เลือกแล้ว 1 วัน', act_n: 'เลือกแล้ว {n} วัน', act_desel: 'ยกเลิกการเลือก', act_else: 'มอบหมายผู้ปฏิบัติหน้าที่แทน ผจก.OPS', act_clear: 'ล้างวันที่เลือก',
-  act_pick_t: 'เลือกผู้ปฏิบัติหน้าที่แทน', act_search: 'ค้นหาชื่อหรือหน่วยงาน', act_none_p: 'ไม่พบรายชื่อ',
+  act_pick_t: 'มอบหมายผู้ปฏิบัติหน้าที่แทน ผจก.OPS', act_search: 'ค้นหาชื่อหรือหน่วยงาน', act_none_p: 'ไม่พบรายชื่อ',
   act_rep_t: 'แทนที่ผู้ที่กำหนดไว้เดิมหรือไม่', act_rep_b: '{n} วันที่เลือกมีผู้ปฏิบัติหน้าที่แทนอยู่แล้ว จะถูกแทนที่', act_replace: 'แทนที่',
   act_clr_t: 'ล้างวันที่เลือกหรือไม่', act_clr_b: '{n} วันที่เลือกจะไม่มีผู้ปฏิบัติหน้าที่แทน', act_clr_ok: 'ล้าง', act_nothing: 'วันที่เลือกยังไม่มีผู้ปฏิบัติหน้าที่แทน',
   act_saved: 'บันทึกแล้ว: {n} สำหรับ {name}', act_cleared: 'ล้างแล้ว {n}', act_d1: '1 วัน', act_dn: '{n} วัน', act_none_m: 'เดือนนี้ยังไม่มีการกำหนดผู้ปฏิบัติหน้าที่แทน',
@@ -8146,7 +8183,7 @@ function viewActing(){
   if(ACT.state === 'missing') return h + actNote(t('act_missing'), false);
   if(ACT.state === 'error') return h + actNote(t('act_err'), true);
   if(ACT.state !== 'ok'){ actKick(); return h + spinner(); }
-  return h + '<div class="acal" id="acal"><div class="ach" id="acHd">' + actHeadHTML() + '</div><div class="acl" id="acLeg">' + actLegendHTML() + '</div><div class="acg" id="acG" role="grid">' + actCellsHTML() + '</div><div id="acNotes">' + actNotesHTML() + '</div><div id="acBar">' + actBarHTML() + '</div></div>';
+  return h + '<div class="acal" id="acal"><div class="ach" id="acHd">' + actHeadHTML() + '</div><div class="aclr"><div class="acl" id="acLeg">' + actLegendHTML() + '</div><button type="button" class="btn sm acsg" onclick="sgOpen()">' + ico('sig', 15) + esc(t('sg_btn')) + '</button></div><div class="acg" id="acG" role="grid">' + actCellsHTML() + '</div><div id="acNotes">' + actNotesHTML() + '</div><div id="acBar">' + actBarHTML() + '</div></div>';
 }
 function actChev(dir){ return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; }
 function actHeadHTML(){
@@ -8201,26 +8238,178 @@ function actCellOf(e){ const b = e.target && e.target.closest ? e.target.closest
 function actDown(e){
   if(e.pointerType !== 'mouse' || e.button !== 0 || e.shiftKey) return;
   const b = actCellOf(e); if(!b) return; e.preventDefault();
-  const d = b.dataset.d, on = !ACT.sel[d]; ACT.drag = { on: on }; ACT.last = d; ACT.skip = Date.now(); actSet(d, on); actBarSync();
+  const d = b.dataset.d, now = Date.now();
+  if(ACT.pre && ACT.pre.d === d && now - ACT.pre.t < 450 && !ACT.pre.two){ ACT.pre.two = true; ACT.skip = now; actSetSel(ACT.pre.snap); return; }
+  ACT.pre = { d: d, t: now, snap: actSnap(), two: false };
+  const on = !ACT.sel[d]; ACT.drag = { on: on }; ACT.last = d; ACT.skip = now; actSet(d, on); actBarSync();
 }
 function actOver(e){
   if(!ACT.drag || e.pointerType !== 'mouse') return;
   const b = actCellOf(e); if(!b) return; actSet(b.dataset.d, ACT.drag.on); actBarSync();
 }
 function actClick(e){
+  if(ACT.noClick){ ACT.noClick = false; return; }
   if(Date.now() - ACT.skip < 400) return;
   const b = actCellOf(e); if(!b) return; const d = b.dataset.d;
   if(e.shiftKey && ACT.last){
     const a = ACT.last < d ? ACT.last : d, z = ACT.last < d ? d : ACT.last;
     for(let x = a, i = 0; x <= z && i < 400; x = actAdd(x, 1), i++) actSet(x, true);
-  } else { actSet(d, !ACT.sel[d]); ACT.last = d; }
+  } else {
+    const now = Date.now();
+    if(ACT.pre && ACT.pre.d === d && now - ACT.pre.t < 450 && !ACT.pre.two){ ACT.pre.two = true; actSetSel(ACT.pre.snap); return; }
+    ACT.pre = { d: d, t: now, snap: actSnap(), two: false };
+    actSet(d, !ACT.sel[d]); ACT.last = d;
+  }
   actBarSync();
 }
 document.addEventListener('pointerup', function(){ if(ACT.drag){ ACT.drag = null; ACT.skip = Date.now(); } });
 document.addEventListener('pointercancel', function(){ ACT.drag = null; });
 function actMount(){
-  const g = $('acG'); if(g && !g._b){ g._b = true; g.addEventListener('pointerdown', actDown); g.addEventListener('pointerover', actOver); g.addEventListener('click', actClick); }
+  const g = $('acG'); if(g && !g._b){ g._b = true; g.addEventListener('pointerdown', actDown); g.addEventListener('pointerdown', actLpStart); g.addEventListener('pointermove', actLpMove); g.addEventListener('pointerover', actOver); g.addEventListener('click', actClick); g.addEventListener('dblclick', actDbl); g.addEventListener('contextmenu', actCtx); }
   loaAzPos();
+}
+
+/* ====================== v1.2: Acting calendar shortcuts and View Signatures ====================== */
+Object.assign(ICO, { sig: '<path d="M3 17c2.5-5 4.5-8 6-8 1.8 0 .2 6 2.2 6 1.6 0 2.4-3.6 4-3.6 1.4 0 1.2 2.6 3.8 2.6"/><path d="M3 21h18"/>' });
+ACT.pre = null; ACT.lp = null; ACT.lpAt = 0; ACT.noClick = false;
+function actSnap(){ return Object.assign({}, ACT.sel); }
+function actSetSel(m){
+  Object.keys(ACT.sel).forEach(function(d){ if(!m[d]) actSet(d, false); });
+  Object.keys(m).forEach(function(d){ actSet(d, true); });
+  ACT.sel = Object.assign({}, m); actBarSync();
+}
+function actSelText(){
+  const d = Object.keys(ACT.sel).sort(); if(!d.length) return '';
+  const f = function(x){ return actDayLabel(x, { day: 'numeric', month: 'short' }); };
+  let run = true; for(let i = 1; i < d.length; i++) if(actAdd(d[i - 1], 1) !== d[i]) run = false;
+  let r = ''; if(d.length === 1) r = f(d[0]); else if(run) r = f(d[0]) + ' - ' + f(d[d.length - 1]); else if(d.length <= 3) r = d.map(f).join(', ');
+  return t(d.length === 1 ? 'act_n1' : 'act_n', { n: d.length }) + (r ? ' · ' + r : '');
+}
+function actOpenAssign(){ if(Object.keys(ACT.sel).length) actPick(); }
+function actMenuFor(d){
+  if(!ACT.sel[d]){ const o = {}; o[d] = 1; actSetSel(o); ACT.last = d; }
+  actOpenAssign();
+}
+function actDbl(e){
+  const b = actCellOf(e); if(!b || !ACT.canEdit) return; e.preventDefault();
+  const d = b.dataset.d, snap = (ACT.pre && ACT.pre.d === d && Date.now() - ACT.pre.t < 1500) ? ACT.pre.snap : actSnap();
+  if(snap[d]) actSetSel(snap); else { const o = {}; o[d] = 1; actSetSel(o); }
+  ACT.last = d; ACT.pre = null; actOpenAssign();
+}
+function actCtx(e){
+  const b = actCellOf(e); if(!b || !ACT.canEdit) return;
+  e.preventDefault(); actLpStop();
+  if(Date.now() - ACT.lpAt < 900) return;
+  actMenuFor(b.dataset.d);
+}
+function actLpStart(e){
+  ACT.noClick = false;
+  if(e.pointerType === 'mouse' || !ACT.canEdit || e.isPrimary === false) return;
+  const b = actCellOf(e); if(!b) return; actLpStop();
+  const d = b.dataset.d;
+  ACT.lp = { x: e.clientX, y: e.clientY, id: setTimeout(function(){ ACT.lp = null; ACT.lpAt = Date.now(); ACT.noClick = true; actMenuFor(d); }, 550) };
+}
+function actLpMove(e){ if(ACT.lp && (Math.abs(e.clientX - ACT.lp.x) > 10 || Math.abs(e.clientY - ACT.lp.y) > 10)) actLpStop(); }
+function actLpStop(){ if(ACT.lp){ clearTimeout(ACT.lp.id); ACT.lp = null; } }
+document.addEventListener('pointerup', actLpStop);
+document.addEventListener('pointercancel', actLpStop);
+
+const SIG = { state: 'idle', rows: {}, kick: false };
+const SIGV = { id: null, l: 'th', k: 'memo' };
+const SGE = { id: null };
+const SG_CLOSE = { th: 'ขอแสดงความนับถือ', en: 'Yours sincerely,' };
+const SG_KEYS = ['memo_th', 'memo_en', 'letter_th', 'letter_en'];
+function sgRow(id){ return SIG.rows[id] || { memo_th: '', memo_en: '', letter_th: '', letter_en: '' }; }
+function sgLines(v){ const s = String(v || '').replace(/\s+$/, ''); return s ? s.split('\n').length : 0; }
+async function loadSig(){
+  if(!me) return;
+  const r = await softRpc('ack_sig_list', { p_staff_id: me.id, p_pin: me.pin });
+  if(r.error){ SIG.state = r.missing ? 'missing' : 'error'; return; }
+  if(!r.data || !r.data.ok){ SIG.state = 'error'; return; }
+  const m = {}; (r.data.rows || []).forEach(function(x){ m[x.staff_id] = x; }); SIG.rows = m; SIG.state = 'ok';
+}
+function sgHeads(){
+  const src = ACT.eligOk ? ACT.elig : ACT.people, seen = {}, out = [];
+  (src || []).forEach(function(p){ if(p && p.id && !seen[p.id]){ seen[p.id] = 1; out.push({ id: p.id, name: p.name || '', division: p.division || '' }); } });
+  return out.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
+}
+function sgBlock(id, kind, lang){
+  const body = String(sgRow(id)[kind + '_' + lang] || '').replace(/\s+$/, '');
+  if(!body) return '';
+  return kind === 'letter' ? SG_CLOSE[lang] + '\n' + body : body;
+}
+async function sgOpen(){
+  if(!me) return;
+  openModal('<div class="sgw"><h2>' + esc(t('sg_t')) + '</h2>' + spinner() + '</div>');
+  await loadSig(); sgRender();
+}
+function sgSet(k, v){ SIGV[k] = v; sgRender(); }
+function sgPick(v){ SIGV.id = Number(v); sgRender(); }
+function sgPaper(id, kind){
+  const txt = sgBlock(id, kind, SIGV.l);
+  return '<div class="sgc' + (kind === SIGV.k ? '' : ' off') + '"><div class="sgn">' + esc(t(kind === 'memo' ? 'sg_memo' : 'sg_letter')) + '</div><div class="sgpaper"><div class="sl" style="width:46%"></div><div class="sl"></div><div class="sl" style="width:78%"></div><div class="stx' + (txt ? '' : ' no') + '">' + esc(txt || t('sg_none')) + '</div></div>' +
+    '<button type="button" class="btn sm sgcp" onclick="sgCopy(\'' + kind + '\')">' + ico('copy', 15) + esc(t('sg_copy')) + '</button></div>';
+}
+function sgRender(){
+  if(!document.querySelector('#modalRoot .sgw')) return;
+  let h = '<div class="sgw"><div class="row" style="margin-bottom:4px"><h2 class="grow" style="margin:0">' + esc(t('sg_t')) + '</h2><button type="button" class="btn ghost sm" onclick="closeModal()">' + esc(t('sg_close')) + '</button></div>';
+  const hs = sgHeads();
+  if(SIG.state === 'missing') h += '<div class="msg error">' + esc(t('sg_missing')) + '</div>';
+  else if(SIG.state !== 'ok') h += '<div class="msg error">' + esc(t('sg_err')) + '</div><p class="center" style="margin:12px 0 0"><button class="btn" onclick="sgOpen()">' + ico('refresh', 16) + esc(t('retry')) + '</button></p>';
+  else if(!hs.length) h += '<div class="hint">' + esc(t('sg_nobody')) + '</div>';
+  else {
+    const todayAct = (ACT.days[actToday()] || {}).id;
+    if(!SIGV.id || !hs.some(function(x){ return x.id === SIGV.id; })){
+      const withSig = hs.filter(function(x){ return SG_KEYS.some(function(k){ return String(sgRow(x.id)[k] || '').trim(); }); })[0];
+      SIGV.id = hs.some(function(x){ return x.id === todayAct; }) ? todayAct : (withSig || hs[0]).id;
+    }
+    h += '<select aria-label="' + esc(t('sg_t')) + '" onchange="sgPick(this.value)">' + hs.map(function(x){
+      return '<option value="' + x.id + '"' + (x.id === SIGV.id ? ' selected' : '') + '>' + esc(x.name + (x.division ? ' · ' + x.division : '') + (x.id === todayAct ? ' (' + t('sg_acting') + ')' : '')) + '</option>';
+    }).join('') + '</select>';
+    h += '<div class="sgbar"><div class="seg sgsw"><button type="button" class="' + (SIGV.k === 'memo' ? 'on' : '') + '" onclick="sgSet(\'k\',\'memo\')">' + esc(t('sg_memo')) + '</button><button type="button" class="' + (SIGV.k === 'letter' ? 'on' : '') + '" onclick="sgSet(\'k\',\'letter\')">' + esc(t('sg_letter')) + '</button></div>' +
+      '<div class="seg"><button type="button" class="' + (SIGV.l === 'th' ? 'on' : '') + '" onclick="sgSet(\'l\',\'th\')">TH</button><button type="button" class="' + (SIGV.l === 'en' ? 'on' : '') + '" onclick="sgSet(\'l\',\'en\')">EN</button></div></div>';
+    h += '<div class="sgp">' + sgPaper(SIGV.id, 'memo') + sgPaper(SIGV.id, 'letter') + '</div>';
+  }
+  const m = document.querySelector('#modalRoot .modal'), top = m ? m.scrollTop : 0;
+  openModal(h + '</div>'); const m2 = document.querySelector('#modalRoot .modal'); if(m2) m2.scrollTop = top;
+}
+function sgCopy(kind){
+  const x = sgBlock(SIGV.id, kind, SIGV.l);
+  if(!x){ toast(t('sg_none'), 'error'); return; }
+  copyText(x, t('sg_copied'));
+}
+
+/* Super Admin: Acting signatures */
+function sgCntHTML(v){ const n = sgLines(v); return '<span class="sgcnt' + (n > 10 ? ' er' : '') + '">' + n + ' / 10</span>'; }
+function sgBoxHTML(){
+  const id = Number(pkVal('sgP')); if(!id){ SGE.id = null; return ''; }
+  SGE.id = id; const r = sgRow(id);
+  const lab = { memo_th: 'Internal memo · TH', memo_en: 'Internal memo · EN', letter_th: 'Official CAAT letter · TH', letter_en: 'Official CAAT letter · EN' };
+  return '<div class="sgg">' + SG_KEYS.map(function(k){
+    return '<div><div class="row" style="justify-content:space-between;margin:10px 0 4px"><label class="lbl" style="margin:0" for="sg_' + k + '">' + lab[k] + '</label><span id="sgc_' + k + '">' + sgCntHTML(r[k]) + '</span></div><textarea class="hota" id="sg_' + k + '" rows="5" style="min-height:96px" oninput="sgCount(\'' + k + '\')">' + esc(r[k] || '') + '</textarea></div>';
+  }).join('') + '</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" onclick="sgSave()">Save</button></div>';
+}
+function sgCount(k){ const e = $('sg_' + k), c = $('sgc_' + k); if(e && c) c.innerHTML = sgCntHTML(e.value); }
+function sgPickSel(){ const b = $('sgBox'); if(b) b.innerHTML = sgBoxHTML(); }
+function sigCardHTML(){
+  if(!isSuper()) return '';
+  if(SIG.state === 'idle' && !SIG.kick){ SIG.kick = true; loadSig().then(function(){ SIG.kick = false; if(tab === 'admin') render(); }, function(){ SIG.kick = false; }); }
+  let h = '<div class="card" id="sgCard">' + ch('sig', 'Acting signatures') + '<p class="muted" style="margin-top:-4px">Up to 10 lines each, in Thai and English. The letter adds its closing line by itself.</p>';
+  if(SIG.state === 'missing') return h + '<div class="msg error">This needs SQL update 25. Run it in the Supabase SQL Editor, then reload this page.</div></div>';
+  if(SIG.state === 'error') return h + '<div class="msg error">The signatures could not be loaded.</div></div>';
+  if(SIG.state !== 'ok' || ACT.state !== 'ok') return h + spinner() + '</div>';
+  if(!ACT.eligOk || !(ACT.elig || []).length) return h + '<div class="hint">Add people to the Acting OPS Managers list first.</div></div>';
+  return h + pkHTML('sgP', function(){ return (ACT.elig || []).filter(function(x){ return x && x.id; }); }, sgPickSel, 'Search or choose a person') + '<div id="sgBox">' + sgBoxHTML() + '</div></div>';
+}
+async function sgSave(){
+  const id = SGE.id; if(!id) return;
+  const v = {}; let bad = '';
+  SG_KEYS.forEach(function(k){ const e = $('sg_' + k); const x = String(e ? e.value : '').replace(/\r/g, '').replace(/\s+$/, ''); v[k] = x; if(sgLines(x) > 10 || x.length > 1500) bad = k; });
+  if(bad){ toast('Maximum is 10 lines for each signature', 'error'); const e = $('sg_' + bad); if(e) e.focus(); return; }
+  const r = await rpc('ack_super_set_sig', { p_staff_id: me.id, p_pin: me.pin, p_target: id, p_memo_th: v.memo_th, p_memo_en: v.memo_en, p_letter_th: v.letter_th, p_letter_en: v.letter_en });
+  if(!adminOk(r)) return;
+  SIG.rows[id] = { staff_id: id, memo_th: v.memo_th, memo_en: v.memo_en, letter_th: v.letter_th, letter_en: v.letter_en };
+  toast('Signatures saved', 'success');
 }
 
 /* ---------- assigning ---------- */
@@ -8248,7 +8437,7 @@ async function actAssign(target){
   toast(target === null ? t('act_cleared', { n: actCount(days.length) }) : t('act_saved', { n: actCount(days.length), name: who }), 'success');
 }
 function actPick(){
-  openModal('<h2>' + esc(t('act_pick_t')) + '</h2><input class="loq lsq" id="apQ" type="text" placeholder="' + esc(t('act_search')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="actPickF()"><div class="aplist" id="apL"></div>' +
+  openModal('<h2>' + esc(t('act_pick_t')) + '</h2><p class="muted" style="margin:-4px 0 10px">' + esc(actSelText()) + '</p><input class="loq lsq" id="apQ" type="text" placeholder="' + esc(t('act_search')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="actPickF()"><div class="aplist" id="apL"></div>' +
     '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button></div>');
   actPickF();
 }
@@ -9011,6 +9200,7 @@ const PM_ROWS = [
   ['My Team: pick any division (Manager View, Head of CT View)', 'nnnynny'],
   'Acting OPS Manager and LOA',
   ['See the Acting OPS Manager calendar', 'nyyyyyy'],
+  ['View and copy signatures (View Signatures)', 'nyyyyyy'],
   ['Assign who is acting (edit the calendar)', 'nnnvvyy'],
   ['LOA Reservation: see operators, reserve', 'nyyyyyy'],
   ['Clear or change own reservation', 'nyyyyyy'],
@@ -9033,6 +9223,7 @@ const PM_ROWS = [
   ['Open the Super Admin Only tab', 'nnnnnny'],
   ['Give or remove Super Admin, CT access, OPS Manager, GO', 'nnnnnny'],
   ['Choose who may be Acting OPS Manager', 'nnnnnny'],
+  ['Acting signatures: edit', 'nnnnnny'],
   ['Default deadline days', 'nnnnnny'],
   ['Gates and sign board: add, edit, move', 'nnnnnny'],
   ['Occasion banner', 'nnnnnny'],
