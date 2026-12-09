@@ -8073,7 +8073,7 @@ function prInit(){
   document.addEventListener('click', function(e){ if(PR.hold && hit(e)){ e.preventDefault(); e.stopPropagation(); } }, true);
   setInterval(prBeat, 60000);
   document.addEventListener('click', function(e){
-    if(!me) return;
+    if(!me || isSuper()) return;
     const el = e.target && e.target.closest ? e.target.closest('[onclick]') : null; if(!el) return;
     const k = mnKeyOf(el.getAttribute('onclick')); if(k) MN.c[k] = (MN.c[k] || 0) + 1;
   }, true);
