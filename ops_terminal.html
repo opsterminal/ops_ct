@@ -314,6 +314,7 @@ tr:last-child td{border-bottom:0}
 .prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
 .prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
 .prago{min-width:60px}
+.prdu{flex:0 0 auto;font-size:12px;color:var(--grey-soft);text-align:right;white-space:nowrap}
 
 .hdrow{--hbg:var(--hbgL);--hgl:var(--hglL);--hbd:var(--hbdL);--htb:var(--htbL);--htf:var(--htfL)}
 .hdrow td{background:var(--hbg);box-shadow:inset 0 1px 0 var(--hbd),inset 0 -1px 0 var(--hbd),inset 0 14px 12px -12px var(--hgl),inset 0 -14px 12px -12px var(--hgl)}
@@ -7948,6 +7949,14 @@ function prAgo(n, iso){
   if(d === yest) return 'Yesterday ' + hm;
   return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Asia/Bangkok' }) + ' ' + hm;
 }
+function prDur(sec){
+  if(sec === null || sec === undefined || sec === '' || isNaN(Number(sec))) return '';
+  const n = Math.max(0, Math.floor(Number(sec)));
+  if(n < 60) return '<1 min';
+  if(n < 3600) return Math.floor(n / 60) + ' min';
+  const m = Math.floor((n % 3600) / 60);
+  return Math.floor(n / 3600) + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+}
 function prSwitch(){
   return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button></div>';
 }
@@ -7992,7 +8001,7 @@ async function prLoad(){
   const ppl = r.data.people || [], n = ppl.length;
   const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
   el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
-    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
+    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + (prDur(x.session_sec) ? '<span class="prdu">' + esc(prDur(x.session_sec)) + '</span>' : '') + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') + '<div class="mnfoot">Time = latest session. A break of more than 10 minutes starts a new one.</div>' : '<div class="prnone">Nobody</div>');
 }
 function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'menus' ? 60000 : 30000); }
 function prMode(m){
