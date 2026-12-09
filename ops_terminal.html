@@ -299,6 +299,17 @@ tr:last-child td{border-bottom:0}
 .facebtn svg{margin-right:8px;vertical-align:-4px}
 .facor{text-align:center;font-size:12.5px;color:var(--grey-soft);margin:0 0 10px}
 .dtag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}
+/* support panel (Super Admin long-press on the ONLINE dot) */
+#stat,#conn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.prh{display:flex;align-items:baseline;gap:10px;margin:0 38px 12px 0;flex-wrap:wrap}
+.prh h2{margin:0}.prh span{font-size:13px;color:var(--grey-soft)}
+.prrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid rgba(120,135,155,.22)}
+.prrow:first-child{border-top:0}
+.prdot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#5fae7e;box-shadow:0 0 0 3px rgba(95,174,126,.22)}
+.prnm{flex:1 1 auto;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prago{flex:0 0 auto;font-size:12.5px;color:var(--grey-soft);min-width:44px;text-align:right}
+.prnone{padding:18px 0;color:var(--grey-soft);font-size:14px}
+
 .hdrow{--hbg:var(--hbgL);--hgl:var(--hglL);--hbd:var(--hbdL);--htb:var(--htbL);--htf:var(--htfL)}
 .hdrow td{background:var(--hbg);box-shadow:inset 0 1px 0 var(--hbd),inset 0 -1px 0 var(--hbd),inset 0 14px 12px -12px var(--hgl),inset 0 -14px 12px -12px var(--hgl)}
 .hdrow td:first-child{box-shadow:inset 4px 0 0 var(--hbar),inset 18px 0 16px -14px var(--hgl),inset 0 1px 0 var(--hbd),inset 0 -1px 0 var(--hbd),inset 0 14px 12px -12px var(--hgl),inset 0 -14px 12px -12px var(--hgl)}
@@ -2373,7 +2384,7 @@ async function sessRestore(){
   await loadExtra();
   await loadGates(); await loadCardColors();
   if(isCT()) await loadAdmin(true);
-  myFilter = 'pending'; deepApply(); sessSave(); render();
+  myFilter = 'pending'; deepApply(); sessSave(); render(); prBeat();
 }
 let signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
 
@@ -2735,6 +2746,7 @@ function liveStart(){
   }, 15000);
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ sessReturn(); returnRefresh(); } else sessLeave(); });
   window.addEventListener('pagehide', sessLeave);
+  prInit();
   window.addEventListener('focus', returnRefresh);
 }
 
@@ -3051,7 +3063,7 @@ async function siGo(){
   signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
   try { localStorage.setItem('ackStaff', String(sel.id)); } catch(e) {}
   sessStart = Date.now(); lastAct = Date.now(); SOUT = ''; sessSave();
-  myFilter = 'pending'; deepApply(); render();
+  myFilter = 'pending'; deepApply(); render(); prBeat();
 }
 async function loadMine(){
   if(!me) return;
@@ -7878,6 +7890,44 @@ Object.assign(I.th, {
 });
 
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
+/* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
+const PR = { timer: null, panel: null, press: null, hold: false };
+function prBeat(){
+  if(!me || document.visibilityState !== 'visible') return;
+  softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin });
+}
+function prClose(){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } closeModal(); }
+function prAgo(n){ n = Number(n) || 0; return n < 60 ? 'now' : Math.floor(n / 60) + ' min'; }
+async function prLoad(){
+  const el = $('prBody');
+  if(!el || !me || !isSuper()){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } return; }
+  const r = await softRpc('ack_super_presence', { p_staff_id: me.id, p_pin: me.pin });
+  const el2 = $('prBody'); if(!el2) return;
+  if(r.error || !r.data || !r.data.ok){ el2.innerHTML = '<div class="prh"><h2>Online now</h2></div><div class="prnone">Not available</div>'; return; }
+  const ppl = r.data.people || [], n = ppl.length;
+  el2.innerHTML = '<div class="prh"><h2>Online now</h2><span>' + n + (n === 1 ? ' person' : ' people') + '</span></div>' +
+    (n ? ppl.map(function(x){ return '<div class="prrow"><span class="prdot"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
+}
+function prPanel(){
+  if(!me || !isSuper() || PR.panel) return;
+  openModal('<div id="prBody"></div>', prClose);
+  prLoad(); PR.panel = setInterval(prLoad, 15000);
+}
+function prInit(){
+  const hit = function(e){ return e.target && e.target.closest && e.target.closest('#stat,#conn'); };
+  const stop = function(){ if(PR.press){ clearTimeout(PR.press); PR.press = null; } };
+  document.addEventListener('pointerdown', function(e){
+    if(!hit(e) || !isSuper()) return;
+    stop(); PR.x = e.clientX; PR.y = e.clientY;
+    PR.press = setTimeout(function(){ PR.press = null; PR.hold = true; setTimeout(function(){ PR.hold = false; }, 700); prPanel(); }, 650);
+  });
+  document.addEventListener('pointermove', function(e){ if(PR.press && (Math.abs(e.clientX - PR.x) > 10 || Math.abs(e.clientY - PR.y) > 10)) stop(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(k){ document.addEventListener(k, stop); });
+  document.addEventListener('contextmenu', function(e){ if(hit(e) && isSuper()){ e.preventDefault(); stop(); prPanel(); } });
+  document.addEventListener('click', function(e){ if(PR.hold && hit(e)){ e.preventDefault(); e.stopPropagation(); } }, true);
+  setInterval(prBeat, 60000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') prBeat(); });
+}
 async function softRpc(name, args){
   const t0 = performance.now();
   const timeout = new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, 12000); });
