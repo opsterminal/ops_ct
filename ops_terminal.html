@@ -309,6 +309,11 @@ tr:last-child td{border-bottom:0}
 .prnm{flex:1 1 auto;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prago{flex:0 0 auto;font-size:12.5px;color:var(--grey-soft);min-width:44px;text-align:right}
 .prnone{padding:18px 0;color:var(--grey-soft);font-size:14px}
+.prsw{display:flex;gap:6px;margin:0 38px 10px 0}
+.prsw button{font:inherit;font-size:12.5px;padding:4px 14px;border-radius:14px;border:1px solid rgba(120,135,155,.4);background:transparent;color:var(--grey-soft);cursor:pointer;min-height:30px}
+.prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
+.prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
+.prago{min-width:60px}
 
 .hdrow{--hbg:var(--hbgL);--hgl:var(--hglL);--hbd:var(--hbdL);--htb:var(--htbL);--htf:var(--htfL)}
 .hdrow td{background:var(--hbg);box-shadow:inset 0 1px 0 var(--hbd),inset 0 -1px 0 var(--hbd),inset 0 14px 12px -12px var(--hgl),inset 0 -14px 12px -12px var(--hgl)}
@@ -7891,27 +7896,51 @@ Object.assign(I.th, {
 
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
 /* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
-const PR = { timer: null, panel: null, press: null, hold: false };
+const PR = { timer: null, panel: null, press: null, hold: false, mode: 'now' };
 function prBeat(){
   if(!me || document.visibilityState !== 'visible') return;
   softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin });
 }
 function prClose(){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } closeModal(); }
-function prAgo(n){ n = Number(n) || 0; return n < 60 ? 'now' : Math.floor(n / 60) + ' min'; }
+function prAgo(n, iso){
+  n = Number(n) || 0;
+  if(n < 60) return 'now';
+  if(n < 3600) return Math.floor(n / 60) + ' min';
+  if(!iso) return Math.floor(n / 3600) + ' h';
+  const d = bkkDate(iso), today = bkkToday(), yest = bkkDate(new Date(Date.now() - 86400000).toISOString());
+  if(d === today) return Math.floor(n / 3600) + ' h';
+  const hm = fmtBkk(iso).slice(11, 16);
+  if(d === yest) return 'Yesterday ' + hm;
+  return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Asia/Bangkok' }) + ' ' + hm;
+}
+function prSwitch(){
+  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'now' ? 'on' : '') + '" onclick="prMode(\'now\')">Now</button><button type="button" class="' + (PR.mode === '48' ? 'on' : '') + '" onclick="prMode(\'48\')">48 h</button></div>';
+}
 async function prLoad(){
-  const el = $('prBody');
+  const el = $('prBody'), mode = PR.mode;
   if(!el || !me || !isSuper()){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } return; }
-  const r = await softRpc('ack_super_presence', { p_staff_id: me.id, p_pin: me.pin });
-  const el2 = $('prBody'); if(!el2) return;
-  if(r.error || !r.data || !r.data.ok){ el2.innerHTML = '<div class="prh"><h2>Online now</h2></div><div class="prnone">Not available</div>'; return; }
+  const args = { p_staff_id: me.id, p_pin: me.pin };
+  if(mode === '48') args.p_window_sec = 172800;
+  const r = await softRpc('ack_super_presence', args);
+  const el2 = $('prBody'); if(!el2 || mode !== PR.mode) return;
+  const title = mode === '48' ? 'Last 48 hours' : 'Online now';
+  if(r.error || !r.data || !r.data.ok){ el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'; return; }
   const ppl = r.data.people || [], n = ppl.length;
-  el2.innerHTML = '<div class="prh"><h2>Online now</h2><span>' + n + (n === 1 ? ' person' : ' people') + '</span></div>' +
-    (n ? ppl.map(function(x){ return '<div class="prrow"><span class="prdot"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
+  el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + '</span></div>' +
+    (n ? ppl.map(function(x){ const live = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (live ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
+}
+function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === '48' ? 30000 : 15000); }
+function prMode(m){
+  if(PR.mode === m || !isSuper()) return;
+  PR.mode = m; prTick();
+  const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === '48' ? 'Last 48 hours' : 'Online now') + '</h2></div><div class="prnone">...</div>';
+  prLoad();
 }
 function prPanel(){
   if(!me || !isSuper() || PR.panel) return;
+  PR.mode = 'now';
   openModal('<div id="prBody"></div>', prClose);
-  prLoad(); PR.panel = setInterval(prLoad, 15000);
+  prLoad(); prTick();
 }
 function prInit(){
   const hit = function(e){ return e.target && e.target.closest && e.target.closest('#stat,#conn'); };
