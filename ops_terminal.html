@@ -314,6 +314,9 @@ tr:last-child td{border-bottom:0}
 .prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
 .prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
 .prago{min-width:60px}
+.mnw{display:flex;align-items:center;gap:7px;min-width:0}
+.mnw b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnw .dtag{flex:0 0 auto}
 .prdu{flex:0 0 auto;font-size:12px;color:var(--grey-soft);text-align:right;white-space:nowrap}
 
 .hdrow{--hbg:var(--hbgL);--hgl:var(--hglL);--hbd:var(--hbdL);--htb:var(--htbL);--htf:var(--htfL)}
@@ -7958,7 +7961,7 @@ function prDur(sec){
   return Math.floor(n / 3600) + ' h ' + (m < 10 ? '0' : '') + m + ' min';
 }
 function prSwitch(){
-  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button></div>';
+  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button><button type="button" class="' + (PR.mode === 'users' ? 'on' : '') + '" onclick="prMode(\'users\')">Users</button></div>';
 }
 const MN_NAME = { terminal: 'Terminal', ack: 'Acknowledge', overview: 'Overview', team: 'My Team', perf: 'My performance', admin: 'Settings (CT)', acting: 'Acting OPS Manager', loa: 'LOA Reservation',
   ad_reminder: 'Reminder', ad_bulletins: 'Manage Bulletins', ad_log: 'Log', ad_insights: 'Insights', ad_staff: 'Staff', ad_operators: 'Air operators', ad_super: 'Super Admin Only' };
@@ -7987,27 +7990,45 @@ function prMenusHTML(d){
     grp('Gates', function(k){ return k.indexOf('g_') === 0; }) +
     '<div class="mnfoot">Bar = this month, tick = last month. Menus and gates with no opens still show, at 0. Gates are counted by gate code.</div>';
 }
+function prUsersHTML(d){
+  const rows = (d.people || []).map(function(x){ return { n: x.name || '', dv: x.division || '', a: Number(x.this) || 0, b: Number(x.last) || 0 }; });
+  rows.sort(function(p, q){ return q.a - p.a || q.b - p.b || (p.n < q.n ? -1 : p.n > q.n ? 1 : 0); });
+  const mon = d.month ? new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  const act = rows.filter(function(x){ return x.a > 0; }).length;
+  const mx = Math.max(1, rows.reduce(function(m, x){ return Math.max(m, x.a, x.b); }, 0));
+  const line = function(x){
+    return '<div class="mnrow"><div class="mnt"><div class="mnw"><b>' + esc(x.n) + '</b>' + (x.dv ? divTag(x.dv) : '') + '</div><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
+      '<div class="mnbar"><i style="width:' + Math.round(x.a / mx * 100) + '%"></i><u style="left:' + Math.min(99, Math.round(x.b / mx * 100)) + '%"></u></div></div>';
+  };
+  const grp = function(title, list){ return list.length ? '<div class="mngrp">' + title + '</div>' + list.map(line).join('') : ''; };
+  if(!rows.length) return '<div class="prh"><h2>Days open</h2></div><div class="prnone">Nobody</div>';
+  return '<div class="prh"><h2>Days open</h2><span>' + esc(mon) + ' &middot; ' + act + ' of ' + rows.length + ' people</span></div>' +
+    '<div class="mncol"><span>Most days first</span><span>This mo.</span><span>Last mo.</span></div>' +
+    grp('Opened this month', rows.filter(function(x){ return x.a > 0; })) + grp('Not opened this month', rows.filter(function(x){ return x.a === 0; })) +
+    '<div class="mnfoot">Days on which the app was opened, counted once per day (Bangkok time). Bar = this month, tick = last month.</div>';
+}
 async function prLoad(){
   const el = $('prBody'), mode = PR.mode;
   if(!el || !me || !isSuper()){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } return; }
-  const menus = mode === 'menus';
+  const menus = mode === 'menus', users = mode === 'users';
   const args = { p_staff_id: me.id, p_pin: me.pin };
-  if(!menus) args.p_window_sec = 172800;
-  const r = await softRpc(menus ? 'ack_super_menu' : 'ack_super_presence', args);
+  if(!menus && !users) args.p_window_sec = 172800;
+  const r = await softRpc(menus ? 'ack_super_menu' : users ? 'ack_super_users' : 'ack_super_presence', args);
   const el2 = $('prBody'); if(!el2 || mode !== PR.mode) return;
-  const title = menus ? 'Menu use' : 'Last 48 hours';
+  const title = menus ? 'Menu use' : users ? 'Days open' : 'Last 48 hours';
   if(r.error || !r.data || !r.data.ok){ el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'; return; }
   if(menus){ el2.innerHTML = prSwitch() + prMenusHTML(r.data); return; }
+  if(users){ el2.innerHTML = prSwitch() + prUsersHTML(r.data); return; }
   const ppl = r.data.people || [], n = ppl.length;
   const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
   el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
     (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + (prDur(x.session_sec) ? '<span class="prdu">' + esc(prDur(x.session_sec)) + '</span>' : '') + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') + '<div class="mnfoot">Time = latest session. A break of more than 10 minutes starts a new one.</div>' : '<div class="prnone">Nobody</div>');
 }
-function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'menus' ? 60000 : 30000); }
+function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'people' ? 30000 : 60000); }
 function prMode(m){
   if(PR.mode === m || !isSuper()) return;
   PR.mode = m; prTick();
-  const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === 'menus' ? 'Menu use' : 'Last 48 hours') + '</h2></div><div class="prnone">...</div>';
+  const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === 'menus' ? 'Menu use' : m === 'users' ? 'Days open' : 'Last 48 hours') + '</h2></div><div class="prnone">...</div>';
   prLoad();
 }
 function prPanel(){
