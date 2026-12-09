@@ -352,6 +352,22 @@ th.sortable{cursor:pointer;user-select:none} th.sortable:hover{color:var(--sec-l
 @media(max-width:760px){.rkrow{grid-template-columns:38px 70px 1fr}.rkrow .bar{grid-column:1/-1}.rkv,.rkv2{grid-column:1/-1}}
 .dlreset{display:inline-block;background:none;border:0;box-shadow:none;padding:6px 0 0;margin:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--sec-lt);text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:0;width:auto}
 .dlreset:hover{opacity:.8}
+
+/* Draft / Published labels (embossed edge), drafts list, edit history */
+.lb{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:3px 10px 4px;border-radius:7px;vertical-align:middle;line-height:1.2;white-space:nowrap}
+.lb.draft{background:linear-gradient(180deg,#f6dd93 0,#dfb449 52%,#bf9026 100%);color:#4a3407;border:1px solid #a67c1a;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,60,0,.22),0 1px 2px rgba(60,40,0,.3)}
+.lb.pub{background:linear-gradient(180deg,#4478b4 0,#25528b 52%,#173c68 100%);color:#eef5fc;border:1px solid #0f2c4f;text-shadow:0 1px 0 rgba(0,0,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.28),0 1px 2px rgba(10,30,60,.4)}
+.dmiss{display:inline-block;margin-top:6px;background:#f6ebc8;color:#7a5a12;border:1px solid #e3cf90;border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:600}
+:where(:root[data-theme=dark]) .dmiss{background:#3a2f17;color:#e6c27a;border-color:#5a4824}
+:where(:root:not([data-theme=light])) .dmiss{background:#3a2f17;color:#e6c27a;border-color:#5a4824}
+.drow .dttl{font-weight:700;margin:6px 0 0}
+.drow .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hrow .hmeta{font-size:12.5px;color:var(--grey-soft);margin-top:3px}
+.hrow .hflag{color:#a3392f;font-weight:700}
+.hrow .hval{margin-top:5px;word-break:break-word}
+.hrow .hold{text-decoration:line-through;opacity:.7}
+.hlist{max-height:55vh;overflow:auto}
+.toast.warn{background:linear-gradient(135deg,#8a6420,#b98a22)}
 .appfoot{max-width:1100px;margin:6px auto 28px;text-align:center;font-size:11.5px;color:#5f6e84;padding:0 16px}
 @media print{.appfoot{display:none}}
 .pv{position:fixed;inset:0;z-index:320;background:#d9e1ea;display:flex;flex-direction:column}
@@ -2233,7 +2249,7 @@ let result = null;
 let admin = null, comp = null, superData = null;
 function isCT(){ return !!(me && me.roles && (me.roles.ct || me.roles.super || me.roles.manager)); }
 function isSuper(){ return !!(me && me.roles && me.roles.super); }
-let aud = { add: { mode: 'all', ids: {}, q: '' }, ed: { mode: 'all', ids: {}, q: '' } };   // who must acknowledge (Add / Edit bulletin)
+let aud = { add: { mode: 'all', ids: {}, q: '', set: false }, ed: { mode: 'all', ids: {}, q: '', set: true } };   // who must acknowledge (Add / Edit bulletin)
 let lastNewB = null, pdfBusy = false;
 let fltYears = null;                      // null = not chosen yet (latest year); [] = all years; otherwise the chosen years
 let stSort = { k: 'division', dir: 1 };   // staff list sorting
@@ -2422,7 +2438,7 @@ function dueText(deadline, today, L){
 function appBase(){ return location.href.split('?')[0].split('#')[0]; }
 function toast(msg, kind){
   const d = document.createElement('div'); d.className = 'toast ' + (kind || ''); d.textContent = msg;
-  $('toasts').appendChild(d); setTimeout(function(){ d.remove(); }, 3500);
+  $('toasts').appendChild(d); setTimeout(function(){ d.remove(); }, kind === 'warn' ? 7000 : 3500);
 }
 function setStatus(s){ const c = $('conn'); if(!c) return; c.className = s === 'connected' ? 'ok' : (s === 'error' ? 'err' : ''); const st = $('stat'); if(st) st.className = c.className; c.textContent = s === 'connected' ? 'ONLINE' : (s === 'error' ? 'Offline' : '...'); }
 function spinner(){ return skeletonHTML(); }
@@ -3317,7 +3333,9 @@ function adminOk(r){
     if(e === 'locked'){ meSignOut(); toast('This PIN is locked. Please contact CT.', 'error'); }
     else if(e === 'wrong_pin' || e === 'no_pin' || e === 'not_found'){ meSignOut(); toast('Please sign in again', 'error'); }
     else toast(({ missing_fields: 'Please fill in all required fields', forbidden: 'You do not have access for this action', last_super: 'There must always be at least one super admin',
-      bad_time: 'The time cannot be in the future', before_issue: 'The time cannot be earlier than when the bulletin was issued' })[e] || ('Could not save (' + e + ')'), 'error');
+      bad_time: 'The time cannot be in the future', before_issue: 'The time cannot be earlier than when the bulletin was issued',
+      missing_title: 'A title is needed to save a draft', incomplete: 'The draft is not complete yet', empty_audience: 'The chosen people are no longer active. Choose the audience again',
+      bad_bulletin: 'The bulletin to revise was not found', cannot_clear_url: 'The link cannot be removed once a bulletin is published' })[e] || ('Could not save (' + e + ')'), 'error');
     return false;
   }
   return true;
@@ -4060,7 +4078,7 @@ function lsSet(id, k, v){ lsGet(id)[k] = v; const e = $(id + '_body'); if(e && L
 /* ---------- Audience picker (who must acknowledge) ---------- */
 function audPeople(){ return admin.staff.filter(function(x){ return x.active && !isGoDiv(x.division); }).sort(function(a, b){ return cmpDiv(a.division, b.division) || a.name.localeCompare(b.name); }); }
 function audCount(k){ const a = aud[k]; return a.mode === 'all' ? audPeople().length : Object.keys(a.ids).length; }
-function audInit(k, ids){ aud[k] = { mode: ids && ids.length ? 'custom' : 'all', ids: {}, q: '' }; (ids || []).forEach(function(i){ aud[k].ids[i] = true; }); }
+function audInit(k, ids, set){ aud[k] = { mode: ids && ids.length ? 'custom' : 'all', ids: {}, q: '', set: set !== false }; (ids || []).forEach(function(i){ aud[k].ids[i] = true; }); }
 function audPickerHTML(k){
   const L = audPeople();
   return '<div class="aud"><div class="row" style="gap:8px;margin-bottom:8px"><b class="grow">Who must acknowledge?</b><span id="audCnt_' + k + '"></span></div>' +
@@ -4088,15 +4106,15 @@ function audBodyHTML(k){
 function audRefresh(k){
   const b = $('audBody_' + k), c = $('audCnt_' + k); if(b) b.innerHTML = audBodyHTML(k);
   if(c){ const n = audCount(k), tot = audPeople().length;
-    c.innerHTML = aud[k].mode === 'all' ? '<span class="chip green">Everyone (' + tot + ')</span>' : (n ? '<span class="chip blue">' + n + ' of ' + tot + ' selected</span>' : '<span class="chip red">No one selected</span>'); }
+    c.innerHTML = aud[k].set === false ? '<span class="chip amber">Not chosen yet</span>' : aud[k].mode === 'all' ? '<span class="chip green">Everyone (' + tot + ')</span>' : (n ? '<span class="chip blue">' + n + ' of ' + tot + ' selected</span>' : '<span class="chip red">No one selected</span>'); }
 }
 function audMaterialize(k){ const a = aud[k]; if(a.mode === 'all'){ a.mode = 'custom'; a.ids = {}; audPeople().forEach(function(x){ a.ids[x.id] = true; }); } }
-function audAll(k){ aud[k].mode = 'all'; aud[k].ids = {}; audRefresh(k); }
-function audClear(k){ aud[k].mode = 'custom'; aud[k].ids = {}; audRefresh(k); }
+function audAll(k){ aud[k].mode = 'all'; aud[k].ids = {}; aud[k].set = true; audRefresh(k); }
+function audClear(k){ aud[k].mode = 'custom'; aud[k].ids = {}; aud[k].set = true; audRefresh(k); }
 function audSearch(k, v){ aud[k].q = v || ''; audRefresh(k); }
-function audTog(k, id, on){ audMaterialize(k); if(on) aud[k].ids[id] = true; else delete aud[k].ids[id]; audRefresh(k); }
+function audTog(k, id, on){ audMaterialize(k); aud[k].set = true; if(on) aud[k].ids[id] = true; else delete aud[k].ids[id]; audRefresh(k); }
 function audDiv(k, d){
-  audMaterialize(k); const m = audPeople().filter(function(x){ return x.division === d; }), full = m.every(function(x){ return aud[k].ids[x.id]; });
+  audMaterialize(k); aud[k].set = true; const m = audPeople().filter(function(x){ return x.division === d; }), full = m.every(function(x){ return aud[k].ids[x.id]; });
   m.forEach(function(x){ if(full) delete aud[k].ids[x.id]; else aud[k].ids[x.id] = true; }); audRefresh(k);
 }
 /* people to send: [] = everyone */
@@ -4106,16 +4124,19 @@ function audSummary(b){ const t = b.target_ids || []; if(!t.length) return '<spa
 
 /* ---------- Bulletins ---------- */
 function adBulletinsHTML(){
-  const c = comp;
-  let h = '<div class="card"><h2>Add a bulletin</h2><div class="cols"><div><label class="lbl" style="margin-top:0">Number</label><input id="bNum" type="text" placeholder="e.g. OPS Bulletin 05/2026"></div>' +
-    '<div><label class="lbl" style="margin-top:0">Deadline (default: ' + defDays + ' days)</label><input id="bDate" type="date" value="' + addDaysStr(bkkToday(), defDays) + '">' + dlResetHTML('bDate') + '</div></div>' +
-    '<label class="lbl">Title</label><input id="bTitle" type="text"><label class="lbl">SharePoint link (https://...)</label><input id="bUrl" type="url">' +
-    revFields('b', null, null, true) +
+  const c = comp, de = draftEdit, pre = formPre;
+  let h = '<div class="card"><h2>' + (de ? 'Edit draft ' : 'Add a bulletin ') + (de ? '<span class="lb draft">Draft</span>' : '') + '</h2>' +
+    (de ? '<p class="muted" style="margin-top:0">Only the title is needed to save a draft. Publishing needs the number, title, link, audience and deadline.</p>' : '') +
+    '<div class="cols"><div><label class="lbl" style="margin-top:0">Number</label><input id="bNum" type="text" placeholder="e.g. OPS Bulletin 05/2026" value="' + esc(de ? (de.number || '') : '') + '"></div>' +
+    '<div><label class="lbl" style="margin-top:0">Deadline (default: ' + defDays + ' days)</label><input id="bDate" type="date" value="' + esc(de ? (de.deadline || '') : addDaysStr(bkkToday(), defDays)) + '">' + dlResetHTML('bDate') + '</div></div>' +
+    '<label class="lbl">Title</label><input id="bTitle" type="text" value="' + esc(de ? de.title : (pre ? pre.title : '')) + '"><label class="lbl">SharePoint link (https://...)</label><input id="bUrl" type="url" value="' + esc(de ? (de.url || '') : (pre ? pre.url : '')) + '">' +
+    revFields('b', null, de ? (de.supersedes || null) : (pre ? pre.rev : null), de ? de.reack : true) +
     '<div style="margin-top:14px">' + audPickerHTML('add') + '</div>' +
-    '<p><button class="btn" onclick="adAddBulletin()">' + ico('plus', 16) + 'Add bulletin</button></p>';
+    '<p class="row" style="gap:10px;flex-wrap:wrap"><button class="btn ghost" onclick="adSaveDraft()">' + ico('file', 16) + 'Save draft</button><button class="btn" onclick="adPublishForm()">' + ico('plus', 16) + 'Publish</button>' +
+    ((de || pre) ? '<button class="btn ghost" onclick="adDraftCancel()">' + (de ? 'Cancel editing' : 'Clear') + '</button>' : '') + '</p>';
   if(lastNewB){
     const link = appBase() + '?b=' + lastNewB;
-    h += '<div class="msg ok">Bulletin added. Link for staff:<br><span class="mono" style="word-break:break-all">' + esc(link) + '</span><br><button class="btn ghost sm" style="margin-top:8px" onclick="copyText(\'' + link.replace(/'/g, '') + '\',\'Link copied\')">' + ico('copy', 14) + 'Copy link</button> <button class="btn ghost sm" style="margin-top:8px" onclick="adQuiz(' + lastNewB + ')">' + ico('help', 14) + 'Add understanding check</button> <button class="btn ghost sm" style="margin-top:8px" onclick="adQR(' + lastNewB + ')">' + ico('qr', 14) + 'QR code</button></div>';
+    h += '<div class="msg ok">Bulletin published. Link for staff:<br><span class="mono" style="word-break:break-all">' + esc(link) + '</span><br><button class="btn ghost sm" style="margin-top:8px" onclick="copyText(\'' + link.replace(/'/g, '') + '\',\'Link copied\')">' + ico('copy', 14) + 'Copy link</button> <button class="btn ghost sm" style="margin-top:8px" onclick="adQuiz(' + lastNewB + ')">' + ico('help', 14) + 'Add understanding check</button> <button class="btn ghost sm" style="margin-top:8px" onclick="adQR(' + lastNewB + ')">' + ico('qr', 14) + 'QR code</button></div>';
   }
   LR.abl = function(){
     const st = lsGet('abl', 'newest'), q = (st.q || '').toLowerCase();
@@ -4132,39 +4153,195 @@ function adBulletinsHTML(){
     if(!L.length) o += '<tr><td colspan="8" class="muted">' + ((c.bullets.length + (c.supList || []).length) ? 'No bulletins match this filter.' : 'No bulletins yet.') + '</td></tr>';
     L.forEach(function(b){
       o += '<tr><td>' + bno(b, true) + '</td><td>' + esc(b.title) + bulletinChips(b) + '</td><td>' + esc(fmtShort(b.created_at, 'en')) + '</td><td>' + esc(fmtShort(b.deadline, 'en')) + '</td><td>' + audSummary(b) + '</td><td>' + (b.status === 'superseded' ? '-' : b.acked + ' / ' + b.required) + '</td><td>' + chip(b.status) + '</td>' +
-      '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adEditBulletin(' + b.id + ')">Edit</button> ' + rmMenu([['Copy link', 'copyBulletinLink(' + b.id + ')'], ['Quiz', 'adQuiz(' + b.id + ')'], ['QR', 'adQR(' + b.id + ')']].concat(isSuper() ? [['Delete', 'adDeleteBulletin(' + b.id + ')', 'del']] : [])) + '</td></tr>';
+      '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adEditBulletin(' + b.id + ')">Edit</button> ' + rmMenu([['Copy link', 'copyBulletinLink(' + b.id + ')'], ['History', 'adHistory(' + b.id + ')'], ['Quiz', 'adQuiz(' + b.id + ')'], ['QR', 'adQR(' + b.id + ')']].concat(isSuper() ? [['Delete', 'adDeleteBulletin(' + b.id + ')', 'del']] : [])) + '</td></tr>';
     });
     return o + '</tbody></table></div>';
   };
-  h += '</div><div class="card">' + ch('file', 'All bulletins') + lsBar('abl', { ph: 'Search number or title', def: 'newest', sortLabel: 'Sort: ',
+  h += '</div>' + draftsCardHTML() + '<div class="card">' + ch('file', 'All bulletins', '<button class="btn ghost sm" onclick="adHistory(null)">History</button>') + lsBar('abl', { ph: 'Search number or title', def: 'newest', sortLabel: 'Sort: ',
       sorts: [['newest', 'Newest'], ['oldest', 'Oldest'], ['deadline', 'Deadline'], ['progress', 'Least acknowledged']],
       filters: [{ key: 'status', label: 'All statuses', options: [['overdue', 'Overdue'], ['progress', 'In progress'], ['done', 'Done'], ['superseded', 'Superseded']] },
                 { key: 'year', label: 'All years', options: yearsOf(c.bullets.concat(c.supList || [])).map(function(y){ return [y, y]; }) }] }) +
     '<div id="abl_body">' + LR.abl() + '</div></div>';
-  setTimeout(function(){ audRefresh('add'); }, 0);
+  setTimeout(function(){ audRefresh('add'); adLoadDrafts(); }, 0);
   return h;
 }
 function copyBulletinLink(id){ copyText(appBase() + '?b=' + id, 'Link copied'); }
-async function adAddBulletin(){
-  const n = val('bNum'), ti = val('bTitle'), u = val('bUrl'), d = val('bDate');
-  if(!n || !ti || !d){ toast('Number, title and deadline are required', 'error'); return; }
-  if(u && !/^https:\/\//i.test(u)){ toast('The link must start with https://', 'error'); return; }
-  const rev = val('bRev') ? Number(val('bRev')) : null, reack = val('bReack') !== '0';
-  let ids = audIds('add');
-  if(rev && !reack){
-    ids = pendingOf(rev);
-    if(!ids.length){ toast('Everyone has already acknowledged the old bulletin. Choose "Everyone, again" or clear the revision.', 'error'); return; }
-  } else if(!audValid('add')) return;
-  const r = await rpc('ack_admin_add_bulletin', { p_staff_id: me.id, p_pin: me.pin, p_number: n, p_title: ti, p_url: u || null, p_deadline: d, p_staff_ids: ids });
-  if(!adminOk(r)) return;
-  if(rev){
-    const r2 = await rpc('ack_admin_set_bulletin_options', { p_staff_id: me.id, p_pin: me.pin, p_id: r.data.id, p_supersedes: rev, p_reack: reack });
-    if(!adminOk(r2)) return;
-  }
-  toast('Bulletin added', 'success');
-  lastNewB = r.data.id; audInit('add', []);
-  await reloadAll();
+/* ---------- Drafts (v1.10): save with only a title, publish when complete ---------- */
+let draftEdit = null, formPre = null;
+const BD = { list: [] };
+const DR_NAMES = { number: 'number', link: 'link', audience: 'audience', deadline: 'deadline' };
+function drMissText(m){ return (m || []).map(function(x){ return DR_NAMES[x] || x; }).join(', '); }
+function draftsCardHTML(){
+  if(!BD.list.length) return '<div id="draftsCard"></div>';
+  let h = '<div class="card" id="draftsCard">' + ch('file', 'Drafts (' + BD.list.length + ')');
+  h += '<p class="muted" style="margin-top:0">Only CT admins see drafts. They are not counted anywhere until published.</p>';
+  BD.list.forEach(function(d){
+    const who = (admin && admin.staff || []).find(function(x){ return x.id === d.updated_by; });
+    h += '<div class="bitem drow"><span class="lb draft">Draft</span> ' + (d.number ? '<span class="mono">' + esc(d.number) + '</span>' : '<span class="muted">No number yet</span>') +
+      '<div class="dttl">' + esc(d.title) + '</div>' +
+      (d.missing && d.missing.length ? '<div class="dmiss">Missing: ' + esc(drMissText(d.missing)) + '</div>' : '') +
+      '<div class="muted" style="margin-top:6px">Saved ' + esc(fmtDT(d.updated_at, 'en')) + (who ? ' by ' + esc(who.name) : '') + '</div>' +
+      '<div class="dact"><button class="btn sm c-blue" onclick="adDraftEdit(' + d.id + ')">Edit</button><button class="btn sm" onclick="adDraftPublish(' + d.id + ')">Publish</button><button class="btn sm c-red" onclick="adDraftDelete(' + d.id + ')">Delete</button></div></div>';
+  });
+  return h + '</div>';
 }
+async function adLoadDrafts(){
+  if(!isCT() || !me) return;
+  const r = await rpc('ack_admin_list_drafts', { p_staff_id: me.id, p_pin: me.pin });
+  if(r.error || !r.data || !r.data.ok) return;          // SQL 28 not installed yet: no drafts card
+  BD.list = r.data.drafts || [];
+  const e = $('draftsCard'); if(e) e.outerHTML = draftsCardHTML();
+}
+function formValues(){
+  return { n: val('bNum'), ti: val('bTitle'), u: val('bUrl'), d: val('bDate'), rev: val('bRev') ? Number(val('bRev')) : null, reack: val('bReack') !== '0' };
+}
+/* people the draft is addressed to: { ids, set }. A revision for people who have not yet acknowledged picks them now. */
+function formAudience(f){
+  if(f.rev && !f.reack){
+    const ids = pendingOf(f.rev);
+    if(!ids.length){ toast('Everyone has already acknowledged the old bulletin. Choose "Everyone, again" or clear the revision.', 'error'); return null; }
+    return { ids: ids, set: true };
+  }
+  if(aud.add.set === false) return { ids: [], set: false };
+  if(!audValid('add')) return null;
+  return { ids: audIds('add'), set: true };
+}
+async function saveDraftFromForm(f, a, silent){
+  const r = await rpc('ack_admin_save_draft', { p_staff_id: me.id, p_pin: me.pin, p_id: draftEdit ? draftEdit.id : null, p_number: f.n || null, p_title: f.ti, p_url: f.u || null, p_deadline: f.d || null,
+    p_staff_ids: a.ids, p_set_audience: a.set, p_supersedes: f.rev, p_reack: f.reack });
+  if(!adminOk(r)) return null;
+  return r.data;
+}
+async function adSaveDraft(){
+  const f = formValues();
+  if(!f.ti){ toast('A title is needed to save a draft', 'error'); return; }
+  if(f.u && !/^https:\/\//i.test(f.u)){ toast('The link must start with https://', 'error'); return; }
+  const a = formAudience(f); if(!a) return;
+  const d = await saveDraftFromForm(f, a); if(!d) return;
+  draftEdit = null; formPre = null; audInit('add', [], false);
+  if(d.missing && d.missing.length) toast('Draft saved. Still missing: ' + drMissText(d.missing) + '.', 'warn'); else toast('Draft saved. It is complete and ready to publish.', 'success');
+  await adLoadDrafts(); render();
+}
+function adDraftEdit(id){
+  const d = BD.list.find(function(x){ return x.id === id; }); if(!d) return;
+  draftEdit = d; formPre = null; audInit('add', d.staff_ids || [], !!d.audience_set);
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function adDraftCancel(){ draftEdit = null; formPre = null; audInit('add', [], false); render(); }
+async function adDraftDelete(id){
+  const d = BD.list.find(function(x){ return x.id === id; }); if(!d) return;
+  const ok = await confirmDialog('Delete this draft?', '<b>' + esc(d.title) + '</b><br>The draft is removed for good. Published bulletins are not affected.', 'Delete draft', 'Cancel', true);
+  if(!ok) return;
+  const r = await rpc('ack_admin_delete_draft', { p_staff_id: me.id, p_pin: me.pin, p_id: id });
+  if(!adminOk(r)) return;
+  if(draftEdit && draftEdit.id === id){ draftEdit = null; audInit('add', [], false); }
+  toast('Draft deleted'); await adLoadDrafts(); render();
+}
+/* how many people a draft or form will reach, for the confirmation */
+function peopleFor(ids){
+  const all = audPeople();
+  if(!ids || !ids.length) return all.length;
+  return all.filter(function(x){ return ids.indexOf(x.id) >= 0; }).length;
+}
+function publishConfirm(number, title, n, deadline){
+  return confirmDialog('Publish this bulletin?',
+    '<span class="lb pub">Published</span> <b>' + esc(number) + '</b><br>' + esc(title) + '<br><br>Publish to <b>' + n + ' people</b>, deadline <b>' + esc(fmtShort(deadline, 'en')) + '</b>.<br><b>This can\'t be undone.</b> After publishing you can still fix typos and the link, or extend the deadline, and every edit is logged.',
+    'Publish', 'Cancel', false);
+}
+async function runPublish(draftId, f, a){
+  const r = await rpc('ack_admin_publish_draft', { p_staff_id: me.id, p_pin: me.pin, p_id: draftId });
+  if(r.data && r.data.error === 'incomplete'){ toast('Cannot publish yet. Missing: ' + drMissText(r.data.missing) + '.', 'error'); await adLoadDrafts(); render(); return; }
+  if(!adminOk(r)) { await adLoadDrafts(); render(); return; }
+  lastNewB = r.data.id; draftEdit = null; formPre = null; audInit('add', [], false);
+  toast('Bulletin published', 'success');
+  await adLoadDrafts(); await reloadAll();
+}
+async function adDraftPublish(id){
+  const d = BD.list.find(function(x){ return x.id === id; }); if(!d) return;
+  if(d.missing && d.missing.length){ toast('Cannot publish yet. Missing: ' + drMissText(d.missing) + '.', 'error'); return; }
+  const ok = await publishConfirm(d.number, d.title, peopleFor(d.staff_ids), d.deadline);
+  if(!ok) return;
+  await runPublish(id);
+}
+/* Publish straight from the form: saves the draft first, then publishes it. If anything is missing it stays as a draft. */
+async function adPublishForm(){
+  const f = formValues(), miss = [];
+  if(!f.ti){ toast('A title is needed first', 'error'); return; }
+  if(!f.n) miss.push('number'); if(!f.u) miss.push('link'); if(!f.d) miss.push('deadline');
+  if(f.u && !/^https:\/\//i.test(f.u)){ toast('The link must start with https://', 'error'); return; }
+  const a = formAudience(f); if(!a) return;
+  if(miss.length){ toast('Cannot publish yet. Missing: ' + miss.join(', ') + '. Use Save draft to keep it for later.', 'error'); return; }
+  if(!a.set){ a.set = true; a.ids = []; }                 // nothing chosen: everyone, and the confirmation below names the number
+  const ok = await publishConfirm(f.n, f.ti, peopleFor(a.ids), f.d);
+  if(!ok) return;
+  const d = await saveDraftFromForm(f, a); if(!d) return;
+  await runPublish(d.id);
+}
+
+/* ---------- Edit history of published bulletins ---------- */
+const HIS = { id: null, rows: [] };
+function hisFmt(field, v){ if(v == null || v === '') return '<span class="muted">(empty)</span>'; return esc(field === 'deadline' ? fmtShort(v, 'en') : v); }
+function hisRowHTML(h){
+  let tag, line;
+  if(h.kind === 'published'){ tag = '<span class="lb pub">Published</span>'; line = 'Published to ' + esc(String(h.new_value || '').replace(/deadline (\d{4}-\d{2}-\d{2})/, function(m, d){ return 'deadline ' + fmtShort(d, 'en'); })); }
+  else {
+    tag = h.kind === 'extended' ? '<span class="chip amber">Deadline extended</span>' : h.kind === 'shortened' ? '<span class="chip red">Deadline shortened</span>' : h.kind === 'audience' ? '<span class="chip amber">Audience changed</span>' : '<span class="chip blue">Edited</span>';
+    line = '<b>' + esc(({ number: 'Number', title: 'Title', link: 'Link', deadline: 'Deadline', audience: 'Audience' })[h.field] || h.field || '') + ':</b> <span class="hold">' + hisFmt(h.field, h.old_value) + '</span> &rarr; ' + hisFmt(h.field, h.new_value);
+  }
+  return '<div class="bitem hrow" data-hid="' + h.id + '">' + tag + (h.flagged ? ' <span class="hflag" aria-label="Flagged">&#9873;</span>' : '') + ' <span class="mono" style="margin-left:6px">' + esc(h.bulletin_no || '') + '</span>' +
+    '<div class="hval">' + line + '</div><div class="hmeta">' + esc(fmtDT(h.at, 'en')) + (h.actor ? ' &middot; ' + esc(h.actor) : '') + '</div></div>';
+}
+async function adHistory(id){
+  HIS.id = id == null ? null : id;
+  const b = id == null ? null : adBulletinById(id);
+  openModal('<h2>Edit history' + (b ? ' &middot; ' + esc(b.number) : '') + '</h2>' + spinner());
+  const r = await rpc('ack_admin_bulletin_history', { p_staff_id: me.id, p_pin: me.pin, p_id: HIS.id });
+  if(r.error || !r.data || !r.data.ok){ closeModal(); toast(r.error ? t('unavailable') : 'History is not available yet', 'error'); return; }
+  HIS.rows = r.data.history || [];
+  openModal('<h2>Edit history' + (b ? ' &middot; ' + esc(b.number) : '') + '</h2><p class="muted" style="margin-top:0">Every change made after a bulletin was published. Flagged entries (&#9873;) are deadline and audience changes.</p>' +
+    '<div class="hlist" id="hisList">' + (HIS.rows.length ? HIS.rows.map(hisRowHTML).join('') : '<p class="muted">No changes recorded yet.</p>') + '</div>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">Close</button></div>');
+  hisBind();
+}
+/* Super Admin only: press and hold an entry (or right-click) to correct or remove it. Nothing on screen says so. */
+let hisLp = null;
+function hisBind(){
+  if(!isSuper()) return;
+  const el = $('hisList'); if(!el) return;
+  const open = function(e){ const row = e.target.closest && e.target.closest('.hrow'); if(row) hisRowMenu(Number(row.dataset.hid)); };
+  el.addEventListener('pointerdown', function(e){ const row = e.target.closest && e.target.closest('.hrow'); if(!row) return; hisLpStop(); hisLp = { x: e.clientX, y: e.clientY, id: setTimeout(function(){ hisLp = null; hisRowMenu(Number(row.dataset.hid)); }, 650) }; });
+  el.addEventListener('pointermove', function(e){ if(hisLp && (Math.abs(e.clientX - hisLp.x) > 10 || Math.abs(e.clientY - hisLp.y) > 10)) hisLpStop(); });
+  el.addEventListener('pointerup', hisLpStop); el.addEventListener('pointercancel', hisLpStop); el.addEventListener('pointerleave', hisLpStop);
+  el.addEventListener('contextmenu', function(e){ e.preventDefault(); open(e); });
+}
+function hisLpStop(){ if(hisLp){ clearTimeout(hisLp.id); hisLp = null; } }
+function hisRowMenu(hid){
+  if(!isSuper()) return;
+  const h = HIS.rows.find(function(x){ return x.id === hid; }); if(!h) return;
+  openModal('<h2>History entry</h2>' + hisRowHTML(h).replace(' hrow"', ' hrow" style="border-top:0"') +
+    '<div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn ghost" onclick="adHistory(HIS.id)">Back</button><button class="btn c-red" onclick="hisDelete(' + hid + ')">Delete</button><button class="btn" onclick="hisEdit(' + hid + ')">Edit</button></div>');
+}
+function hisEdit(hid){
+  const h = HIS.rows.find(function(x){ return x.id === hid; }); if(!h) return;
+  openModal('<h2>Edit entry</h2><label class="lbl" style="margin-top:0">Old value</label><input id="hOld" type="text" value="' + esc(h.old_value || '') + '"><label class="lbl">New value</label><input id="hNew" type="text" value="' + esc(h.new_value || '') + '">' +
+    '<label class="lbl">Type</label><select id="hKind">' + ['published', 'edit', 'extended', 'shortened', 'audience'].map(function(k){ return '<option value="' + k + '"' + (h.kind === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select>' +
+    '<label class="lbl">Flagged</label><select id="hFlag"><option value="1"' + (h.flagged ? ' selected' : '') + '>Yes</option><option value="0"' + (h.flagged ? '' : ' selected') + '>No</option></select>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" onclick="hisRowMenu(' + hid + ')">Cancel</button><button class="btn" onclick="hisSave(' + hid + ')">Save</button></div>');
+}
+async function hisSave(hid){
+  const patch = { old_value: val('hOld') || null, new_value: val('hNew') || null, kind: val('hKind'), flagged: val('hFlag') === '1' };
+  const r = await rpc('ack_super_hist_edit', { p_staff_id: me.id, p_pin: me.pin, p_hist: hid, p_patch: patch });
+  if(!adminOk(r)) return;
+  toast('Saved', 'success'); await adHistory(HIS.id);
+}
+async function hisDelete(hid){
+  const ok = await confirmDialog('Delete this entry?', 'The entry is removed from the history for good.', 'Delete', 'Cancel', true);
+  if(!ok){ hisRowMenu(hid); return; }
+  const r = await rpc('ack_super_hist_delete', { p_staff_id: me.id, p_pin: me.pin, p_hist: hid });
+  if(!adminOk(r)) return;
+  toast('Deleted'); await adHistory(HIS.id);
+}
+
 /* Reset a deadline date field to the standard deadline (today + the standard number of days). */
 function dlResetHTML(inputId){
   return '<button type="button" class="dlreset" onclick="dlReset(\'' + inputId + '\')">' + esc('Reset to standard deadline (' + defDays + ' days)') + '</button>';
@@ -4191,12 +4368,42 @@ async function adSaveBulletin(id){
   if(!n || !ti || !d){ toast('Number, title and deadline are required', 'error'); return; }
   if(u && !/^https:\/\//i.test(u)){ toast('The link must start with https://', 'error'); return; }
   if(!audValid('ed')) return;
+  const b0 = comp.bullets.concat(comp.supList || []).find(function(x){ return x.id === id; });
+  const snap = { n: n, ti: ti, u: u, d: d, rev: val('eRev'), reack: val('eReack'), aud: aud.ed };
+  if(b0 && b0.url && !u){ toast('The link cannot be removed once a bulletin is published', 'error'); return; }
+  if(b0 && d < b0.deadline){
+    const okS = await confirmDialog('Shorten the deadline?', 'The deadline moves from <b>' + esc(fmtShort(b0.deadline, 'en')) + '</b> to <b>' + esc(fmtShort(d, 'en')) + '</b>. People who are close to the old date get less time.<br><br>This change is recorded in the edit history and flagged.', 'Shorten deadline', 'Cancel', false);
+    if(!okS){ restoreEdit(id, snap); return; }
+  }
+  if(b0 && b0.url && u && u !== b0.url){
+    const ch3 = await linkChangeChoice(b0, ti, u);
+    if(ch3 === 'cancel'){ restoreEdit(id, snap); return; }
+    if(ch3 === 'revise'){ closeModal(); formPre = { rev: id, title: ti, url: u }; draftEdit = null; audInit('add', [], false); toast('Fill in the new number and publish it as a revision', 'warn'); setAd('bulletins'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  }
   const r = await rpc('ack_admin_update_bulletin', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_number: n, p_title: ti, p_url: u || null, p_deadline: d, p_staff_ids: audIds('ed'), p_set_audience: true });
   if(!adminOk(r)) return;
   const rv = val('eRev') ? Number(val('eRev')) : null;
   const r3 = await rpc('ack_admin_set_bulletin_options', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_supersedes: rv, p_reack: val('eReack') !== '0' });
   if(!adminOk(r3)) return;
   closeModal(); toast('Saved', 'success'); await reloadAll();
+}
+/* After a Cancel on a warning, put the edit window back with what the person had typed. */
+function restoreEdit(id, sn){
+  adEditBulletin(id); aud.ed = sn.aud;
+  const set = function(k, v){ const e = $(k); if(e) e.value = v; };
+  set('eNum', sn.n); set('eTitle', sn.ti); set('eUrl', sn.u); set('eDate', sn.d); set('eRev', sn.rev); revToggle('e'); set('eReack', sn.reack);
+}
+/* A new link may mean the document itself changed. Warn, and offer a revision (the existing "Revises an earlier bulletin" option). It never forces one. */
+function linkChangeChoice(b, newTitle, newUrl){
+  return new Promise(function(resolve){
+    openModal('<h2>The link changed</h2><p>If this only fixes the address of the same document, save it as an edit. If the document itself changed, people who already acknowledged read the old version. In that case issue a revision, so everyone sees the new one.</p>' +
+      '<p class="muted">Either way, the change is recorded in the edit history.</p>' +
+      '<div class="row" style="justify-content:flex-end;margin-top:18px;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="lcNo">Cancel</button><button class="btn c-blue" id="lcRev">Issue a revision</button><button class="btn" id="lcEdit">Save as an edit</button></div>',
+      function(){ closeModal(); resolve('cancel'); });
+    $('lcNo').onclick = function(){ closeModal(); resolve('cancel'); };
+    $('lcRev').onclick = function(){ resolve('revise'); };
+    $('lcEdit').onclick = function(){ resolve('edit'); };
+  });
 }
 async function adDeleteBulletin(id){
   if(!isSuper()) return;
@@ -6956,7 +7163,7 @@ function roLock(){
   roObs.observe(v, { childList: true, subtree: true });
 }
 (function(){
-  ['adAddBulletin', 'adEditBulletin', 'adSaveBulletin', 'adDeleteBulletin', 'adAddStaff', 'adEditStaff', 'adSaveStaff', 'adUnlock', 'adResetPin',
+  ['adSaveDraft', 'adPublishForm', 'adDraftPublish', 'adDraftDelete', 'adEditBulletin', 'adSaveBulletin', 'adDeleteBulletin', 'hisSave', 'hisDelete', 'adAddStaff', 'adEditStaff', 'adSaveStaff', 'adUnlock', 'adResetPin',
    'adSetExclude', 'adSetRole', 'adLeave', 'adLeaveAdd', 'adLeaveCancel', 'adQuiz', 'qeSave'].forEach(function(n){
     const f = window[n]; if(typeof f !== 'function') return;
     window[n] = function(){ if(isRO()){ toast(t('ro_view'), 'error'); return; } return f.apply(this, arguments); };
