@@ -7958,17 +7958,25 @@ function prMenusHTML(d){
   const total = rows.reduce(function(t, x){ return t + x.a; }, 0);
   const mx = Math.max(1, rows.reduce(function(m, x){ return Math.max(m, x.a, x.b); }, 0));
   const mon = d.month ? new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  const gname = {};
+  (typeof TERM_TOOLS !== 'undefined' && TERM_TOOLS ? TERM_TOOLS : []).forEach(function(t){ if(t && t.gate && (t.go || t.url)){ const c = String(t.gate || '').toUpperCase(); if(c && !gname[c]) gname[c] = t.name || ''; } });
+  Object.keys(gname).forEach(function(c){ if(!rows.some(function(x){ return x.k === 'g_' + c; })) rows.push({ k: 'g_' + c, a: 0, b: 0, i: rows.length }); });
+  const lbl = function(k){
+    if(k.indexOf('g_') === 0){ const c = k.slice(2); return c + (gname[c] ? ' \u00b7 ' + gname[c] : ''); }
+    return MN_NAME[k] || k;
+  };
   const grp = function(title, keep){
-    const g = rows.filter(function(x){ return keep(x.k); }).sort(function(p, q){ return q.a - p.a || q.b - p.b || p.i - q.i; });
+    const g = rows.filter(function(x){ return keep(x.k); }).sort(function(p, q){ return q.a - p.a || q.b - p.b || (p.k.indexOf('g_') === 0 ? (p.k < q.k ? -1 : p.k > q.k ? 1 : 0) : p.i - q.i); });
     return '<div class="mngrp">' + title + '</div>' + g.map(function(x){
-      return '<div class="mnrow"><div class="mnt"><b>' + esc(MN_NAME[x.k] || x.k) + '</b><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
+      return '<div class="mnrow"><div class="mnt"><b>' + esc(lbl(x.k)) + '</b><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
         '<div class="mnbar"><i style="width:' + Math.round(x.a / mx * 100) + '%"></i><u style="left:' + Math.min(99, Math.round(x.b / mx * 100)) + '%"></u></div></div>';
     }).join('');
   };
   return '<div class="prh"><h2>Menu use</h2><span>' + esc(mon) + ' &middot; ' + total + (total === 1 ? ' open' : ' opens') + '</span></div>' +
     '<div class="mncol"><span>Most used first</span><span>This mo.</span><span>Last mo.</span></div>' +
-    grp('Main menus', function(k){ return k.indexOf('ad_') !== 0; }) + grp('Settings (CT)', function(k){ return k.indexOf('ad_') === 0; }) +
-    '<div class="mnfoot">Bar = this month, tick = last month. Menus with no opens still show, at 0.</div>';
+    grp('Main menus', function(k){ return k.indexOf('ad_') !== 0 && k.indexOf('g_') !== 0; }) + grp('Settings (CT)', function(k){ return k.indexOf('ad_') === 0; }) +
+    grp('Gates', function(k){ return k.indexOf('g_') === 0; }) +
+    '<div class="mnfoot">Bar = this month, tick = last month. Menus and gates with no opens still show, at 0. Gates are counted by gate code.</div>';
 }
 async function prLoad(){
   const el = $('prBody'), mode = PR.mode;
@@ -8002,6 +8010,8 @@ function prPanel(){
 /* anonymous monthly count of menu opens: kept in memory, sent in one small batch (hidden, sign-out, or every 10 minutes) */
 const MN = { c: {}, busy: false };
 function mnKeyOf(attr){
+  const g = /^\s*termOpenTool\(\s*(\d+)\s*\)/.exec(attr || '');
+  if(g){ const t = (typeof TERM_TOOLS !== 'undefined' && TERM_TOOLS) ? TERM_TOOLS[+g[1]] : null; const c = t && t.gate ? String(t.gate).toUpperCase() : ''; return /^[A-D]([1-9]|1[0-9]|2[0-5])$/.test(c) ? 'g_' + c : null; }
   const m = /^\s*(setTab|setAd|setOv|qsGoT|pbGo)\(\s*'([a-z_]+)'(?:\s*,\s*'([a-z_]+)')?\s*\)/.exec(attr || ''); if(!m) return null;
   const f = m[1]; let k = null;
   if(f === 'setAd') k = 'ad_' + m[2];
