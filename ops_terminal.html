@@ -372,6 +372,17 @@ th.sortable{cursor:pointer;user-select:none} th.sortable:hover{color:var(--sec-l
 .bno{font-weight:700}
 .blink{display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--blue);opacity:.85}
 .blink:hover{opacity:1}
+/* v1.10: acknowledged rows - View bulletin + Save receipt buttons */
+.vbrow{display:flex;gap:8px;margin-top:10px}
+.vb{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border-radius:10px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vb svg{flex:none}
+.vbv{color:#1f5a9c;background:rgba(42,100,171,.12);border:.5px solid rgba(42,100,171,.4)}
+.vbt{color:#0f6e56;background:rgba(42,157,143,.14);border:.5px solid rgba(42,157,143,.5)}
+.vb:active{transform:scale(.98)}
+.vb:focus-visible{outline:2px solid rgba(42,100,171,.6);outline-offset:1px}
+:root[data-theme=dark] .vbv{color:#a9cdf5;background:rgba(111,168,232,.16);border-color:rgba(111,168,232,.45)}
+:root[data-theme=dark] .vbt{color:#9fe1cb;background:rgba(42,157,143,.2);border-color:rgba(42,157,143,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .vbv{color:#a9cdf5;background:rgba(111,168,232,.16);border-color:rgba(111,168,232,.45)}:root:not([data-theme=light]) .vbt{color:#9fe1cb;background:rgba(42,157,143,.2);border-color:rgba(42,157,143,.55)}}
 .sfbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .lscount{font-size:13px;margin:0 0 8px}
 .sfbar select{padding:7px 10px;font-size:13px;width:auto;max-width:210px}
@@ -2106,7 +2117,7 @@ en:{
   b_ov_eye:'', b_ov_title:'Overview', b_ov_desc:'',
   choose_bulletin:'Select a bulletin to acknowledge', no_bulletins:'No bulletins yet.', deadline:'Deadline', issued:'Issued',
   days_left:'{n} day(s) left', overdue_by:'Overdue by {n} day(s)', due_today:'Due today',
-  open_bulletin:'Open bulletin (SharePoint)', step_division:'Division', step_name:'Your name', step_pin:'Your PIN',
+  open_bulletin:'Open bulletin (SharePoint)', view_bulletin:'View bulletin', step_division:'Division', step_name:'Your name', step_pin:'Your PIN',
   select_division:'Select your division first', select_name:'Name',
   pin:'PIN', create_pin:'Create a 4-digit PIN for the OPS Terminal app', confirm_pin:'Confirm PIN',
   pin_mismatch:'PINs do not match', first_time_note:'First time here? Create a PIN for the OPS Terminal app and keep it to yourself.',
@@ -2136,7 +2147,7 @@ th:{
   b_ov_eye:'', b_ov_title:'ภาพรวม', b_ov_desc:'',
   choose_bulletin:'เลือก Bulletin ที่ต้องการรับทราบ', no_bulletins:'ยังไม่มี Bulletin', deadline:'กำหนดรับทราบ', issued:'ออกเมื่อ',
   days_left:'เหลืออีก {n} วัน', overdue_by:'เกินกำหนด {n} วัน', due_today:'ครบกำหนดวันนี้',
-  open_bulletin:'เปิด Bulletin (SharePoint)', step_division:'Division', step_name:'ชื่อของท่าน', step_pin:'รหัส PIN',
+  open_bulletin:'เปิด Bulletin (SharePoint)', view_bulletin:'ดู Bulletin', step_division:'Division', step_name:'ชื่อของท่าน', step_pin:'รหัส PIN',
   select_division:'กรุณาเลือก Division ก่อน', select_name:'ชื่อ',
   pin:'PIN', create_pin:'ตั้งรหัส PIN 4 หลักสำหรับใช้งาน OPS Terminal App', confirm_pin:'ยืนยันรหัส PIN',
   pin_mismatch:'รหัส PIN ไม่ตรงกัน', first_time_note:'ใช้งานครั้งแรก กรุณาตั้งรหัส PIN สำหรับ OPS Terminal App และไม่เปิดเผยแก่ผู้อื่น',
@@ -3065,10 +3076,11 @@ function mineItem(b, today){
     const canSel = !isDone && (!b.quiz_required || qp);
     const lateAck = isDone && bkkDate(b.acknowledged_at) > dl;
     const ackl = isDone ? '<div class="ackl ' + (lateAck ? 'late' : 'on') + '">' + ico(lateAck ? 'circlex' : 'circlecheck', 14) + '<span>' + esc(t(lateAck ? 'pf_ack_late' : 'pf_ack_on', { d: fmtShort(b.acknowledged_at) })) + '</span></div>' : '';
+    const vbs = isDone ? '<div class="vbrow">' + (b.url ? '<a class="vb vbv" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + ico('file', 20) + '<span>' + esc(t('view_bulletin')) + '</span></a>' : '') + '<button type="button" class="vb vbt" onclick="receiptFromList(' + Number(b.id) + ')">' + ico('download', 20) + '<span>' + esc(t('rc_save')) + '</span></button></div>' : '';
     return '<div class="bitem' + (isDone ? ' done' : '') + '"><div class="row">' + (batch.on && !isDone ? '<input type="checkbox" ' + (canSel ? '' : 'disabled ') + (batch.sel[b.id] ? 'checked ' : '') + 'onchange="batchPick(' + Number(b.id) + ',this.checked)">' : '') +
-      '<div class="grow">' + bno(b, true) + chips + '<br><b>' + esc(b.title) + '</b>' +
+      '<div class="grow">' + bno(b, !isDone) + chips + '<br><b>' + esc(b.title) + '</b>' +
       '<div class="muted">' + esc(isDone ? t('pf_due_on', { d: fmtShort(dl) }) + (dl !== b.deadline ? ' (' + t('pf_ext') + ')' : '') : dueLine(dl, today)) + '</div>' + (isDone ? ackl : ext) + '</div>' +
-      chip(st) + (isDone ? '<button class="btn ghost sm" onclick="receiptFromList(' + Number(b.id) + ')">' + esc(t('rc_save')) + '</button>' : (batch.on ? '' : '<button class="btn sm" onclick="openMine(' + Number(b.id) + ')">' + esc(t('tab_ack')) + '</button>')) + '</div></div>';
+      chip(st) + (isDone ? '' : (batch.on ? '' : '<button class="btn sm" onclick="openMine(' + Number(b.id) + ')">' + esc(t('tab_ack')) + '</button>')) + '</div>' + vbs + '</div>';
 }
 function batchBarHTML(){
   if(!(me && me.roles && me.roles.batch)) return '';
