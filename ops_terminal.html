@@ -2406,7 +2406,7 @@ async function sessRestore(){
   await loadExtra();
   await loadGates(); await loadCardColors();
   if(isCT()) await loadAdmin(true);
-  myFilter = 'pending'; deepApply(); sessSave(); render(); prBeat();
+  myFilter = 'pending'; deepApply(); sessSave(); render(); PR.bad = 0; prBeat();
 }
 let signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
 
@@ -3085,7 +3085,7 @@ async function siGo(){
   signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
   try { localStorage.setItem('ackStaff', String(sel.id)); } catch(e) {}
   sessStart = Date.now(); lastAct = Date.now(); SOUT = ''; sessSave();
-  myFilter = 'pending'; deepApply(); render(); prBeat();
+  myFilter = 'pending'; deepApply(); render(); PR.bad = 0; prBeat();
 }
 async function loadMine(){
   if(!me) return;
@@ -7935,10 +7935,10 @@ Object.assign(I.th, {
 
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
 /* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
-const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people' };
+const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people', bad: 0 };
 function prBeat(){
-  if(!me || document.visibilityState !== 'visible') return;
-  softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin });
+  if(!me || document.visibilityState !== 'visible' || Date.now() < PR.bad) return;
+  softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ if(r && r.data && r.data.ok === false) PR.bad = Date.now() + 900000; });
 }
 function prClose(){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } closeModal(); }
 function prAgo(n, iso){
@@ -8053,10 +8053,12 @@ function mnKeyOf(attr){
 function mnFlush(){
   if(!me || MN.busy) return;
   const c = MN.c, keys = Object.keys(c); if(!keys.length) return;
+  if(Date.now() < PR.bad){ MN.c = {}; return; }
   MN.c = {}; MN.busy = true;
   softRpc('ack_menu_add', { p_staff_id: me.id, p_pin: me.pin, p_counts: c }).then(function(r){
     MN.busy = false;
     if(r.error && !r.missing) keys.forEach(function(k){ MN.c[k] = (MN.c[k] || 0) + c[k]; });
+    else if(r.data && r.data.ok === false) PR.bad = Date.now() + 900000;
   });
 }
 function prInit(){
