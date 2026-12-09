@@ -376,6 +376,19 @@ th.sortable{cursor:pointer;user-select:none} th.sortable:hover{color:var(--sec-l
 .dmiss{display:inline-block;margin-top:6px;background:#f6ebc8;color:#7a5a12;border:1px solid #e3cf90;border-radius:9px;padding:4px 10px;font-size:12.5px;font-weight:600}
 :where(:root[data-theme=dark]) .dmiss{background:#3a2f17;color:#e6c27a;border-color:#5a4824}
 :where(:root:not([data-theme=light])) .dmiss{background:#3a2f17;color:#e6c27a;border-color:#5a4824}
+.dmiss.dupw{display:block;margin:12px 0 0;padding:8px 12px;font-size:13.5px;line-height:1.5;font-weight:400}
+.dmiss.dupw b{font-weight:700}
+.mncol{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:8px;font-size:11px;color:var(--grey-soft);padding:4px 0;text-align:right}
+.mncol span:first-child{text-align:left}
+.mngrp{font-size:11px;color:var(--grey-soft);padding:10px 0 2px}
+.mnrow{padding:7px 0;border-top:1px solid rgba(120,135,155,.22)}
+.mnt{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:8px;align-items:center;font-size:14px}
+.mnt b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mnn{text-align:right;font-weight:600}.mnp{text-align:right;color:var(--grey-soft);font-size:13px}
+.mnbar{height:5px;border-radius:3px;background:rgba(120,135,155,.2);margin-top:5px;position:relative}
+.mnbar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#5b8fb6}
+.mnbar u{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--grey-soft);opacity:.7;text-decoration:none}
+.mnfoot{font-size:12px;color:var(--grey-soft);padding:10px 0 4px;border-top:1px solid rgba(120,135,155,.22)}
 .drow .dttl{font-weight:700;margin:6px 0 0}
 .drow .dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .hrow .hmeta{font-size:12.5px;color:var(--grey-soft);margin-top:3px}
@@ -3075,7 +3088,7 @@ async function loadMine(){
   const r = await rpc('ack_my_bulletins', { p_staff_id: me.id, p_pin: me.pin });
   if(!r.error && r.data.ok){ me.list = r.data.bulletins; render(); }
 }
-function meSignOut(){ sessClear(); pfReset(); GATES = []; gatesState = 'idle'; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false }; render(); }
+function meSignOut(){ mnFlush(); sessClear(); pfReset(); GATES = []; gatesState = 'idle'; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false }; render(); }
 function setMyFilter(k){ myFilter = k; render(); }
 
 function mineHTML(note){
@@ -4260,10 +4273,25 @@ function peopleFor(ids){
   if(!ids || !ids.length) return all.length;
   return all.filter(function(x){ return ids.indexOf(x.id) >= 0; }).length;
 }
-function publishConfirm(number, title, n, deadline){
+/* Same code already used by a published bulletin: warn only, never block. A bulletin that revises the matching one is not a duplicate. */
+function bnKey(x){ return String(x == null ? '' : x).replace(/\s+/g, ' ').trim().toLowerCase(); }
+function dupBulletins(number, supersedes, selfId){
+  const k = bnKey(number); if(!k || !admin || !admin.bulletins) return [];
+  return admin.bulletins.filter(function(b){ return bnKey(b.number) === k && b.id !== selfId && String(b.id) !== String(supersedes || ''); });
+}
+function dupNote(number, title, supersedes, selfId){
+  const m = dupBulletins(number, supersedes, selfId); if(!m.length) return '';
+  const same = m.some(function(b){ return bnKey(b.title) === bnKey(title); });
+  const last = m.slice().sort(function(a, b){ return Date.parse(b.created_at) - Date.parse(a.created_at); })[0];
+  const when = 'published ' + esc(fmtShort(last.created_at, 'en')) + (same ? ', same title' : '');
+  const head = m.length === 1 ? '<b>' + esc(number) + ' already exists</b> (' + when + ').' : '<b>' + m.length + ' bulletins already use ' + esc(number) + '</b> (latest ' + when + ').';
+  return '<span class="dmiss dupw">' + head + ' Staff would see ' + (m.length === 1 ? 'two bulletins' : 'several bulletins') + ' with this code, and each needs its own acknowledgment.</span>';
+}
+function publishConfirm(number, title, n, deadline, supersedes){
+  const dn = dupNote(number, title, supersedes, null);
   return confirmDialog('Publish this bulletin?',
-    '<span class="lb pub">Published</span> <b>' + esc(number) + '</b><br>' + esc(title) + '<br><br>Publish to <b>' + n + ' people</b>, deadline <b>' + esc(fmtShort(deadline, 'en')) + '</b>.<br><b>This can\'t be undone.</b> After publishing you can still fix typos and the link, or extend the deadline, and every edit is logged.',
-    'Publish', 'Cancel', false);
+    '<span class="lb pub">Published</span> <b>' + esc(number) + '</b><br>' + esc(title) + '<br><br>Publish to <b>' + n + ' people</b>, deadline <b>' + esc(fmtShort(deadline, 'en')) + '</b>.<br><b>This can\'t be undone.</b> After publishing you can still fix typos and the link, or extend the deadline, and every edit is logged.' + dn,
+    dn ? 'Publish anyway' : 'Publish', 'Cancel', false);
 }
 async function runPublish(draftId, f, a){
   const r = await rpc('ack_admin_publish_draft', { p_staff_id: me.id, p_pin: me.pin, p_id: draftId });
@@ -4276,7 +4304,7 @@ async function runPublish(draftId, f, a){
 async function adDraftPublish(id){
   const d = BD.list.find(function(x){ return x.id === id; }); if(!d) return;
   if(d.missing && d.missing.length){ toast('Cannot publish yet. Missing: ' + drMissText(d.missing) + '.', 'error'); return; }
-  const ok = await publishConfirm(d.number, d.title, peopleFor(d.staff_ids), d.deadline);
+  const ok = await publishConfirm(d.number, d.title, peopleFor(d.staff_ids), d.deadline, d.supersedes);
   if(!ok) return;
   await runPublish(id);
 }
@@ -4289,7 +4317,7 @@ async function adPublishForm(){
   const a = formAudience(f); if(!a) return;
   if(miss.length){ toast('Cannot publish yet. Missing: ' + miss.join(', ') + '. Use Save draft to keep it for later.', 'error'); return; }
   if(!a.set){ a.set = true; a.ids = []; }                 // nothing chosen: everyone, and the confirmation below names the number
-  const ok = await publishConfirm(f.n, f.ti, peopleFor(a.ids), f.d);
+  const ok = await publishConfirm(f.n, f.ti, peopleFor(a.ids), f.d, f.rev);
   if(!ok) return;
   const d = await saveDraftFromForm(f, a); if(!d) return;
   await runPublish(d.id);
@@ -4391,6 +4419,13 @@ async function adSaveBulletin(id){
   if(b0 && d < b0.deadline){
     const okS = await confirmDialog('Shorten the deadline?', 'The deadline moves from <b>' + esc(fmtShort(b0.deadline, 'en')) + '</b> to <b>' + esc(fmtShort(d, 'en')) + '</b>. People who are close to the old date get less time.<br><br>This change is recorded in the edit history and flagged.', 'Shorten deadline', 'Cancel', false);
     if(!okS){ restoreEdit(id, snap); return; }
+  }
+  if(b0 && bnKey(n) !== bnKey(b0.number)){
+    const dn = dupNote(n, ti, val('eRev'), id);
+    if(dn){
+      const okN = await confirmDialog('Use this number?', 'The number changes from <b>' + esc(b0.number) + '</b> to <b>' + esc(n) + '</b>.' + dn, 'Save anyway', 'Cancel', false);
+      if(!okN){ restoreEdit(id, snap); return; }
+    }
   }
   if(b0 && b0.url && u && u !== b0.url){
     const ch3 = await linkChangeChoice(b0, ti, u);
@@ -7896,7 +7931,7 @@ Object.assign(I.th, {
 
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
 /* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
-const PR = { timer: null, panel: null, press: null, hold: false, mode: 'now' };
+const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people' };
 function prBeat(){
   if(!me || document.visibilityState !== 'visible') return;
   softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin });
@@ -7914,33 +7949,75 @@ function prAgo(n, iso){
   return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Asia/Bangkok' }) + ' ' + hm;
 }
 function prSwitch(){
-  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'now' ? 'on' : '') + '" onclick="prMode(\'now\')">Now</button><button type="button" class="' + (PR.mode === '48' ? 'on' : '') + '" onclick="prMode(\'48\')">48 h</button></div>';
+  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button></div>';
+}
+const MN_NAME = { terminal: 'Terminal', ack: 'Acknowledge', overview: 'Overview', team: 'My Team', perf: 'My performance', admin: 'Settings (CT)', acting: 'Acting OPS Manager', loa: 'LOA Reservation',
+  ad_reminder: 'Reminder', ad_bulletins: 'Manage Bulletins', ad_log: 'Log', ad_insights: 'Insights', ad_staff: 'Staff', ad_operators: 'Air operators', ad_super: 'Super Admin Only' };
+function prMenusHTML(d){
+  const rows = (d.rows || []).map(function(x, i){ return { k: x.key, a: Number(x.this) || 0, b: Number(x.last) || 0, i: i }; });
+  const total = rows.reduce(function(t, x){ return t + x.a; }, 0);
+  const mx = Math.max(1, rows.reduce(function(m, x){ return Math.max(m, x.a, x.b); }, 0));
+  const mon = d.month ? new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  const grp = function(title, keep){
+    const g = rows.filter(function(x){ return keep(x.k); }).sort(function(p, q){ return q.a - p.a || q.b - p.b || p.i - q.i; });
+    return '<div class="mngrp">' + title + '</div>' + g.map(function(x){
+      return '<div class="mnrow"><div class="mnt"><b>' + esc(MN_NAME[x.k] || x.k) + '</b><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
+        '<div class="mnbar"><i style="width:' + Math.round(x.a / mx * 100) + '%"></i><u style="left:' + Math.min(99, Math.round(x.b / mx * 100)) + '%"></u></div></div>';
+    }).join('');
+  };
+  return '<div class="prh"><h2>Menu use</h2><span>' + esc(mon) + ' &middot; ' + total + (total === 1 ? ' open' : ' opens') + '</span></div>' +
+    '<div class="mncol"><span>Most used first</span><span>This mo.</span><span>Last mo.</span></div>' +
+    grp('Main menus', function(k){ return k.indexOf('ad_') !== 0; }) + grp('Settings (CT)', function(k){ return k.indexOf('ad_') === 0; }) +
+    '<div class="mnfoot">Bar = this month, tick = last month. Menus with no opens still show, at 0.</div>';
 }
 async function prLoad(){
   const el = $('prBody'), mode = PR.mode;
   if(!el || !me || !isSuper()){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } return; }
+  const menus = mode === 'menus';
   const args = { p_staff_id: me.id, p_pin: me.pin };
-  if(mode === '48') args.p_window_sec = 172800;
-  const r = await softRpc('ack_super_presence', args);
+  if(!menus) args.p_window_sec = 172800;
+  const r = await softRpc(menus ? 'ack_super_menu' : 'ack_super_presence', args);
   const el2 = $('prBody'); if(!el2 || mode !== PR.mode) return;
-  const title = mode === '48' ? 'Last 48 hours' : 'Online now';
+  const title = menus ? 'Menu use' : 'Last 48 hours';
   if(r.error || !r.data || !r.data.ok){ el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'; return; }
+  if(menus){ el2.innerHTML = prSwitch() + prMenusHTML(r.data); return; }
   const ppl = r.data.people || [], n = ppl.length;
-  el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + '</span></div>' +
-    (n ? ppl.map(function(x){ const live = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (live ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
+  const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
+  el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
+    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') : '<div class="prnone">Nobody</div>');
 }
-function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === '48' ? 30000 : 15000); }
+function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'menus' ? 60000 : 30000); }
 function prMode(m){
   if(PR.mode === m || !isSuper()) return;
   PR.mode = m; prTick();
-  const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === '48' ? 'Last 48 hours' : 'Online now') + '</h2></div><div class="prnone">...</div>';
+  const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === 'menus' ? 'Menu use' : 'Last 48 hours') + '</h2></div><div class="prnone">...</div>';
   prLoad();
 }
 function prPanel(){
   if(!me || !isSuper() || PR.panel) return;
-  PR.mode = 'now';
+  PR.mode = 'people';
   openModal('<div id="prBody"></div>', prClose);
   prLoad(); prTick();
+}
+/* anonymous monthly count of menu opens: kept in memory, sent in one small batch (hidden, sign-out, or every 10 minutes) */
+const MN = { c: {}, busy: false };
+function mnKeyOf(attr){
+  const m = /^\s*(setTab|setAd|setOv|qsGoT|pbGo)\(\s*'([a-z_]+)'(?:\s*,\s*'([a-z_]+)')?\s*\)/.exec(attr || ''); if(!m) return null;
+  const f = m[1]; let k = null;
+  if(f === 'setAd') k = 'ad_' + m[2];
+  else if(f === 'pbGo') k = m[3] ? 'ad_' + m[3] : m[2];
+  else if(f === 'setOv') k = (m[2] === 'team' || m[2] === 'perf') ? m[2] : null;
+  else k = m[2];
+  return k && MN_NAME[k] ? k : null;
+}
+function mnFlush(){
+  if(!me || MN.busy) return;
+  const c = MN.c, keys = Object.keys(c); if(!keys.length) return;
+  MN.c = {}; MN.busy = true;
+  softRpc('ack_menu_add', { p_staff_id: me.id, p_pin: me.pin, p_counts: c }).then(function(r){
+    MN.busy = false;
+    if(r.error && !r.missing) keys.forEach(function(k){ MN.c[k] = (MN.c[k] || 0) + c[k]; });
+  });
 }
 function prInit(){
   const hit = function(e){ return e.target && e.target.closest && e.target.closest('#stat,#conn'); };
@@ -7955,7 +8032,14 @@ function prInit(){
   document.addEventListener('contextmenu', function(e){ if(hit(e) && isSuper()){ e.preventDefault(); stop(); prPanel(); } });
   document.addEventListener('click', function(e){ if(PR.hold && hit(e)){ e.preventDefault(); e.stopPropagation(); } }, true);
   setInterval(prBeat, 60000);
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') prBeat(); });
+  document.addEventListener('click', function(e){
+    if(!me) return;
+    const el = e.target && e.target.closest ? e.target.closest('[onclick]') : null; if(!el) return;
+    const k = mnKeyOf(el.getAttribute('onclick')); if(k) MN.c[k] = (MN.c[k] || 0) + 1;
+  }, true);
+  setInterval(mnFlush, 600000);
+  window.addEventListener('pagehide', mnFlush);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') prBeat(); else mnFlush(); });
 }
 async function softRpc(name, args){
   const t0 = performance.now();
