@@ -2233,6 +2233,34 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .mytk:has(:checked){border-color:var(--sec);background:var(--sec-soft)}
 .mytk b{display:block;font-size:14.5px;color:var(--navy)}
 .mytk small{display:block;font-size:12px;color:var(--grey-soft)}
+/* ===== v2.0: ribbon line (phrase or occasion banner) ===== */
+.hqrib{margin-top:9px;position:relative}
+.hqln1{height:24px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;white-space:nowrap;font-size:11.5px;font-weight:600;letter-spacing:.015em;color:#a9bdd8;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);transition:color .5s,border-color .5s}
+.hqrib.occ .hqln1{color:var(--c);border-color:color-mix(in srgb,var(--c) 38%,transparent)}
+.hqrn{font-weight:500;font-style:italic;opacity:.9}
+.hqrs{background:linear-gradient(100deg,var(--c2) 38%,#fff 50%,var(--c2) 62%) 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hqshm 3.4s linear infinite}
+@keyframes hqshm{to{background-position:-160% 0}}
+.hqtk{display:block;width:100%;overflow:hidden}.hqtk span{display:inline-block;padding-left:100%;animation:hqtkm 16s linear infinite}@keyframes hqtkm{to{transform:translateX(-100%)}}
+.hqrf{display:flex;gap:1px;font:600 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
+.hqrf s{text-decoration:none;display:inline-block;min-width:.6em;text-align:center;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:2px;padding:0 1px;animation:hqflp 6s infinite}.hqrf s.sp{background:none}
+@keyframes hqflp{0%{transform:rotateX(90deg);opacity:0}6%{transform:none;opacity:1}90%{transform:none;opacity:1}96%,100%{transform:rotateX(90deg);opacity:0}}
+.hqrw{display:flex;align-items:center;gap:8px}.hqrw b{color:#fff;font-size:11px;text-shadow:0 0 8px var(--c);animation:hqfwp 2.4s ease-in-out infinite}.hqrw b:last-child{animation-delay:1.2s}
+@keyframes hqfwp{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.35);opacity:1}}
+.hqrc{position:absolute;inset:0;pointer-events:none}.hqrc i{position:absolute;top:-4px;width:3px;height:5px;border-radius:1px;animation:hqcff 3.2s linear infinite}
+@keyframes hqcff{to{transform:translateY(26px) rotate(200deg);opacity:0}}
+.hqrg{display:flex;align-items:center;gap:7px}.hqrg svg{width:16px;height:16px}.hqrg circle{fill:none;stroke-width:3}.hqrg .b{stroke:color-mix(in srgb,var(--c) 25%,transparent)}
+.hqrg .p{stroke:var(--c);stroke-linecap:round;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%}.hqrg em{font-style:normal;opacity:.8;font-weight:500}
+.hqrr{display:grid}.hqrr span{grid-area:1/1;opacity:0;animation:hqtkr 9s infinite}.hqrr span:nth-child(2){animation-delay:3s}.hqrr span:nth-child(3){animation-delay:6s}
+@keyframes hqtkr{0%{opacity:0;transform:translateY(4px)}6%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-4px)}}
+.hqpv{margin:6px 0 10px;padding:12px 8px;border-radius:12px;background:linear-gradient(180deg,#10223e,#0c1a32);border:1px solid rgba(255,255,255,.1)}.hqpv .hqrib{margin-top:0}
+@media (prefers-reduced-motion:reduce){.hqrs,.hqtk span,.hqrf s,.hqrw b,.hqrc i,.hqrr span{animation:none!important}.hqrr span:first-child{opacity:1}.hqtk span{padding-left:0}.hqrs{background:none;color:var(--c)}}
+/* ===== v2.0: airport sign and gates follow the name colour ===== */
+.gsw{--ink:var(--hqink,#3bbfb0);--pn:color-mix(in srgb,var(--hqink,#3bbfb0) 9%,#12233b)}
+:root[data-theme=light] .gsw,:root:not([data-theme=dark]) .gsw{--pn:color-mix(in srgb,var(--hqink,#3bbfb0) 12%,#2b4462)}
+.gsw .gsf{box-shadow:inset 0 0 22px -8px var(--hqink,#3bbfb0);transition:background .5s,color .5s,box-shadow .5s}
+.gsw .gsp{transition:background .5s,color .5s}
+.gsw.hqfl{animation:hqgf .75s ease-out}@keyframes hqgf{0%{filter:brightness(2.1) drop-shadow(0 0 8px var(--hqink))}40%{filter:brightness(1.1)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.gsw.hqfl{animation:none}}
 </style>
 </head>
 <body data-sec="teal">
@@ -2242,7 +2270,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v1.11</span></div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v2.0</span></div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2253,7 +2281,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; <span class="appv">v1.11</span></footer>
+<footer class="appfoot">OPS Terminal &middot; <span class="appv">v2.0</span></footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2293,7 +2321,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '1.11';
+const APP_VERSION = '2.0';
 document.querySelectorAll('.appv').forEach(function(e){ e.textContent = 'v' + APP_VERSION; });   // the labels under the title and in the footer always follow the real version
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
@@ -6888,11 +6916,11 @@ function termHeroHTML(){
 }
 function termGatesHTML(){
   termToolsBuild();
-  return '<div class="gh" id="thGates"><div class="gi">' + ico('grid', 20) + '</div><div><div class="gt">' + esc(t('th_gates')) + '</div></div></div>' + gsCtlHTML() + gsBoardHTML() +
+  return '<div class="gh" id="thGates"><div class="gi">' + ico('grid', 20) + '</div><div><div class="gt">' + esc(t('th_gates')) + '</div></div></div>' + gsBoardHTML() +
     (!GATES.length ? '<p class="muted center" style="margin:-6px 0 16px">' + esc(t('th_sb')) + '</p>' : '');
 }
 function viewTerminal(){
-  return hqCardHTML() + wcBannerHTML() + '<div class="tbtick card0"><span id="thTick"></span></div>' + actCardHTML() + termGatesHTML() + '<div id="thInst">' + installCardHTML() + '</div>';
+  return hqCardHTML() + actCardHTML() + termGatesHTML() + '<div id="thInst">' + installCardHTML() + '</div>';
 }
 function termGo(id){ const e = $(id); if(e) e.scrollIntoView({ behavior: TERM.reduce ? 'auto' : 'smooth', block: 'start' }); }
 function termOpenTool(i){ const r = TERM_TOOLS[i]; if(!r) return; if(r.url) window.open(r.url, '_blank', 'noopener'); else if(r.go) (new Function(r.go))(); }
@@ -7107,7 +7135,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "2.0", "date": "10 Dec 2026", "items": ["New look for the Terminal home. One card holds your greeting, a clock with rolling seconds, this week's days and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the old welcome, My day and bulletin status cards, and the Acting OPS Manager and gates stay below it.", "Tap your name for a lightning strike that changes your colour: blue, red, green, white, purple, pink or gold. The card background, the airport sign and the gates take the same colour. Your colour is kept on this device. The old Text colour picker on the gates is gone.", "One quiet ribbon line under the date replaces the rolling text bar and the occasion banner. It shows a friendly phrase, and on occasion days it shows the banner in your colour. The Plane animation is removed from the Super Admin banner list. A banner saved with Plane now shows as Shine.", "The runway animation is off by default. Switch it on with the cockpit button on the card. The daytime sky is dimmed in dark mode.", "Tiles react to a touch or a mouse: a soft press effect and a lift when the mouse is over them.", "LOA reservation has a My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device."]}, {"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -8010,8 +8038,8 @@ const GS = { ink: GS_INK[0][2], top: 0 };
   if(GS_INK.some(function(x){ return x[2] === a; })) GS.ink = a;
   localStorage.removeItem('gsPn');
 } catch(e){} })();
-Object.assign(I.en, { th_ink: 'Text colour', th_tap: 'Tap a sign to flip to the next one. The colour is saved on this device.' });
-Object.assign(I.th, { th_ink: 'สีตัวอักษร', th_tap: 'แตะป้ายเพื่อเปลี่ยนเป็นป้ายถัดไป สีที่เลือกจะบันทึกไว้ในอุปกรณ์เครื่องนี้' });
+Object.assign(I.en, { th_ink: 'Text colour', th_tap: 'Tap a sign to flip to the next one.' });
+Object.assign(I.th, { th_ink: 'สีตัวอักษร', th_tap: 'แตะป้ายเพื่อเปลี่ยนเป็นป้ายถัดไป' });
 function gsIco(n, s){ return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SGI[n] + '</svg>'; }
 function gsMain(s){ return lang === 'th' ? s[1] : s[0]; }
 function gsSub(s){ return lang === 'th' ? s[0] : s[1]; }
@@ -8037,7 +8065,7 @@ function gsBoardHTML(){
   const groups = {}, order = [];
   TERM_TOOLS.forEach(function(r, i){ const L = String(r.gate).charAt(0); if(!groups[L]){ groups[L] = []; order.push(L); } groups[L].push([r, i]); });
   order.sort();
-  let h = '<div class="gsw" id="gsW" style="--ink:' + GS.ink + '"><div class="gsf gsign" id="gsTop" role="button" tabindex="0" aria-label="' + esc(t('th_tap')) + '"><div class="ly">' + gsSignHTML(GS.top) + '</div></div>';
+  let h = '<div class="gsw" id="gsW"><div class="gsf gsign" id="gsTop" role="button" tabindex="0" aria-label="' + esc(t('th_tap')) + '"><div class="ly">' + gsSignHTML(GS.top) + '</div></div>';
   order.forEach(function(L){
     h += '<div class="gsg"><div class="gsp gsl"><span class="gsL">' + esc(L) + '</span><span class="gsN">' + groups[L].length + ' / ' + GATE_MAX + '</span></div><div class="gsrs">';
     groups[L].forEach(function(x){
@@ -9534,9 +9562,9 @@ async function actHoSave(clear){
 
 /* ---------- occasion banner on the sign board ---------- */
 const BN = { state: 'idle', data: null };
-const BN_KINDS = [['new_year', 'New Year and festivals', 'fireworks'], ['celebration', 'Celebrations and achievements', 'confetti'], ['ops_notice', 'Audit week and operations notices', 'plane'], ['countdown', 'Deadline or event countdown', 'ring'],
+const BN_KINDS = [['new_year', 'New Year and festivals', 'fireworks'], ['celebration', 'Celebrations and achievements', 'confetti'], ['ops_notice', 'Audit week and operations notices', 'rotate'], ['countdown', 'Deadline or event countdown', 'ring'],
   ['announcement', 'Long announcements', 'ticker'], ['headline', 'Short headlines', 'flap'], ['multi', 'Several notices at once', 'rotate'], ['general', 'Quiet or general notice', 'shine']];
-const BN_ANIMS = [['ticker', 'A. Departures ticker'], ['flap', 'B. Split-flap board'], ['fireworks', 'C. Fireworks'], ['plane', 'D. Plane on the runway'], ['confetti', 'E. Falling confetti'], ['ring', 'F. Countdown ring'], ['shine', 'G. Shine sweep badge'], ['rotate', 'H. Rotating messages']];
+const BN_ANIMS = [['ticker', 'A. Departures ticker'], ['flap', 'B. Split-flap board'], ['fireworks', 'C. Fireworks'], ['confetti', 'E. Falling confetti'], ['ring', 'F. Countdown ring'], ['shine', 'G. Shine sweep badge'], ['rotate', 'H. Rotating messages']];
 function bnLive(){ return BN.state === 'ok' && BN.data && BN.data.active ? BN.data : null; }
 function bannerHTML(b){
   if(!b || !b.lines || !b.lines.length) return '';
@@ -9579,7 +9607,7 @@ async function bnaLoad(){
   if(BNA.state === 'loading' || !me) return; BNA.state = 'loading';
   const r = await softRpc('ack_super_banner_get', { p_staff_id: me.id, p_pin: me.pin });
   if(r.error || !r.data || !r.data.ok){ BNA.state = r.missing ? 'missing' : 'error'; }
-  else { const d = r.data; BNA.f = { enabled: !!d.enabled, kind: d.kind || 'general', anim: d.anim || 'shine', l1: d.l1 || '', l2: d.l2 || '', l3: d.l3 || '', start: d.start || '', end: d.end || '' }; BNA.saved = Object.assign({}, BNA.f); BNA.state = 'ok'; }
+  else { const d = r.data; BNA.f = { enabled: !!d.enabled, kind: d.kind || 'general', anim: (d.anim && d.anim !== 'plane') ? d.anim : 'shine', l1: d.l1 || '', l2: d.l2 || '', l3: d.l3 || '', start: d.start || '', end: d.end || '' }; BNA.saved = Object.assign({}, BNA.f); BNA.state = 'ok'; }
   if(BN.state !== 'ok'){ const g = await softRpc('ack_banner_get'); if(!g.error && g.data && g.data.ok){ BN.data = g.data; BN.state = 'ok'; } }
   if($('bnaCard')) $('bnaCard').outerHTML = bannerCardHTML();
 }
@@ -9593,18 +9621,18 @@ function bnaStatusHTML(){
   else if(BN.state !== 'ok') why = 'The app could not read the banner from the database. Refresh the page.';
   else if(!bnLive()) why = 'The dates look right, but the database does not report it as showing. Press Save banner again. If it stays, run the setup check file.';
   return why ? '<div class="msg info" id="bnaSt" style="margin-top:0"><b>Not showing now.</b> ' + esc(why) + '</div>'
-    : '<div class="msg ok" id="bnaSt" style="margin-top:0"><b>Showing now</b> on the Terminal page, under the runway picture. Staff see it after they sign in.</div>';
+    : '<div class="msg ok" id="bnaSt" style="margin-top:0"><b>Showing now</b> on the Terminal home card, as a line under the date. Staff see it after they sign in.</div>';
 }
 function bnaPrevHTML(){
   const f = BNA.f, lines = [f.l1, f.l2, f.l3].map(function(x){ return String(x || '').trim(); }).filter(Boolean);
   if(!lines.length) return '<div class="muted" style="padding:10px 4px">Type the text for line 1 to see the preview.</div>';
-  return '<div class="gsw0" style="--ink:' + GS.ink + '">' + bannerHTML({ anim: f.anim, lines: lines, start: f.start, end: f.end }) + '</div>';
+  return '<div class="hqpv" style="' + hqVars(HQ.col) + '">' + hqRibHTML({ anim: f.anim, lines: lines, start: f.start, end: f.end }) + '</div>';
 }
 function bannerCardHTML(){
   const f = BNA.f;
   if(BNA.state === 'idle'){ setTimeout(bnaLoad, 0); }
   let h = '<div class="card" id="bnaCard">' + ch('calendar', 'Occasion banner') +
-    '<p class="muted" style="margin-top:-4px">A short message with a small animation on the Terminal sign board. It shows only between the start and end dates, and switches off by itself.</p>';
+    '<p class="muted" style="margin-top:-4px">A short message with a small animation on the Terminal home card. It shows only between the start and end dates, and switches off by itself.</p>';
   if(BNA.state === 'missing') return h + '<div class="msg error" style="margin-top:0">This needs SQL update 10 in Supabase.</div></div>';
   if(BNA.state === 'error') return h + '<div class="msg error" style="margin-top:0">The banner settings could not be loaded.</div></div>';
   if(BNA.state !== 'ok') return h + spinner() + '</div>';
@@ -9617,7 +9645,7 @@ function bannerCardHTML(){
     '<div><label class="lbl">Line 3 (optional)</label><input type="text" maxlength="240" value="' + esc(f.l3) + '" oninput="bnaSet(\'l3\',this.value)"></div></div>' +
     '<div class="cols"><div><label class="lbl">Start date</label><input class="audq" type="date" value="' + esc(f.start) + '" onchange="bnaSet(\'start\',this.value)"></div>' +
     '<div><label class="lbl">End date</label><input class="audq" type="date" value="' + esc(f.end) + '" onchange="bnaSet(\'end\',this.value)"></div></div>' +
-    '<p class="muted" style="margin:6px 0 0">Long text wraps onto as many lines as it needs, except on the ticker. Lines 2 and 3 are used by the rotating messages and the ticker. The countdown ring needs an end date. Split-flap shows line 1 only, in English letters.</p>' +
+    '<p class="muted" style="margin:6px 0 0">The banner shows on one line under the date. Lines 1 and 2 are shown together. Line 3 is used by the ticker and the rotating messages. The countdown ring needs an end date. Split-flap shows line 1 only, in English letters.</p>' +
     '<p><button class="btn" id="bnaSave" onclick="bnaSave()">Save banner</button></p></div>';
   return h;
 }
@@ -10340,6 +10368,7 @@ function hqCkHTML(){
   return '<button type="button" class="hqck" aria-pressed="' + (HQ.run ? 'true' : 'false') + '" aria-label="' + esc(t('hq_run')) + '" onclick="hqRun()"><span class="hqckb"><span>' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><i></i></span></span></button>';
 }
+function hqBnLive(){ hqBnKick(); return bnLive(); }
 function hqCardHTML(){
   if(!me) return '';
   if(LOA.state === 'idle' && !LOA.kick){ LOA.kick = true; loadLoa().then(function(){ LOA.kick = false; if(tab === 'terminal') render(); }, function(){ LOA.kick = false; }); }
@@ -10350,7 +10379,7 @@ function hqCardHTML(){
     '<div class="hqg" id="hqG">' + esc(hqGreet(H)) + '</div>' +
     '<div class="hqnr"><button type="button" class="hqnm" id="hqNm" aria-label="' + esc(nm + '. ' + t('hq_tap')) + '" onclick="hqZap()"><span class="hqnmw" aria-hidden="true">' + chars + '</span></button></div>' +
     '<div class="hqtr"><span class="hqclk"><span id="hqT">' + hqP(H) + ':' + hqP(d.getUTCMinutes()) + '</span>' + hqRoll(d.getUTCSeconds()) + '</span></div>' +
-    '<div class="hqln"></div><div class="hqdt" id="hqD">' + esc(hqDate(d)) + '</div></div>' +
+    '<div class="hqln"></div><div class="hqdt" id="hqD">' + esc(hqDate(d)) + '</div></div>' + hqRibHTML(hqBnLive()) +
     '<div class="hqwks" id="hqW">' + hqWeek(d) + '</div>' + hqCkHTML() + '</div>' +
     '<div class="hqslot">' + (HQ.run ? termRunwayHTML3() : '') + '</div><div class="hqfade"></div></div>' +
     '<div class="hqtiles">' + hqTilesHTML() + '</div></section>';
@@ -10504,7 +10533,8 @@ function hqZap(){
     HQ.col = to; hqKeep('col', to); HQ.busy = false;
     const c = $('hqCard'); if(!c) return;
     c.setAttribute('data-col', to);
-    Array.prototype.forEach.call(c.querySelectorAll('.hqch,.hqln,.hqdt,.hqwk.today'), hqUnpaint);
+    Array.prototype.forEach.call(c.querySelectorAll('.hqch,.hqln,.hqdt,.hqrib,.hqwk.today'), hqUnpaint);
+    hqGlobal(to); if(!HQ.gsDone) hqFlash(); HQ.gsDone = false;
     Array.prototype.forEach.call(c.querySelectorAll('.hqfx'), function(e){ e.remove(); });
   };
   if(hqCalm() || !window.requestAnimationFrame){ finish(); return; }
@@ -10522,6 +10552,7 @@ function hqZap(){
     g.ch.forEach(function(c, i){ if(t >= whens[i]) once('c' + i, function(){ hqPaint(c.el, to); jolt(c.el); }); });
     if(t >= .66) once('ln', function(){ const e = card.querySelector('.hqln'); hqPaint(e, to); if(e.animate) e.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(2.3)', filter: 'brightness(1.8)', offset: .35 }, { transform: 'scaleX(1)' }], { duration: 380 }); });
     if(t >= .74) once('dt', function(){ const e = card.querySelector('.hqdt'); hqPaint(e, to); pop(e); });
+    if(t >= .78) once('rb', function(){ const e = card.querySelector('.hqrib'); if(e){ hqPaint(e, to); pop(e); } hqGlobal(to); hqFlash(); HQ.gsDone = true; });
     if(t >= .82) once('wk', function(){ const e = card.querySelector('.hqwk.today'); if(e){ hqPaint(e, to); pop(e); } hqSpray(st, g.chip.cx, g.chip.cy, 12, 2.6); });
     /* the strike from above */
     if(t < .34){ const a = t < .22 ? 1 : 1 - (t - .22) / .12, reach = hqCl(t / .16);
@@ -10640,6 +10671,61 @@ async function myAocSave(){
   if(!r.error && r.data && r.data.ok){ myAocDev(ids, false); toast(t('my_saved')); }
   else toast(t('my_local'));
 }
+
+/* ===== v2.0: one quiet ribbon line (friendly phrase and occasion banner), and sign + gates follow the name colour ===== */
+function hqBnKick(){
+  if(BN.state === 'idle' && !BN.kick){
+    BN.kick = true;
+    softRpc('ack_banner_get').then(function(g){
+      BN.kick = false;
+      if(g.missing) BN.state = 'missing';
+      else if(!g.error && g.data && g.data.ok){ BN.data = g.data; BN.state = 'ok'; if(tab === 'terminal') render(); }
+      else BN.state = 'err';
+    }, function(){ BN.kick = false; BN.state = 'err'; });
+  }
+}
+function hqPhrase(){
+  const p = String(TERM_PHRASES[termPhraseIdx()] || '').toLowerCase();
+  return p.replace(/(^|[.!?]\s+)([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); });
+}
+function hqRibLine(b){
+  const L = b.lines.map(function(x){ return String(x); }), l1 = L[0], t12 = esc(L[1] ? l1 + ' · ' + L[1] : l1);
+  let a = b.anim || 'shine';
+  if(a === 'plane') a = 'shine';
+  if(a === 'flap' && (/[^\x20-\x7E]/.test(l1) || l1.length > 24)) a = 'shine';
+  if(a === 'rotate' && L.length < 2) a = 'shine';
+  if(a === 'ticker'){ const all = L.join('  ✦  '); return '<span class="hqtk"><span style="animation-duration:' + Math.max(14, Math.round(all.length * .32)) + 's">' + esc(all) + '</span></span>'; }
+  if(a === 'flap') return '<span class="hqrf" aria-label="' + esc(l1) + '">' + l1.toUpperCase().split('').map(function(ch, i){ return ch === ' ' ? '<s class="sp"></s>' : '<s style="animation-delay:' + (i * .05).toFixed(2) + 's">' + esc(ch) + '</s>'; }).join('') + '</span>';
+  if(a === 'fireworks') return '<span class="hqrw"><b>✦</b><span>' + t12 + '</span><b>✦</b></span>';
+  if(a === 'confetti'){
+    const cc = ['#f0cf7a', '#7db4ff', '#62c6a6', '#f59cc2', '#b79cf0']; let p = '';
+    for(let k = 0; k < 16; k++) p += '<i style="left:' + Math.round(k * 6.4 + 2) + '%;background:' + cc[k % 5] + ';animation-delay:' + ((k % 8) * .4) + 's;animation-duration:' + (2.8 + (k % 3) * .5) + 's"></i>';
+    return '<span class="hqrc" aria-hidden="true">' + p + '</span><span>' + t12 + '</span>';
+  }
+  if(a === 'ring'){
+    const td = bkkToday(), end = b.end ? String(b.end).slice(0, 10) : '', st = b.start ? String(b.start).slice(0, 10) : '';
+    const days = end ? daysBetween(td, end) : 0, total = st && end ? Math.max(1, daysBetween(st, end)) : 30;
+    const frac = Math.max(0, Math.min(1, (total - days) / total)), dt = days <= 0 ? t('bn_last') : (days === 1 ? t('bn_day1') : t('bn_days', { n: days }));
+    return '<span class="hqrg"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="b" cx="20" cy="20" r="16"/><circle class="p" cx="20" cy="20" r="16" pathLength="100" style="stroke-dashoffset:' + (100 - Math.round(frac * 100)) + '"/></svg><span>' + esc(l1) + '</span><em>' + esc(dt) + '</em></span>';
+  }
+  if(a === 'rotate') return '<span class="hqrr">' + L.slice(0, 3).map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</span>';
+  return '<span class="hqrs">' + t12 + '</span>';
+}
+function hqRibHTML(b){
+  if(b && b.lines && b.lines.length) return '<div class="hqrib occ" role="status" aria-label="' + esc(b.lines.join('. ')) + '"><div class="hqln1">' + hqRibLine(b) + '</div></div>';
+  return '<div class="hqrib"><div class="hqln1"><span class="hqrn">' + esc(hqPhrase()) + '</span></div></div>';
+}
+function hqVars(col){ const p = HQ_PAL[col] || HQ_PAL.blue; return '--c1:' + p.c1 + ';--c:' + p.c + ';--c2:' + p.c2 + ';--glow:' + p.glow; }
+/* sign and gates take the name colour (set once on the page, so every gate row follows) */
+function hqGlobal(col){
+  const p = HQ_PAL[col] || HQ_PAL.blue, r = document.documentElement.style;
+  r.setProperty('--hqink', p.c); r.setProperty('--hqglow', p.glow);
+}
+function hqFlash(){
+  if(hqCalm()) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.gsw'), function(w){ w.classList.remove('hqfl'); void w.offsetWidth; w.classList.add('hqfl'); setTimeout(function(){ w.classList.remove('hqfl'); }, 800); });
+}
+hqGlobal(HQ.col);
 
 </script>
 </body>
