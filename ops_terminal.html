@@ -314,6 +314,10 @@ tr:last-child td{border-bottom:0}
 .prnone{padding:18px 0;color:var(--grey-soft);font-size:14px}
 .prsw{display:flex;gap:6px;margin:0 38px 10px 0}
 .prsw button{font:inherit;font-size:12.5px;padding:4px 14px;border-radius:14px;border:1px solid rgba(120,135,155,.4);background:transparent;color:var(--grey-soft);cursor:pointer;min-height:30px}
+.prsw .prrf{margin-left:auto;width:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.prsw .prrf.spin svg{animation:prspin .7s linear infinite}
+@keyframes prspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.prsw .prrf.spin svg{animation:none}}
 .prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
 .prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
 .prago{min-width:0;white-space:nowrap}
@@ -1116,7 +1120,10 @@ select.gssel{width:auto;max-width:170px;height:34px;margin:0;padding:4px 30px 4p
 .gpc.used{--gc:var(--gl-on)}
 .gpc.used.bi{--gc:var(--gl-fx)}
 .gpc.used.goff{--gc:var(--gl-off)}
-.gpc.goff .gpn,.gpc.goff .gpt{opacity:.5}
+.gpc.goff .gpn,.gpc.goff .gpt{opacity:.55}
+.gpc.used.goff{background:#f9e1e0;border-color:#e08a87}
+:root[data-theme=dark] .gpc.used.goff{background:rgba(236,92,86,.16);border-color:rgba(236,92,86,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gpc.used.goff{background:rgba(236,92,86,.16);border-color:rgba(236,92,86,.7)}}
 .gplh{position:absolute;top:0;right:0;width:22px;height:24px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
 .gpl{display:block;width:5px;height:5px;border-radius:50%;background:var(--gc);box-shadow:0 0 3px 1px var(--gc),0 0 7px 1px color-mix(in srgb,var(--gc) 55%,transparent)}
 .gpc.gblink .gpl{animation:gplb 3.2s ease-in-out infinite;animation-delay:var(--gd,0s)}
@@ -8040,8 +8047,9 @@ function prUsort(k){
   PR.us = k;
   const el = $('prBody'); if(el) prSet(el, prSwitch() + prUsersHTML(PR.udata));
 }
+function prRefresh(b){ if(b) b.classList.add('spin'); PR.last = ''; prLoad().then(function(){ const x = document.querySelector('.prrf'); if(x) x.classList.remove('spin'); }); }
 function prSwitch(){
-  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button><button type="button" class="' + (PR.mode === 'users' ? 'on' : '') + '" onclick="prMode(\'users\')">Users</button></div>';
+  return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button><button type="button" class="' + (PR.mode === 'users' ? 'on' : '') + '" onclick="prMode(\'users\')">Users</button><button type="button" class="prrf" aria-label="Refresh" title="Refresh" onclick="prRefresh(this)">' + ico('refresh', 15) + '</button></div>';
 }
 const MN_NAME = { terminal: 'Terminal', ack: 'Acknowledge', overview: 'Overview', team: 'My Team', perf: 'My performance', admin: 'Settings (CT)', acting: 'Acting OPS Manager', loa: 'LOA Reservation',
   ad_reminder: 'Reminder', ad_bulletins: 'Manage Bulletins', ad_log: 'Log', ad_insights: 'Insights', ad_staff: 'Staff', ad_operators: 'Air operators', ad_super: 'Super Admin Only' };
@@ -9984,7 +9992,7 @@ const PM_ROWS = [
   ['Assign who is acting (edit the calendar)', 'nnnvvyy'],
   ['LOA Reservation: see operators, reserve', 'nyyyyyy'],
   ['Clear or change own reservation', 'nyyyyyy'],
-  ['Clear anyone\'s reservation, see history', 'nnnsyny'],
+  ['Clear anyone\'s reservation, see history', 'nnnnyny'],
   'Settings (CT)',
   ['Open the Settings (CT) tab', 'nnnnyny'],
   ['Reminder: build and copy the reminder', 'nnnnyny'],
@@ -10008,7 +10016,7 @@ const PM_ROWS = [
   ['Occasion banner', 'nnnnnny'],
   ['Health check and backup', 'nnnnnny'],
   ['Audit log: see and edit lines', 'nnnnnny'],
-  ['Data Controls: correct an acknowledgment time', 'nnnnnny'],
+  ['Data Controls', 'nnnnnny'],
   ['Acknowledge several at once: switch on for a person or a division', 'nnnnnny'],
   ['Division changes: keep or leave out previous-division statistics', 'nnnnnny'],
   ['Card colours and change log', 'nnnnnny']
