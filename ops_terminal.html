@@ -209,9 +209,9 @@ tr:last-child td{border-bottom:0}
 #toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:400;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
 .toast{background:linear-gradient(135deg,#1a2e4a,#24406a);color:#fff;padding:11px 18px;border-radius:14px;box-shadow:0 14px 28px -10px rgba(26,46,74,.6);font-size:14px;animation:rise .3s ease both}
 .toast.error{background:linear-gradient(135deg,var(--red),var(--red-2))} .toast.success{background:linear-gradient(135deg,var(--green),var(--green-2))}
-.overlay{position:fixed;inset:0;background:rgba(20,37,61,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:300;animation:fadein .2s ease}
+.overlay{position:fixed;inset:0;background:rgba(20,37,61,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:300;animation:fadein .2s ease;overscroll-behavior:contain}
 @keyframes fadein{from{opacity:0}}
-.modal{background:linear-gradient(180deg,#fff,#f6f9fc);border-radius:22px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:rise .25s ease both}
+.modal{background:linear-gradient(180deg,#fff,#f6f9fc);border-radius:22px;padding:24px;max-width:480px;width:100%;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:rise .25s ease both}
 .modal h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 
 
@@ -314,6 +314,8 @@ tr:last-child td{border-bottom:0}
 .prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
 .prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
 .prago{min-width:60px}
+.prsw.prs2{margin:0 0 6px;flex-wrap:wrap}
+.prs2 button{font-size:12px;padding:3px 11px;min-height:28px}
 .mnw{display:flex;align-items:center;gap:7px;min-width:0}
 .mnw b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mnw .dtag{flex:0 0 auto}
@@ -2604,12 +2606,33 @@ const MX_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function openModal(html, onClose){
   $('modalRoot').innerHTML = '<div class="overlay"><div class="modal"><button type="button" class="mx" aria-label="' + esc(t('md_close')) + '" onclick="modalDismiss()">' + MX_SVG + '</button>' + html + '</div></div>';
   MODAL_CLOSE = onClose || null;
-  modalSwipeInit();
+  modalSwipeInit(); modalScrollGuard();
 }
 function closeModal(){ MODAL_CLOSE = null; $('modalRoot').innerHTML = ''; }
 /* X, swipe down and Escape all do what the window's own Cancel / Close button does */
 function modalDismiss(){ const f = MODAL_CLOSE; if(f) f(); else closeModal(); }
 /* Swipe down from the top bar of a sheet to close it (touch screens). Scrolling inside the sheet is not affected. */
+/* keeps a touch or wheel on an open window from scrolling the page behind it (older iPhones ignore overscroll-behavior) */
+function modalScrollGuard(){
+  const ov = document.querySelector('#modalRoot .overlay'); if(!ov) return;
+  let ly = 0, lx = 0;
+  ov.addEventListener('touchstart', function(e){ if(e.touches.length === 1){ ly = e.touches[0].clientY; lx = e.touches[0].clientX; } }, { passive: true });
+  ov.addEventListener('touchmove', function(e){
+    if(e.touches.length !== 1 || !e.cancelable) return;
+    const y = e.touches[0].clientY, x = e.touches[0].clientX, dy = y - ly, dx = x - lx; ly = y; lx = x;
+    if(dy === 0 || Math.abs(dx) > Math.abs(dy)) return;
+    let el = e.target, can = false;
+    while(el && el !== ov){
+      if(el.nodeType === 1){
+        const o = getComputedStyle(el).overflowY;
+        if((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1 && (dy > 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)){ can = true; break; }
+      }
+      el = el.parentNode;
+    }
+    if(!can) e.preventDefault();
+  }, { passive: false });
+  ov.addEventListener('wheel', function(e){ if(!e.target.closest || !e.target.closest('.modal')) e.preventDefault(); }, { passive: false });
+}
 function modalSwipeInit(){
   const ov = document.querySelector('#modalRoot .overlay'), md = ov && ov.querySelector('.modal');
   if(!md || md.querySelector('.qsbox')) return;   /* the search sheet has its own swipe */
@@ -3092,7 +3115,14 @@ async function loadMine(){
   const r = await rpc('ack_my_bulletins', { p_staff_id: me.id, p_pin: me.pin });
   if(!r.error && r.data.ok){ me.list = r.data.bulletins; render(); }
 }
-function meSignOut(){ mnFlush(); sessClear(); pfReset(); GATES = []; gatesState = 'idle'; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false }; render(); }
+function meSignOut(){ mnFlush(); sessClear(); pfReset(); signOutClean(); GATES = []; gatesState = 'idle'; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false }; render(); }
+/* QC: nothing private stays on screen or in memory after a sign-out (timed, idle, another tab or by hand) */
+function signOutClean(){
+  try { if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } PR.udata = null; PR.last = ''; } catch(e) {}
+  try { if(typeof stfPopClose === 'function') stfPopClose(); } catch(e) {}
+  try { QZ = null; DR = { list: [], i: 0, seen: {}, warn: false }; BD.list = []; draftEdit = null; formPre = null; } catch(e) {}
+  try { closeModal(); } catch(e) {}
+}
 function setMyFilter(k){ myFilter = k; render(); }
 
 function mineHTML(note){
@@ -4246,7 +4276,12 @@ async function saveDraftFromForm(f, a, silent){
   if(!adminOk(r)) return null;
   return r.data;
 }
-async function adSaveDraft(){
+let pubBusy = false;
+async function pubOnce(fn){ if(pubBusy) return; pubBusy = true; try { await fn(); } finally { pubBusy = false; } }
+function adSaveDraft(){ return pubOnce(adSaveDraft0); }
+function adDraftPublish(id){ return pubOnce(function(){ return adDraftPublish0(id); }); }
+function adPublishForm(){ return pubOnce(adPublishForm0); }
+async function adSaveDraft0(){
   const f = formValues();
   if(!f.ti){ toast('A title is needed to save a draft', 'error'); return; }
   if(f.u && !/^https:\/\//i.test(f.u)){ toast('The link must start with https://', 'error'); return; }
@@ -4305,7 +4340,7 @@ async function runPublish(draftId, f, a){
   toast('Bulletin published', 'success');
   await adLoadDrafts(); await reloadAll();
 }
-async function adDraftPublish(id){
+async function adDraftPublish0(id){
   const d = BD.list.find(function(x){ return x.id === id; }); if(!d) return;
   if(d.missing && d.missing.length){ toast('Cannot publish yet. Missing: ' + drMissText(d.missing) + '.', 'error'); return; }
   const ok = await publishConfirm(d.number, d.title, peopleFor(d.staff_ids), d.deadline, d.supersedes);
@@ -4313,7 +4348,7 @@ async function adDraftPublish(id){
   await runPublish(id);
 }
 /* Publish straight from the form: saves the draft first, then publishes it. If anything is missing it stays as a draft. */
-async function adPublishForm(){
+async function adPublishForm0(){
   const f = formValues(), miss = [];
   if(!f.ti){ toast('A title is needed first', 'error'); return; }
   if(!f.n) miss.push('number'); if(!f.u) miss.push('link'); if(!f.d) miss.push('deadline');
@@ -4412,7 +4447,13 @@ function adEditBulletin(id){
     '<div style="margin-top:14px">' + audPickerHTML('ed') + '</div>' +
     '<div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn" onclick="adSaveBulletin(' + id + ')">Save</button></div>');
 }
+let edBusy = false;
 async function adSaveBulletin(id){
+  if(edBusy) return;
+  edBusy = true;
+  try { await adSaveBulletin0(id); } finally { edBusy = false; }
+}
+async function adSaveBulletin0(id){
   const n = val('eNum'), ti = val('eTitle'), u = val('eUrl'), d = val('eDate');
   if(!n || !ti || !d){ toast('Number, title and deadline are required', 'error'); return; }
   if(u && !/^https:\/\//i.test(u)){ toast('The link must start with https://', 'error'); return; }
@@ -4425,7 +4466,7 @@ async function adSaveBulletin(id){
     if(!okS){ restoreEdit(id, snap); return; }
   }
   if(b0 && bnKey(n) !== bnKey(b0.number)){
-    const dn = dupNote(n, ti, val('eRev'), id);
+    const dn = dupNote(n, ti, snap.rev, id);
     if(dn){
       const okN = await confirmDialog('Use this number?', 'The number changes from <b>' + esc(b0.number) + '</b> to <b>' + esc(n) + '</b>.' + dn, 'Save anyway', 'Cancel', false);
       if(!okN){ restoreEdit(id, snap); return; }
@@ -4438,8 +4479,8 @@ async function adSaveBulletin(id){
   }
   const r = await rpc('ack_admin_update_bulletin', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_number: n, p_title: ti, p_url: u || null, p_deadline: d, p_staff_ids: audIds('ed'), p_set_audience: true });
   if(!adminOk(r)) return;
-  const rv = val('eRev') ? Number(val('eRev')) : null;
-  const r3 = await rpc('ack_admin_set_bulletin_options', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_supersedes: rv, p_reack: val('eReack') !== '0' });
+  const rv = snap.rev ? Number(snap.rev) : null;
+  const r3 = await rpc('ack_admin_set_bulletin_options', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_supersedes: rv, p_reack: snap.reack !== '0' });
   if(!adminOk(r3)) return;
   closeModal(); toast('Saved', 'success'); await reloadAll();
 }
@@ -5825,7 +5866,7 @@ let batch = { on: false, sel: {} };
 function batchToggle(){ batch = { on: !batch.on, sel: {} }; render(); }
 function batchPick(id, on){ if(on) batch.sel[id] = true; else delete batch.sel[id]; const b = $('batchGo'); if(b) { const n = Object.keys(batch.sel).length; b.disabled = !n; b.textContent = t('batch_go', { n: n }); } }
 function batchAll(){
-  (me.list || []).filter(yearOk).forEach(function(b){ if(!b.acknowledged_at && (!b.quiz_required || qzPassed(b.id, me.id))) batch.sel[b.id] = true; });
+  (me.list || []).filter(yearOk).forEach(function(b){ if(!b.acknowledged_at && !isSup(b) && (!b.quiz_required || qzPassed(b.id, me.id))) batch.sel[b.id] = true; });
   render();
 }
 async function batchGo(){
@@ -7935,7 +7976,7 @@ Object.assign(I.th, {
 
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
 /* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
-const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people', bad: 0 };
+const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people', bad: 0, us: 'days', last: '', udata: null };
 function prBeat(){
   if(!me || document.visibilityState !== 'visible' || Date.now() < PR.bad) return;
   softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ if(r && r.data && r.data.ok === false) PR.bad = Date.now() + 900000; });
@@ -7959,6 +8000,18 @@ function prDur(sec){
   if(n < 3600) return Math.floor(n / 60) + ' min';
   const m = Math.floor((n % 3600) / 60);
   return Math.floor(n / 3600) + ' h ' + (m < 10 ? '0' : '') + m + ' min';
+}
+function prSet(el, html){
+  if(PR.last === html) return;
+  PR.last = html;
+  const sc = el.closest ? el.closest('.modal') : null, st = sc ? sc.scrollTop : 0;
+  el.innerHTML = html;
+  if(sc) sc.scrollTop = st;
+}
+function prUsort(k){
+  if(!isSuper() || PR.mode !== 'users' || !PR.udata) return;
+  PR.us = k;
+  const el = $('prBody'); if(el) prSet(el, prSwitch() + prUsersHTML(PR.udata));
 }
 function prSwitch(){
   return '<div class="prsw"><button type="button" class="' + (PR.mode === 'people' ? 'on' : '') + '" onclick="prMode(\'people\')">People</button><button type="button" class="' + (PR.mode === 'menus' ? 'on' : '') + '" onclick="prMode(\'menus\')">Menus</button><button type="button" class="' + (PR.mode === 'users' ? 'on' : '') + '" onclick="prMode(\'users\')">Users</button></div>';
@@ -7992,7 +8045,7 @@ function prMenusHTML(d){
 }
 function prUsersHTML(d){
   const rows = (d.people || []).map(function(x){ return { n: x.name || '', dv: x.division || '', a: Number(x.this) || 0, b: Number(x.last) || 0 }; });
-  rows.sort(function(p, q){ return q.a - p.a || q.b - p.b || (p.n < q.n ? -1 : p.n > q.n ? 1 : 0); });
+  const byName = function(p, q){ return p.n.localeCompare(q.n, 'en', { sensitivity: 'base' }); };
   const mon = d.month ? new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
   const act = rows.filter(function(x){ return x.a > 0; }).length;
   const mx = Math.max(1, rows.reduce(function(m, x){ return Math.max(m, x.a, x.b); }, 0));
@@ -8000,11 +8053,28 @@ function prUsersHTML(d){
     return '<div class="mnrow"><div class="mnt"><div class="mnw"><b>' + esc(x.n) + '</b>' + (x.dv ? divTag(x.dv) : '') + '</div><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
       '<div class="mnbar"><i style="width:' + Math.round(x.a / mx * 100) + '%"></i><u style="left:' + Math.min(99, Math.round(x.b / mx * 100)) + '%"></u></div></div>';
   };
-  const grp = function(title, list){ return list.length ? '<div class="mngrp">' + title + '</div>' + list.map(line).join('') : ''; };
+  const grp = function(title, list){ return list.length ? '<div class="mngrp">' + esc(title) + '</div>' + list.map(line).join('') : ''; };
+  const sorts = [['days', 'Most days'], ['last', 'Last month'], ['az', 'A to Z'], ['div', 'Division']];
+  const sk = PR.us || 'days';
+  const chips = '<div class="prsw prs2">' + sorts.map(function(o){ return '<button type="button" class="' + (o[0] === sk ? 'on' : '') + '" onclick="prUsort(\'' + o[0] + '\')">' + o[1] + '</button>'; }).join('') + '</div>';
   if(!rows.length) return '<div class="prh"><h2>Days open</h2></div><div class="prnone">Nobody</div>';
-  return '<div class="prh"><h2>Days open</h2><span>' + esc(mon) + ' &middot; ' + act + ' of ' + rows.length + ' people</span></div>' +
-    '<div class="mncol"><span>Most days first</span><span>This mo.</span><span>Last mo.</span></div>' +
-    grp('Opened this month', rows.filter(function(x){ return x.a > 0; })) + grp('Not opened this month', rows.filter(function(x){ return x.a === 0; })) +
+  const byDays = function(p, q){ return q.a - p.a || q.b - p.b || byName(p, q); };
+  let lead, body;
+  if(sk === 'az'){ lead = 'A to Z'; body = rows.slice().sort(byName).map(line).join(''); }
+  else if(sk === 'last'){ lead = 'Last month first'; body = rows.slice().sort(function(p, q){ return q.b - p.b || q.a - p.a || byName(p, q); }).map(line).join(''); }
+  else if(sk === 'div'){
+    lead = 'By division';
+    const ds = {}; rows.forEach(function(x){ (ds[x.dv] = ds[x.dv] || []).push(x); });
+    body = Object.keys(ds).sort(function(p, q){ return divRank(p) - divRank(q) || p.localeCompare(q); }).map(function(k){
+      const l = ds[k].slice().sort(byDays); return grp((k || 'No division') + ' · ' + l.length, l);
+    }).join('');
+  } else {
+    lead = 'Most days first';
+    const srt = rows.slice().sort(byDays);
+    body = grp('Opened this month', srt.filter(function(x){ return x.a > 0; })) + grp('Not opened this month', srt.filter(function(x){ return x.a === 0; }));
+  }
+  return '<div class="prh"><h2>Days open</h2><span>' + esc(mon) + ' &middot; ' + act + ' of ' + rows.length + ' people</span></div>' + chips +
+    '<div class="mncol"><span>' + lead + '</span><span>This mo.</span><span>Last mo.</span></div>' + body +
     '<div class="mnfoot">Days on which the app was opened, counted once per day (Bangkok time). Bar = this month, tick = last month.</div>';
 }
 async function prLoad(){
@@ -8016,24 +8086,24 @@ async function prLoad(){
   const r = await softRpc(menus ? 'ack_super_menu' : users ? 'ack_super_users' : 'ack_super_presence', args);
   const el2 = $('prBody'); if(!el2 || mode !== PR.mode) return;
   const title = menus ? 'Menu use' : users ? 'Days open' : 'Last 48 hours';
-  if(r.error || !r.data || !r.data.ok){ el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'; return; }
-  if(menus){ el2.innerHTML = prSwitch() + prMenusHTML(r.data); return; }
-  if(users){ el2.innerHTML = prSwitch() + prUsersHTML(r.data); return; }
+  if(r.error || !r.data || !r.data.ok){ prSet(el2, prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'); return; }
+  if(menus){ prSet(el2, prSwitch() + prMenusHTML(r.data)); return; }
+  if(users){ PR.udata = r.data; prSet(el2, prSwitch() + prUsersHTML(r.data)); return; }
   const ppl = r.data.people || [], n = ppl.length;
   const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
-  el2.innerHTML = prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
-    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + (prDur(x.session_sec) ? '<span class="prdu">' + esc(prDur(x.session_sec)) + '</span>' : '') + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') + '<div class="mnfoot">Time = latest session. A break of more than 10 minutes starts a new one.</div>' : '<div class="prnone">Nobody</div>');
+  prSet(el2, prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
+    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + (prDur(x.session_sec) ? '<span class="prdu">' + esc(prDur(x.session_sec)) + '</span>' : '') + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') + '<div class="mnfoot">Time = latest session. A break of more than 10 minutes starts a new one.</div>' : '<div class="prnone">Nobody</div>'));
 }
 function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'people' ? 30000 : 60000); }
 function prMode(m){
   if(PR.mode === m || !isSuper()) return;
-  PR.mode = m; prTick();
+  PR.mode = m; PR.last = ''; prTick();
   const el = $('prBody'); if(el) el.innerHTML = prSwitch() + '<div class="prh"><h2>' + (m === 'menus' ? 'Menu use' : m === 'users' ? 'Days open' : 'Last 48 hours') + '</h2></div><div class="prnone">...</div>';
   prLoad();
 }
 function prPanel(){
   if(!me || !isSuper() || PR.panel) return;
-  PR.mode = 'people';
+  PR.mode = 'people'; PR.last = '';
   openModal('<div id="prBody"></div>', prClose);
   prLoad(); prTick();
 }
