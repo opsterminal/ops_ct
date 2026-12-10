@@ -150,7 +150,7 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 <div id="pdfStage"></div>
 <div id="toast" class="toast"></div>
 <script>
-const MAN_VERSION = '1.10';
+const MAN_VERSION = '1.11';
 /* ====================== v4.52: USER'S MANUAL. Signed-in only, text only. Read in English or Thai; print, preview or download a PDF in the chosen language. ====================== */
 const MAN = { L: null, cur: 0, turned: false };
 const MAN_DATE = { en: 'December 2026', th: 'ธันวาคม 2569' };
@@ -177,12 +177,12 @@ function manPages(){
       mH('1.1 Tabs') + mTb(['Tab', 'What it is for'], [['Terminal', 'Home page: welcome card, your open bulletins and the gates to OPS tools'], ['Acknowledge', 'Your bulletins: read and acknowledge them'], ['Overview', 'Progress of all bulletins, My performance, My Team (division heads and the OPS Manager) and Detailed (CT)'], ['Settings (CT)', 'Tools for CT Admins and Super Admins']]) +
       mNt('You only see what your role allows. Other tabs and sections are hidden.') +
       mH('1.2 Roles') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin and Super Admin. One person can hold more than one role, and the rights add together. Chapters 5 to 7 explain each role.') +
-      mH('1.3 How to use this manual') + mP('Open this manual from <b>User&apos;s Manual</b> on the Terminal welcome card, or from <b>New here? Read the User&apos;s Manual</b> on the sign-in screen. You do not need to sign in to read it.') + mP('Everyone should read chapters 2 to 4 and chapter 9. Chapters 5 to 7 are for the roles named in them. You can switch this manual between English and Thai, and print it or save it as a PDF in either language. Turn the pages with the Previous and Next buttons at the bottom of the screen, or swipe left and right. Tap Contents to jump to a chapter.'),
+      mH('1.3 How to use this manual') + mP('Open this manual from the <b>Manual</b> tile on the Terminal home card, or from <b>New here? Read the User&apos;s Manual</b> on the sign-in screen. You do not need to sign in to read it.') + mP('Everyone should read chapters 2 to 4 and chapter 9. Chapters 5 to 7 are for the roles named in them. You can switch this manual between English and Thai, and print it or save it as a PDF in either language. Turn the pages with the Previous and Next buttons at the bottom of the screen, or swipe left and right. Tap Contents to jump to a chapter.'),
     t: mP('OPS Terminal คือแอปภายในของฝ่ายมาตรฐานปฏิบัติการบิน (OPS) ใช้สำหรับอ่านและรับทราบ OPS Bulletin ติดตามความคืบหน้า และเปิดเครื่องมือของ OPS') +
       mH('1.1 แท็บ') + mTb(['แท็บ', 'ใช้ทำอะไร'], [['Terminal', 'หน้าหลัก: การ์ดต้อนรับ bulletin ที่ยังไม่รับทราบ และประตูขึ้นเครื่อง (Gate) ไปยังเครื่องมือของ OPS'], ['Acknowledge', 'bulletin ของท่าน: อ่านและรับทราบ'], ['Overview', 'ความคืบหน้าของทุก bulletin, My performance, My Team (หัวหน้ากองและ OPS Manager) และ Detailed (CT)'], ['Settings (CT)', 'เครื่องมือสำหรับ CT Admin และ Super Admin']]) +
       mNt('ท่านจะเห็นเฉพาะส่วนที่บทบาทของท่านมีสิทธิ์ แท็บและส่วนอื่นจะถูกซ่อน') +
       mH('1.2 บทบาท') + mP('Staff, Head of Division, OPS Manager, GO, CT Admin และ Super Admin หนึ่งคนอาจมีได้มากกว่าหนึ่งบทบาท และสิทธิ์จะรวมกัน บทที่ 5 ถึง 7 อธิบายแต่ละบทบาท') +
-      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือการใช้งาน</b> บนการ์ดต้อนรับในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือการใช้งาน</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 9 ส่วนบทที่ 5 ถึง 7 อ่านเฉพาะบทที่ตรงกับบทบาทของท่าน ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
+      mH('1.3 วิธีใช้คู่มือนี้') + mP('เปิดคู่มือนี้ได้จากปุ่ม <b>คู่มือการใช้งาน</b> บนการ์ดหน้าหลักในหน้า Terminal หรือจากลิงก์ <b>ผู้ใช้ใหม่? อ่านคู่มือการใช้งาน</b> บนหน้าเข้าสู่ระบบ ไม่ต้องเข้าสู่ระบบก็อ่านได้') + mP('ทุกคนควรอ่านบทที่ 2 ถึง 4 และบทที่ 9 ส่วนบทที่ 5 ถึง 7 อ่านเฉพาะบทที่ตรงกับบทบาทของท่าน ท่านสลับคู่มือเป็นภาษาไทยหรืออังกฤษได้ และพิมพ์หรือบันทึกเป็น PDF ได้ทั้งสองภาษา พลิกหน้าด้วยปุ่มก่อนหน้าและถัดไปที่ด้านล่างของจอ หรือปัดซ้ายและขวา แตะสารบัญเพื่อข้ามไปยังบทที่ต้องการ') },
   { n: '2', en: 'How to access the apps', th: 'วิธีเข้าใช้งานแอป',
     e: mSt(['Open the OPS Terminal link that CT gave you, on your phone or computer.', 'Sign in with your name and PIN (chapter 3).', 'On the Terminal, the gates open other OPS tools, such as the calculators, the OPS Gateway and the CAAT website.', 'Bulletins open on CT SharePoint in a new browser tab.']) +
       mNt('<b>Microsoft sign-in.</b> If a link takes you to the Microsoft environment (for example SharePoint), you may be asked to sign in to your Microsoft account. We recommend choosing &quot;Stay signed in&quot; and letting your browser and/or device remember your password, where available.') +
@@ -361,7 +361,7 @@ function manPages(){
   { n: '9', cont: 1, en: 'Troubleshooting', th: 'การแก้ปัญหา',
     e: mH('9.2 PIN locked after 10 wrong tries') + mP('Each wrong PIN shows ' + mM('Incorrect PIN. Please try again.') + ' After 10 wrong PINs in a row you see:') +
       mNt(mM('This PIN is locked after 10 wrong attempts. Please contact CT.'), true) +
-      mSt(['Contact CT: ' + MAN_CT + '.', 'If you remember your PIN, CT opens the <b>&#8943;</b> menu on your row and taps <b>Unlock</b>. Your same PIN works again.', 'If you forgot it, CT uses <b>Reset PIN</b> and gives you a new code. Then follow 8.1 from step 3.']) +
+      mSt(['Contact CT: ' + MAN_CT + '.', 'If you remember your PIN, CT opens the <b>&#8943;</b> menu on your row and taps <b>Unlock</b>. Your same PIN works again.', 'If you forgot it, CT uses <b>Reset PIN</b> and gives you a new code. Then follow 9.1 from step 3.']) +
       mNt('<b>For CT:</b> the Staff list shows a red <b>Locked</b> chip. A Super Admin&apos;s lock needs another Super Admin to unlock it.'),
     t: mH('9.2 PIN ถูกล็อกหลังใส่ผิด 10 ครั้ง') + mP('ใส่ PIN ผิดแต่ละครั้งจะแสดง ' + mM('รหัส PIN ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง') + ' เมื่อผิดติดกันครบ 10 ครั้ง จะแสดง:') +
       mNt(mM('รหัส PIN ถูกล็อกเนื่องจากใส่ผิดครบ 10 ครั้ง กรุณาติดต่อ CT'), true) +
@@ -372,7 +372,7 @@ function manPages(){
         [mM('This one-time code has expired. Please ask CT for a new one.'), 'Codes last 3 days. Ask CT for a new one.'],
         [mM('The one-time code is not correct. Please check it with CT.'), 'Check the 4 digits with CT.'],
         [mM('Ask CT for your one-time code'), 'You have no PIN and no code yet. Contact CT.'],
-        [mM('A PIN is already set for this name. Please enter it.'), 'Enter your PIN. If you forgot it, see 8.1.'],
+        [mM('A PIN is already set for this name. Please enter it.'), 'Enter your PIN. If you forgot it, see 9.1.'],
         [mM('You were signed out because the app was not used for 30 minutes.'), 'Sign in again. Sessions also end after 3 hours.'],
         [mM('The system is temporarily unavailable. Please try again in a few minutes.'), 'Wait a few minutes, then tap Try again.'],
         [mM('Face ID did not work. Please use your PIN.'), 'Use your PIN. If your PIN changed, turn Face ID on again.'],
