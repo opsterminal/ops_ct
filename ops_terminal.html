@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a2e4a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OPS Terminal">
@@ -29,6 +29,7 @@ body[data-sec=slate]{--sec:#566579;--sec-2:#7a889b;--sec-lt:#3f4b5b;--sec-soft:#
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'Inter','Noto Sans Thai',system-ui,sans-serif;background:var(--grey-pale);color:var(--grey-dark);font-size:15px;line-height:1.55;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(640px 420px at 88% -4%,var(--sec-glow),transparent 70%),radial-gradient(520px 380px at -4% 46%,var(--gl1),transparent 72%),radial-gradient(460px 340px at 104% 86%,var(--gl2),transparent 72%),var(--pgb)}
@@ -2130,6 +2131,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </head>
 <body data-sec="teal">
 <script>try{var __t=localStorage.getItem("ackTheme");document.documentElement.setAttribute("data-theme",__t==="light"?"light":"dark");}catch(e){}</script>
+<script>(function(){var o={passive:false};["gesturestart","gesturechange","gestureend"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},o);});document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},o);})();</script>
 <header class="hd">
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
