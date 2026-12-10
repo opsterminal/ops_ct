@@ -2297,6 +2297,9 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 /* ===== v2.0: weekend cards in the Acting OPS Manager calendar, one flat dark grey ===== */
 :root[data-theme=dark] .wcd.we:not(.mg),.wcd.we:not(.mg){background:rgba(163,173,186,.3)!important}
 :root[data-theme=light] .wcd.we:not(.mg),:root:not([data-theme=dark]) .wcd.we:not(.mg){background:rgba(95,107,122,.3)!important}
+
+/* ===== v2.0: opens line under the name in the Users list ===== */
+.mnsub{font-size:12px;color:var(--grey-soft);margin-top:1px}
 </style>
 </head>
 <body data-sec="teal">
@@ -2614,7 +2617,7 @@ async function sessRestore(){
   await loadExtra();
   await loadGates(); await loadCardColors();
   if(isCT()) await loadAdmin(true);
-  myFilter = 'pending'; deepApply(); sessSave(); render(); PR.bad = 0; prBeat();
+  myFilter = 'pending'; deepApply(); sessSave(); render(); PR.bad = 0; prBeat(); prOpen();
 }
 let signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
 
@@ -3314,7 +3317,7 @@ async function siGo(){
   signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false };
   try { localStorage.setItem('ackStaff', String(sel.id)); } catch(e) {}
   sessStart = Date.now(); lastAct = Date.now(); SOUT = ''; sessSave();
-  myFilter = 'pending'; deepApply(); render(); PR.bad = 0; prBeat();
+  myFilter = 'pending'; deepApply(); render(); PR.bad = 0; prBeat(); prOpen();
 }
 async function loadMine(){
   if(!me) return;
@@ -8183,6 +8186,10 @@ Object.assign(I.th, {
 /* Same call as rpc(), but a missing function (SQL update 8 not run yet) must not turn the connection badge red. */
 /* ---------- support: quiet presence ping + Super Admin panel (nothing is labelled anywhere else) ---------- */
 const PR = { timer: null, panel: null, press: null, hold: false, mode: 'people', bad: 0, us: 'days', last: '', udata: null };
+function prOpen(){
+  if(!me || isSuper() || PR.noOpen) return;
+  softRpc('ack_open_add', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ if(r && r.missing) PR.noOpen = 1; });
+}
 function prBeat(){
   if(!me || document.visibilityState !== 'visible' || Date.now() < PR.bad) return;
   softRpc('ack_presence_beat', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ if(r && r.data && r.data.ok === false) PR.bad = Date.now() + 900000; });
@@ -8251,13 +8258,14 @@ function prMenusHTML(d){
     '<div class="mnfoot">Bar = this month, tick = last month. Menus and gates with no opens still show, at 0. Gates are counted by gate code.</div>';
 }
 function prUsersHTML(d){
-  const rows = (d.people || []).map(function(x){ return { n: x.name || '', dv: x.division || '', a: Number(x.this) || 0, b: Number(x.last) || 0 }; });
+  const om = {}; (d.opens || []).forEach(function(o){ om[o.id] = Number(o.this) || 0; });
+  const rows = (d.people || []).map(function(x){ return { n: x.name || '', dv: x.division || '', a: Number(x.this) || 0, b: Number(x.last) || 0, o: d.opens ? (om[x.id] || 0) : -1 }; });
   const byName = function(p, q){ return p.n.localeCompare(q.n, 'en', { sensitivity: 'base' }); };
   const mon = d.month ? new Date(d.month + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
   const act = rows.filter(function(x){ return x.a > 0; }).length;
   const mx = Math.max(1, rows.reduce(function(m, x){ return Math.max(m, x.a, x.b); }, 0));
   const line = function(x){
-    return '<div class="mnrow"><div class="mnt"><div class="mnw"><b>' + esc(x.n) + '</b>' + (x.dv ? divTag(x.dv) : '') + '</div><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
+    return '<div class="mnrow"><div class="mnt"><div><div class="mnw"><b>' + esc(x.n) + '</b>' + (x.dv ? divTag(x.dv) : '') + '</div>' + (x.o >= 0 ? '<div class="mnsub">' + x.o + (x.o === 1 ? ' open' : ' opens') + '</div>' : '') + '</div><span class="mnn">' + x.a + '</span><span class="mnp">' + x.b + '</span></div>' +
       '<div class="mnbar"><i style="width:' + Math.round(x.a / mx * 100) + '%"></i><u style="left:' + Math.min(99, Math.round(x.b / mx * 100)) + '%"></u></div></div>';
   };
   const grp = function(title, list){ return list.length ? '<div class="mngrp">' + esc(title) + '</div>' + list.map(line).join('') : ''; };
@@ -8282,7 +8290,7 @@ function prUsersHTML(d){
   }
   return '<div class="prh"><h2>Days open</h2><span>' + esc(mon) + ' &middot; ' + act + ' of ' + rows.length + ' people</span></div>' + chips +
     '<div class="mncol"><span>' + lead + '</span><span>This mo.</span><span>Last mo.</span></div>' + body +
-    '<div class="mnfoot">Days on which the app was opened, counted once per day (Bangkok time). Bar = this month, tick = last month.</div>';
+    '<div class="mnfoot">Days on which the app was opened, counted once per day (Bangkok time).' + (d.opens ? ' Opens (small text under the name) count each time the app is started, or opened again after 30 minutes away, from the day SQL update 39 was run.' : '') + ' Bar = this month, tick = last month.</div>';
 }
 async function prLoad(){
   const el = $('prBody'), mode = PR.mode;
@@ -8295,7 +8303,12 @@ async function prLoad(){
   const title = menus ? 'Menu use' : users ? 'Days open' : 'Last 48 hours';
   if(r.error || !r.data || !r.data.ok){ prSet(el2, prSwitch() + '<div class="prh"><h2>' + title + '</h2></div><div class="prnone">Not available</div>'); return; }
   if(menus){ prSet(el2, prSwitch() + prMenusHTML(r.data)); return; }
-  if(users){ PR.udata = r.data; prSet(el2, prSwitch() + prUsersHTML(r.data)); return; }
+  if(users){
+    const oc = await softRpc('ack_super_open_counts', args);
+    if(mode !== PR.mode || !$('prBody')) return;
+    r.data.opens = (oc && oc.data && oc.data.ok) ? (oc.data.people || []) : null;
+    PR.udata = r.data; prSet(el2, prSwitch() + prUsersHTML(r.data)); return;
+  }
   const ppl = r.data.people || [], n = ppl.length;
   const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
   prSet(el2, prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
@@ -8359,7 +8372,7 @@ function prInit(){
   }, true);
   setInterval(mnFlush, 600000);
   window.addEventListener('pagehide', mnFlush);
-  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') prBeat(); else mnFlush(); });
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible'){ prBeat(); if(PR.away && Date.now() - PR.away > 1800000) prOpen(); PR.away = 0; } else { PR.away = Date.now(); mnFlush(); } });
 }
 async function softRpc(name, args){
   const t0 = performance.now();
