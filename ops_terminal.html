@@ -303,7 +303,10 @@ tr:last-child td{border-bottom:0}
 #stat,#conn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .prh{display:flex;align-items:baseline;gap:10px;margin:0 38px 12px 0;flex-wrap:wrap}
 .prh h2{margin:0}.prh span{font-size:13px;color:var(--grey-soft)}
-.prrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid rgba(120,135,155,.22)}
+.prrow{display:grid;grid-template-columns:9px minmax(0,1fr) 74px 58px 72px;align-items:center;column-gap:7px;padding:10px 2px;border-top:1px solid rgba(120,135,155,.22)}
+.prhd{display:grid;grid-template-columns:9px minmax(0,1fr) 74px 58px 72px;column-gap:7px;padding:0 2px 6px;font-size:11px;color:var(--grey-soft);letter-spacing:.2px}
+.prhd span:nth-child(2){grid-column:1 / 3}.prhd span:nth-child(4),.prhd span:nth-child(5){text-align:right}
+.prdv{min-width:0;overflow:hidden}.prdv .dtag{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-size:11.5px;padding:2px 8px}
 .prrow:first-child{border-top:0}
 .prdot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#5fae7e;box-shadow:0 0 0 3px rgba(95,174,126,.22)}
 .prnm{flex:1 1 auto;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -313,7 +316,7 @@ tr:last-child td{border-bottom:0}
 .prsw button{font:inherit;font-size:12.5px;padding:4px 14px;border-radius:14px;border:1px solid rgba(120,135,155,.4);background:transparent;color:var(--grey-soft);cursor:pointer;min-height:30px}
 .prsw button.on{background:var(--sec-soft);color:var(--sec-lt);border-color:transparent;font-weight:600}
 .prdot.off{background:#a9b3bf;box-shadow:0 0 0 3px rgba(169,179,191,.22)}
-.prago{min-width:60px}
+.prago{min-width:0;white-space:nowrap}
 .prsw.prs2{margin:0 0 6px;flex-wrap:wrap}
 .prs2 button{font-size:12px;padding:3px 11px;min-height:28px}
 .mnw{display:flex;align-items:center;gap:7px;min-width:0}
@@ -7985,12 +7988,12 @@ function prClose(){ if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } cl
 function prAgo(n, iso){
   n = Number(n) || 0;
   if(n < 60) return 'now';
-  if(n < 3600) return Math.floor(n / 60) + ' min';
-  if(!iso) return Math.floor(n / 3600) + ' h';
+  if(n < 3600) return Math.floor(n / 60) + ' min ago';
+  if(!iso) return Math.floor(n / 3600) + ' h ago';
   const d = bkkDate(iso), today = bkkToday(), yest = bkkDate(new Date(Date.now() - 86400000).toISOString());
-  if(d === today) return Math.floor(n / 3600) + ' h';
+  if(d === today) return Math.floor(n / 3600) + ' h ago';
   const hm = fmtBkk(iso).slice(11, 16);
-  if(d === yest) return 'Yesterday ' + hm;
+  if(d === yest) return 'Yest. ' + hm;
   return new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'Asia/Bangkok' }) + ' ' + hm;
 }
 function prDur(sec){
@@ -8092,7 +8095,8 @@ async function prLoad(){
   const ppl = r.data.people || [], n = ppl.length;
   const live = ppl.filter(function(x){ return (Number(x.ago) || 0) <= 180; }).length;
   prSet(el2, prSwitch() + '<div class="prh"><h2>' + title + '</h2><span>' + n + (n === 1 ? ' person' : ' people') + (n ? ' &middot; ' + live + ' on now' : '') + '</span></div>' +
-    (n ? ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span>' + divTag(x.division) + (prDur(x.session_sec) ? '<span class="prdu">' + esc(prDur(x.session_sec)) + '</span>' : '') + '<span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('') + '<div class="mnfoot">Time = latest session. A break of more than 10 minutes starts a new one.</div>' : '<div class="prnone">Nobody</div>'));
+    (n ? '<div class="prhd"><span></span><span>Person</span><span>Division</span><span>Session</span><span>Last seen</span></div>' + ppl.map(function(x){ const lv = (Number(x.ago) || 0) <= 180; return '<div class="prrow"><span class="prdot' + (lv ? '' : ' off') + '"></span><span class="prnm">' + esc(x.name) + '</span><span class="prdv">' + divTag(x.division) + '</span><span class="prdu">' + esc(prDur(x.session_sec)) + '</span><span class="prago">' + prAgo(x.ago, x.seen_at) + '</span></div>'; }).join('')
+    + '<div class="mnfoot">Session = length of the latest session. Last seen = time since the last signal. A break of more than 10 minutes starts a new session.</div>' : '<div class="prnone">Nobody</div>'));
 }
 function prTick(){ if(PR.panel) clearInterval(PR.panel); PR.panel = setInterval(prLoad, PR.mode === 'people' ? 30000 : 60000); }
 function prMode(m){
