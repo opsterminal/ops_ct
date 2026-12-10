@@ -2293,6 +2293,10 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 @keyframes hqb{0%,32%{opacity:0;transform:scale(.92)}34.5%{opacity:1;transform:scale(1.05)}36%,66.5%{opacity:1;transform:none}67%,100%{opacity:0}}
 @keyframes hqp{0%{width:0;opacity:1}32%{width:100%;opacity:1}33%{width:100%;filter:brightness(2)}34%,66.5%{width:100%;opacity:.35;filter:none}67%,100%{width:0;opacity:0}}
 @media (prefers-reduced-motion:reduce){.hqlz,.hqa1,.hqpb b,.hqpr{animation:none!important}.hqa1{display:none}.hqa2{animation:none;opacity:1}.hqpb b{width:100%;opacity:.35}}
+
+/* ===== v2.0: weekend cards in the Acting OPS Manager calendar, one flat dark grey ===== */
+:root[data-theme=dark] .wcd.we:not(.mg),.wcd.we:not(.mg){background:rgba(163,173,186,.3)!important}
+:root[data-theme=light] .wcd.we:not(.mg),:root:not([data-theme=dark]) .wcd.we:not(.mg){background:rgba(95,107,122,.3)!important}
 </style>
 </head>
 <body data-sec="teal">
@@ -10558,16 +10562,12 @@ function hqLayer(card, cls, g){
   cv.className = cls; cv.width = Math.max(1, Math.round(g.W * d)); cv.height = Math.max(1, Math.round(g.H * d)); hd.appendChild(cv);
   const x = cv.getContext('2d'); x.scale(d, d); return { cv: cv, x: x };
 }
-function hqHintOn(){ try { return localStorage.getItem('opsHome_tapped') !== '1'; } catch(e) { return true; } }
+function hqHintOn(){ return true; }
 function hqHintHTML(){
   if(!hqHintOn()) return '';
   return '<span class="hqtp" aria-hidden="true"><b class="hqlz"></b><span class="hqhx"><span class="hqa1">' + esc(t('hq_au')) + '</span><span class="hqa2"><span>' + esc(t('hq_ok')) + '</span><span class="hqsp">|</span><span class="hqpr">' + esc(t('hq_ph')) + '</span></span></span><span class="hqpb"><b></b></span></span>';
 }
-function hqHintDone(){
-  try { localStorage.setItem('opsHome_tapped', '1'); } catch(e) {}
-  const n = document.querySelector('.hqnr.hqh'); if(!n) return;
-  n.classList.add('hqhd2'); setTimeout(function(){ const tp = n.querySelector('.hqtp'); if(tp) tp.remove(); n.classList.remove('hqh', 'hqhd2'); }, 450);
-}
+function hqHintDone(){}
 function hqZap(){
   hqHintDone();
   const card = $('hqCard'); if(!card || HQ.busy) return;
@@ -10616,42 +10616,7 @@ function hqZap(){
   }
   requestAnimationFrame(frame);
 }
-/* ---- every 5 seconds, 2 small sparks in uneven places around the name, lit from behind ---- */
-function hqSpots(g){
-  const mid = g.mid, span = g.R - g.L;
-  for(let n = 0; n < 60; n++){
-    const p = [0, 1].map(function(){ const side = Math.random() < .5 ? -1 : 1; return { x: g.L + Math.random() * Math.max(1, span - 12), y: side < 0 ? g.T + 8 + hqRnd(3) : g.B - 7 + hqRnd(3), side: side, tilt: hqRnd(.7) }; });
-    const d1 = p[0].x + 7 - mid, d2 = p[1].x + 7 - mid;
-    if(Math.abs(d1 - d2) > span * .4 && Math.abs(Math.abs(d1) - Math.abs(d2)) > span * .12) return p;
-  }
-  return [{ x: g.L + 4, y: g.T + 8, side: -1, tilt: .3 }, { x: mid + span * .12, y: g.B - 7, side: 1, tilt: -.2 }];
-}
-function hqIdle(){
-  const card = $('hqCard');
-  if(!card || tab !== 'terminal' || HQ.busy || HQ.idle || document.hidden || hqCalm() || !window.requestAnimationFrame) return;
-  const nr = card.querySelector('.hqnm').getBoundingClientRect(); if(nr.bottom < 0 || nr.top > (window.innerHeight || 0) || !nr.width) return;
-  HQ.idle = true;
-  const g = hqGeom(card), back = hqLayer(card, 'hqfxg', g), top = hqLayer(card, 'hqfxi', g), col = HQ_PAL[HQ.col], len = 15, t0 = performance.now(), P = hqSpots(g);
-  let seg = -1, shapes = [], lit = [];
-  const stop = function(){ back.cv.remove(); top.cv.remove(); HQ.idle = false; };
-  function frame(now){
-    if(HQ.busy || !top.cv.isConnected){ stop(); return; }
-    const t = hqCl((now - t0) / 480), x = top.x, y = back.x;
-    x.clearRect(0, 0, g.W, g.H); y.clearRect(0, 0, g.W, g.H); x.globalCompositeOperation = 'lighter'; y.globalCompositeOperation = 'lighter';
-    const fade = Math.sin(Math.PI * hqCl(t * .9 + .05)), s = Math.floor(t * 480 / 90);
-    if(s !== seg){ seg = s; shapes = P.map(function(p){ return hqJag(p.x, p.y, p.x + len, p.y + p.side * len * (.25 + p.tilt * .5), 6); }); lit = P.map(function(){ return .78 + Math.random() * .22; }); }
-    P.forEach(function(p, i){
-      const cx = p.x + len / 2, cy = p.y, a = fade * lit[i];
-      [[40, .8, col.c2], [26, .7, col.c], [15, .55, col.c1], [8, .45, '#ffffff']].forEach(function(hh){
-        const gr = y.createRadialGradient(cx, cy, 0, cx, cy, hh[0]); gr.addColorStop(0, hh[2]); gr.addColorStop(1, 'rgba(0,0,0,0)');
-        y.globalAlpha = a * hh[1]; y.fillStyle = gr; y.beginPath(); y.arc(cx, cy, hh[0], 0, 7); y.fill(); });
-      hqLine(x, shapes[i], col, .7, fade * .9); hqOrb(x, p.x, p.y, 4, col, fade * .85);
-    });
-    if(t < 1) requestAnimationFrame(frame); else stop();
-  }
-  requestAnimationFrame(frame);
-}
-setInterval(hqIdle, 5000);
+
 
 /* ====================== v1.11: LOA "My AOCs" (saved to the account, with a copy on this device) ====================== */
 LOA.my = []; LOA.myFor = null;
