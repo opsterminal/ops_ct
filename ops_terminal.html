@@ -2262,6 +2262,14 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .gsw .gsp{transition:background .5s,color .5s}
 .gsw.hqfl{animation:hqgf .75s ease-out}@keyframes hqgf{0%{filter:brightness(2.1) drop-shadow(0 0 8px var(--hqink))}40%{filter:brightness(1.1)}100%{filter:none}}
 @media (prefers-reduced-motion:reduce){.gsw.hqfl{animation:none}}
+/* ===== v2.0: split-flap tiles (option 7) ===== */
+.gsw,:root[data-theme=light] .gsw,:root:not([data-theme=dark]) .gsw{--tx:#e8eff8;--mut:#9fb4cc;background:#0b1626;padding:5px;gap:5px;border-radius:14px;box-shadow:0 12px 22px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+:root[data-theme=light] .gsw .gsp,:root[data-theme=light] .gsf,:root:not([data-theme=dark]) .gsw .gsp,:root:not([data-theme=dark]) .gsf{color:var(--ink)}
+.gsw .gsg{gap:5px}.gsw .gsrs{gap:5px}
+.gsw .gsp,.gsw .gsf{position:relative;border-radius:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.45),0 3px 5px -1px rgba(0,0,0,.6)}
+.gsw .gsp::before,.gsw .gsf::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:inherit}
+.gsw .gsf::before{background:radial-gradient(circle at 4px 50%,#06101d 0 2.2px,rgba(255,255,255,.28) 2.6px 3.2px,transparent 3.6px),radial-gradient(circle at calc(100% - 4px) 50%,#06101d 0 2.2px,rgba(255,255,255,.28) 2.6px 3.2px,transparent 3.6px),linear-gradient(180deg,transparent calc(50% - 1.5px),rgba(0,0,0,.65) calc(50% - 1.5px) calc(50% + .5px),rgba(255,255,255,.14) calc(50% + .5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(180deg,rgba(255,255,255,.07) 0 50%,rgba(0,0,0,.2) 50% 100%)}
+.gsw .gsp::before,.gsw .gsign::before{background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 55%)}
 </style>
 </head>
 <body data-sec="teal">
