@@ -10562,12 +10562,16 @@ function hqLayer(card, cls, g){
   cv.className = cls; cv.width = Math.max(1, Math.round(g.W * d)); cv.height = Math.max(1, Math.round(g.H * d)); hd.appendChild(cv);
   const x = cv.getContext('2d'); x.scale(d, d); return { cv: cv, x: x };
 }
+function hqPrDone(){ try { return localStorage.getItem('opsHome_pr') === '1'; } catch(e) { return false; } }
 function hqHintOn(){ return true; }
 function hqHintHTML(){
   if(!hqHintOn()) return '';
-  return '<span class="hqtp" aria-hidden="true"><b class="hqlz"></b><span class="hqhx"><span class="hqa1">' + esc(t('hq_au')) + '</span><span class="hqa2"><span>' + esc(t('hq_ok')) + '</span><span class="hqsp">|</span><span class="hqpr">' + esc(t('hq_ph')) + '</span></span></span><span class="hqpb"><b></b></span></span>';
+  return '<span class="hqtp" aria-hidden="true"><b class="hqlz"></b><span class="hqhx"><span class="hqa1">' + esc(t('hq_au')) + '</span><span class="hqa2"><span>' + esc(t('hq_ok')) + '</span>' + (hqPrDone() ? '' : '<span class="hqsp">|</span><span class="hqpr">' + esc(t('hq_ph')) + '</span>') + '</span></span><span class="hqpb"><b></b></span></span>';
 }
-function hqHintDone(){}
+function hqHintDone(){
+  try { localStorage.setItem('opsHome_pr', '1'); } catch(e) {}
+  document.querySelectorAll('.hqsp,.hqpr').forEach(function(e){ e.remove(); });
+}
 function hqZap(){
   hqHintDone();
   const card = $('hqCard'); if(!card || HQ.busy) return;
