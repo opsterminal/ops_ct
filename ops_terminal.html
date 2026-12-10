@@ -2270,6 +2270,29 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 .gsw .gsp::before,.gsw .gsf::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:inherit}
 .gsw .gsf::before{background:radial-gradient(circle at 4px 50%,#06101d 0 2.2px,rgba(255,255,255,.28) 2.6px 3.2px,transparent 3.6px),radial-gradient(circle at calc(100% - 4px) 50%,#06101d 0 2.2px,rgba(255,255,255,.28) 2.6px 3.2px,transparent 3.6px),linear-gradient(180deg,transparent calc(50% - 1.5px),rgba(0,0,0,.65) calc(50% - 1.5px) calc(50% + .5px),rgba(255,255,255,.14) calc(50% + .5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),linear-gradient(180deg,rgba(255,255,255,.07) 0 50%,rgba(0,0,0,.2) 50% 100%)}
 .gsw .gsp::before,.gsw .gsign::before{background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 55%)}
+
+/* ===== v2.0: tap-name hint (authenticating, 10 s cycle) ===== */
+.hqnr.hqh{height:auto!important;flex-direction:column}
+.hqtw{position:relative;display:inline-flex;flex-direction:column;align-items:center;overflow:visible}
+.hqtp{display:flex;flex-direction:column;align-items:center;pointer-events:none;color:var(--c);font-family:'JetBrains Mono','Noto Sans Thai',monospace;font-weight:600;text-shadow:0 0 6px var(--glow);transition:opacity .4s}
+.hqhd2 .hqtp{opacity:0}
+.hqtp *{font-family:inherit;font-style:normal;box-shadow:none}
+.hqhx{position:relative;display:block;height:13px;min-width:200px;margin-top:-3px;text-align:center;font-size:9.5px;letter-spacing:.14em;white-space:nowrap}
+:lang(th) .hqhx{font-family:'Noto Sans Thai',Inter,sans-serif;letter-spacing:.03em}
+.hqa1,.hqa2{position:absolute;left:0;right:0;top:0;opacity:0}
+.hqa2 span{display:inline-block}
+.hqsp{margin:0 6px;opacity:.55}
+.hqlz{position:absolute;left:-6px;right:-6px;top:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 8px 1px var(--glow);opacity:0;animation:hqz 10s ease-in-out infinite}
+.hqpb{display:block;width:120px;height:2px;margin-top:3px;border-radius:2px;background:color-mix(in srgb,var(--c) 16%,transparent);overflow:hidden}
+.hqpb b{display:block;height:100%;width:0;background:var(--c);box-shadow:0 0 8px var(--glow);animation:hqp 10s infinite}
+.hqa1{animation:hqa 10s infinite}.hqa2{animation:hqb 10s infinite}
+.hqpr{animation:hqbl 1s ease-in-out infinite}
+@keyframes hqbl{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes hqz{0%{top:6px;opacity:0}2%{opacity:.9}32%{top:40px;opacity:.9}34%,100%{top:40px;opacity:0}}
+@keyframes hqa{0%{opacity:0}2%,30.8%{opacity:.75}32%,100%{opacity:0}}
+@keyframes hqb{0%,32%{opacity:0;transform:scale(.92)}34.5%{opacity:1;transform:scale(1.05)}36%,66.5%{opacity:1;transform:none}67%,100%{opacity:0}}
+@keyframes hqp{0%{width:0;opacity:1}32%{width:100%;opacity:1}33%{width:100%;filter:brightness(2)}34%,66.5%{width:100%;opacity:.35;filter:none}67%,100%{width:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.hqlz,.hqa1,.hqpb b,.hqpr{animation:none!important}.hqa1{display:none}.hqa2{animation:none;opacity:1}.hqpb b{width:100%;opacity:.35}}
 </style>
 </head>
 <body data-sec="teal">
@@ -3140,7 +3163,7 @@ function renderTabs(){
 }
 function setTab(k){
   if(k === 'terminal' && tab !== 'terminal') TERM.intro = true;
-  if(k !== 'loa') LOA.view = 'list';
+  if(k !== 'loa') LOA.view = 'list'; else if(tab !== 'loa') LOA.filter = 'my';
   tab = k; render(); pulseAnim(); window.scrollTo(0, 0);
   if(k === 'loa' && me){ loadLoa().then(function(){ if(tab === 'loa') render(); }); }
   if(k === 'acting' && me){ loadActing().then(function(){ if(tab === 'acting') render(); }); }
@@ -8125,7 +8148,7 @@ Object.assign(ICO, {
 Object.assign(I.en, {
   th_loa: 'Reserve an air operator\'s LOA.',
   loa_title: 'LOA reservation', loa_desc: 'Reserve an air operator\'s LOA. Only the person who reserved it, CT or a Super Admin can clear it.', loa_gate: 'Gate {g}', loa_back: 'Terminal',
-  loa_free: 'Available', loa_resv: 'Reserved', loa_past: 'Past date', loa_f_all: 'All', loa_f_free: 'Available', loa_f_res: 'Reserved', loa_f_mine: 'Mine',
+  loa_free: 'Available', loa_resv: 'Reserved', loa_past: 'Past date', loa_f_all: 'All', loa_f_free: 'Available', loa_f_res: 'Reserved', loa_f_mine: 'My Reserved',
   loa_search: 'Search name or AOC number', loa_applicant: 'Applicant', loa_by_you: 'Reserved by you', loa_by_other: 'Reserved', loa_pastd: 'Past issue date',
   loa_tent: 'Tentative {d}', loa_in: 'In {n} days', loa_in1: 'Tomorrow', loa_today: 'Today', loa_ago: '{n} days ago', loa_ago1: 'Yesterday',
   loa_by: 'Reserved by {n}', loa_on: 'Reserved {d}', loa_only: 'Only {n}, CT or Super Admin can clear', loa_reserve: 'Reserve', loa_edit: 'Edit', loa_clear: 'Clear', loa_none: 'No operators match.',
@@ -8140,7 +8163,7 @@ Object.assign(I.en, {
 Object.assign(I.th, {
   th_loa: 'จอง LOA ของผู้ดำเนินการเดินอากาศ',
   loa_title: 'จอง LOA', loa_desc: 'จอง LOA ของผู้ดำเนินการเดินอากาศ เฉพาะผู้จอง CT หรือ Super Admin เท่านั้นที่ยกเลิกการจองได้', loa_gate: 'ประตูขึ้นเครื่อง {g}', loa_back: 'Terminal',
-  loa_free: 'ว่าง', loa_resv: 'จองแล้ว', loa_past: 'เลยกำหนด', loa_f_all: 'ทั้งหมด', loa_f_free: 'ว่าง', loa_f_res: 'จองแล้ว', loa_f_mine: 'ของฉัน',
+  loa_free: 'ว่าง', loa_resv: 'จองแล้ว', loa_past: 'เลยกำหนด', loa_f_all: 'ทั้งหมด', loa_f_free: 'ว่าง', loa_f_res: 'จองแล้ว', loa_f_mine: 'จองโดยฉัน',
   loa_search: 'ค้นหาชื่อหรือเลข AOC', loa_applicant: 'ผู้ยื่นขอ', loa_by_you: 'คุณจองไว้', loa_by_other: 'จองแล้ว', loa_pastd: 'เลยวันที่คาดว่าจะออก',
   loa_tent: 'คาดว่าจะออก {d}', loa_in: 'อีก {n} วัน', loa_in1: 'พรุ่งนี้', loa_today: 'วันนี้', loa_ago: 'เลยมา {n} วัน', loa_ago1: 'เมื่อวาน',
   loa_by: 'จองโดย {n}', loa_on: 'จองเมื่อ {d}', loa_only: 'เฉพาะ {n}, CT หรือ Super Admin ที่ยกเลิกการจองได้', loa_reserve: 'จอง', loa_edit: 'แก้ไข', loa_clear: 'ยกเลิกการจอง', loa_none: 'ไม่พบผู้ดำเนินการ',
@@ -8415,7 +8438,7 @@ function viewLoa(){
   const ops = loaOps(); let nf = 0, nh = 0, np = 0;
   ops.forEach(function(o){ const s = loaSt(o); if(s === 'free') nf++; else if(s === 'past') np++; else nh++; });
   h += '<div class="lotiles"><div class="lotile free"><b>' + nf + '</b><span>' + esc(t('loa_free')) + '</span></div><div class="lotile held"><b>' + nh + '</b><span>' + esc(t('loa_resv')) + '</span></div><div class="lotile past"><b>' + np + '</b><span>' + esc(t('loa_past')) + '</span></div></div>';
-  h += '<div class="seg lofs lofs5" id="loaSeg">' + [['all', 'loa_f_all'], ['free', 'loa_f_free'], ['res', 'loa_f_res'], ['mine', 'loa_f_mine'], ['my', 'loa_f_my']].map(function(x){
+  h += '<div class="seg lofs lofs5" id="loaSeg">' + [['my', 'loa_f_my'], ['mine', 'loa_f_mine'], ['res', 'loa_f_res'], ['free', 'loa_f_free'], ['all', 'loa_f_all']].map(function(x){
     return '<button class="' + (LOA.filter === x[0] ? 'on' : '') + '" data-f="' + x[0] + '" onclick="loaFilt(\'' + x[0] + '\')">' + esc(t(x[1])) + '</button>'; }).join('') + '</div>' + myAocBarHTML();
   h += '<input class="loq lsq" id="loaQ" type="text" placeholder="' + esc(t('loa_search')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="loaApplyFilter()">';
   h += loaListHTML(ops) + '<div class="hint" id="loaNone" hidden>' + esc(t('loa_none')) + '</div>';
@@ -10329,12 +10352,12 @@ init();
 
 
 /* ====================== v1.11: MERGED HOME CARD (greeting, clock, runway switch, tiles) ====================== */
-Object.assign(I.en, { hq_gm: 'Good morning', hq_ga: 'Good afternoon', hq_ge: 'Good evening', hq_tap: 'Tap to change colour', hq_run: 'Runway animation',
+Object.assign(I.en, { hq_au: 'AUTHENTICATING…', hq_ok: '✓ AUTHENTICATED', hq_ph: 'PRESS HERE', hq_gm: 'Good morning', hq_ga: 'Good afternoon', hq_ge: 'Good evening', hq_tap: 'Tap to change colour', hq_run: 'Runway animation',
   hq_bul: 'Bulletins', hq_od: '{n} overdue', hq_todo: 'To acknowledge', hq_done: 'All done', hq_loa: 'My LOA', hq_man: 'Manual',
   hq_late1: '1 day late', hq_late: '{n} days late', hq_today: 'Due today', hq_left1: '1 day left', hq_left: '{n} days left', hq_more: '+{n} more',
   loa_f_my: 'My AOCs', my_edit: 'Edit my AOCs', my_n: '{n} chosen', my_none: 'No AOCs chosen yet. Tap Edit my AOCs.', my_t: 'My AOCs', my_s: 'Tick the operators you look after.',
   my_clear: 'Clear ticks', my_save: 'Save', my_saved: 'My AOCs saved', my_local: 'Saved on this device. It will be saved to your account next time.' });
-Object.assign(I.th, { hq_gm: 'สวัสดีตอนเช้า', hq_ga: 'สวัสดีตอนบ่าย', hq_ge: 'สวัสดีตอนเย็น', hq_tap: 'แตะเพื่อเปลี่ยนสี', hq_run: 'ภาพเคลื่อนไหวรันเวย์',
+Object.assign(I.th, { hq_au: 'กำลังยืนยันตัวตน…', hq_ok: '✓ ยืนยันตัวตนแล้ว', hq_ph: 'กดที่นี่', hq_gm: 'สวัสดีตอนเช้า', hq_ga: 'สวัสดีตอนบ่าย', hq_ge: 'สวัสดีตอนเย็น', hq_tap: 'แตะเพื่อเปลี่ยนสี', hq_run: 'ภาพเคลื่อนไหวรันเวย์',
   hq_bul: 'Bulletin', hq_od: 'เลยกำหนด {n}', hq_todo: 'รอรับทราบ', hq_done: 'รับทราบครบแล้ว', hq_loa: 'LOA ของฉัน', hq_man: 'คู่มือการใช้งาน',
   hq_late1: 'เลยกำหนด 1 วัน', hq_late: 'เลยกำหนด {n} วัน', hq_today: 'ครบกำหนดวันนี้', hq_left1: 'เหลือ 1 วัน', hq_left: 'เหลือ {n} วัน', hq_more: '+อีก {n}',
   loa_f_my: 'AOC ของฉัน', my_edit: 'แก้ไข AOC ของฉัน', my_n: 'เลือกไว้ {n}', my_none: 'ยังไม่ได้เลือก AOC กด แก้ไข AOC ของฉัน', my_t: 'AOC ของฉัน', my_s: 'เลือกผู้ดำเนินการเดินอากาศที่ท่านดูแล',
@@ -10386,7 +10409,7 @@ function hqCardHTML(){
   const tint = HQ.tint ? ' style="--hsk:' + HQ.tint.c[0] + ';--hgr:' + HQ.tint.gr + '"' : '';
   return '<section class="hqard' + (HQ.run ? ' hqon' : '') + '" id="hqCard" data-col="' + HQ.col + '"' + tint + '><div class="hqbgs" aria-hidden="true"><i data-c="blue"></i><i data-c="red"></i><i data-c="green"></i><i data-c="white"></i><i data-c="purple"></i><i data-c="pink"></i><i data-c="gold"></i></div><div class="hqtop"><div class="hqsky"></div><div class="hqhd"><div class="hqc">' +
     '<div class="hqg" id="hqG">' + esc(hqGreet(H)) + '</div>' +
-    '<div class="hqnr"><button type="button" class="hqnm" id="hqNm" aria-label="' + esc(nm + '. ' + t('hq_tap')) + '" onclick="hqZap()"><span class="hqnmw" aria-hidden="true">' + chars + '</span></button></div>' +
+    '<div class="hqnr' + (hqHintOn() ? ' hqh' : '') + '"><span class="hqtw"><button type="button" class="hqnm" id="hqNm" aria-label="' + esc(nm + '. ' + t('hq_tap')) + '" onclick="hqZap()"><span class="hqnmw" aria-hidden="true">' + chars + '</span></button>' + hqHintHTML() + '</span></div>' +
     '<div class="hqtr"><span class="hqclk"><span id="hqT">' + hqP(H) + ':' + hqP(d.getUTCMinutes()) + '</span>' + hqRoll(d.getUTCSeconds()) + '</span></div>' +
     '<div class="hqln"></div><div class="hqdt" id="hqD">' + esc(hqDate(d)) + '</div></div>' + hqRibHTML(hqBnLive()) +
     '<div class="hqwks" id="hqW">' + hqWeek(d) + '</div>' + hqCkHTML() + '</div>' +
@@ -10456,7 +10479,7 @@ function hqTick(){
 function hqTint(c){ HQ.tint = c; const e = $('hqCard'); if(!e || !c) return; e.style.setProperty('--hsk', c.c[0]); e.style.setProperty('--hgr', c.gr); }
 function hqFit(){
   const n = $('hqNm'); if(!n) return;
-  n.style.fontSize = ''; const row = n.parentNode, w = n.scrollWidth, max = Math.min(228, row.clientWidth - 104);
+  n.style.fontSize = ''; const row = n.closest('.hqnr') || n.parentNode, w = n.scrollWidth, max = Math.min(228, row.clientWidth - 104);
   if(max > 0 && w > max) n.style.fontSize = (Math.floor(35 * max / w * 10) / 10) + 'px';
 }
 function hqAfter(){
@@ -10535,7 +10558,18 @@ function hqLayer(card, cls, g){
   cv.className = cls; cv.width = Math.max(1, Math.round(g.W * d)); cv.height = Math.max(1, Math.round(g.H * d)); hd.appendChild(cv);
   const x = cv.getContext('2d'); x.scale(d, d); return { cv: cv, x: x };
 }
+function hqHintOn(){ try { return localStorage.getItem('opsHome_tapped') !== '1'; } catch(e) { return true; } }
+function hqHintHTML(){
+  if(!hqHintOn()) return '';
+  return '<span class="hqtp" aria-hidden="true"><b class="hqlz"></b><span class="hqhx"><span class="hqa1">' + esc(t('hq_au')) + '</span><span class="hqa2"><span>' + esc(t('hq_ok')) + '</span><span class="hqsp">|</span><span class="hqpr">' + esc(t('hq_ph')) + '</span></span></span><span class="hqpb"><b></b></span></span>';
+}
+function hqHintDone(){
+  try { localStorage.setItem('opsHome_tapped', '1'); } catch(e) {}
+  const n = document.querySelector('.hqnr.hqh'); if(!n) return;
+  n.classList.add('hqhd2'); setTimeout(function(){ const tp = n.querySelector('.hqtp'); if(tp) tp.remove(); n.classList.remove('hqh', 'hqhd2'); }, 450);
+}
 function hqZap(){
+  hqHintDone();
   const card = $('hqCard'); if(!card || HQ.busy) return;
   const to = HQ_ORDER[(HQ_ORDER.indexOf(HQ.col) + 1) % HQ_ORDER.length], col = HQ_PAL[to];
   const finish = function(){
@@ -10630,7 +10664,7 @@ function myAocInit(){
   LOA.myFor = me.id;
   const dv = myAocDevGet(); LOA.my = dv ? myAocNum(dv.ids) : [];
   let f = null; try { f = localStorage.getItem('opsLoaFilt_' + me.id); } catch(e){}
-  LOA.filter = ['all', 'free', 'res', 'mine', 'my'].indexOf(f) >= 0 ? f : 'all';
+  LOA.filter = 'my';
   myAocSync(dv);
 }
 async function myAocSync(dv){
