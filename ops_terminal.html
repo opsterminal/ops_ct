@@ -2309,7 +2309,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v2.0</span></div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v2.1</span></div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2320,7 +2320,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; <span class="appv">v2.0</span></footer>
+<footer class="appfoot">OPS Terminal &middot; <span class="appv">v2.1</span></footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2360,7 +2360,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 document.querySelectorAll('.appv').forEach(function(e){ e.textContent = 'v' + APP_VERSION; });   // the labels under the title and in the footer always follow the real version
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
@@ -2562,7 +2562,7 @@ function sessExpired(){
   try { toast(t(why === 'hard' ? 'sess_end' : 'sess_idle'), 'error'); } catch(e) {}
   return true;
 }
-function sessSave(){ try { if(me) localStorage.setItem(SESS_KEY, JSON.stringify({ id: me.id, pin: me.pin, ts: sessStart || (sessStart = Date.now()), la: lastAct })); } catch(e) {} }
+function sessSave(){ try { if(me) localStorage.setItem(SESS_KEY, JSON.stringify({ id: me.id, pin: me.pin, nm: me.name, dv: me.division, ts: sessStart || (sessStart = Date.now()), la: lastAct })); } catch(e) {} }
 function sessClear(){ if(SESS_KEEP) return; try { localStorage.removeItem(SESS_KEY); } catch(e) {} }
 /* v4.05: all tabs of the app in one browser share one sign-in.
    Signed out in another tab -> sign out here too. A different person signed in -> sign out here, but keep their new sign-in. */
@@ -2589,7 +2589,8 @@ window.addEventListener('storage', function(e){
 function sessRead(){
   try {
     const o = JSON.parse(localStorage.getItem(SESS_KEY) || 'null');
-    if(!o || !o.id || !/^\d{4}$/.test(String(o.pin)) || !o.ts) return null;
+    if(o && /^\d{4,6}$/.test(String(o.pin))){ sessClear(); return null; }   // an old saved PIN is wiped, never used
+    if(!o || !o.id || !/^t[0-9a-f]{64}$/.test(String(o.pin)) || !o.ts) return null;
     if(o.ts - Date.now() > 60000){ sessClear(); return null; }
     if(Date.now() - o.ts > SESS_MS){ sessClear(); SOUT = 'hard'; return null; }
     if(Date.now() - (o.la || o.ts) > IDLE_MS){ sessClear(); SOUT = 'idle'; return null; }
@@ -2604,9 +2605,9 @@ function sessReturn(){
 }
 async function sessRestore(){
   const o = sessRead(); if(!o){ if(SOUT && !me) renderSignin(); return; } if(me) return;
-  if(pubError || !staffList || !staffList.length) return;   // could not load the staff list: keep the saved session
-  const sel = staffList.find(function(x){ return String(x.id) === String(o.id); });
-  if(!sel || !sel.has_pin){ sessClear(); return; }
+  if(pubError) return;   // could not load the public data: keep the saved session
+  const sel = staffList.find(function(x){ return String(x.id) === String(o.id); }) || (o.nm ? { id: o.id, name: o.nm, division: o.dv || '', has_pin: true } : null);
+  if(!sel){ sessClear(); return; }
   const r = await rpc('ack_my_bulletins', { p_staff_id: sel.id, p_pin: String(o.pin) });
   if(r.error) return;                                   // offline: keep it, the person can sign in normally
   if(!r.data || !r.data.ok){ sessClear(); return; }
@@ -3243,10 +3244,11 @@ function identityHTML(st, h){
     } else if(!sel.has_pin){
       o += '<div class="msg ftu" style="margin-top:0"><div class="ftu1">' + esc(t('code_note')) + '</div><div class="ftu2">' + esc(t('internal_note')) + '</div></div>' +
         (sel.needs_code ? '<label class="lbl">' + esc(t('code_label')) + '</label><input class="pininput" id="' + h.id + 'code" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(st.code || '') + '" oninput="' + h.pin + '(this,3)">' : '') +
-        '<label class="lbl">' + esc(t('create_pin')) + '</label><input class="pininput" id="' + h.id + 'pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(st.pin) + '" oninput="' + h.pin + '(this,1)">' +
-        '<label class="lbl">' + esc(t('confirm_pin')) + '</label><input class="pininput" id="' + h.id + 'pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(st.pin2) + '" oninput="' + h.pin + '(this,2)">';
+        '<label class="lbl">' + esc(t('create_pin')) + '</label><input class="pininput" id="' + h.id + 'pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" value="' + esc(st.pin) + '" oninput="' + h.pin + '(this,1)">' +
+        '<label class="lbl">' + esc(t('confirm_pin')) + '</label><input class="pininput" id="' + h.id + 'pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" value="' + esc(st.pin2) + '" oninput="' + h.pin + '(this,2)">' +
+        '<div class="muted" style="margin:10px 2px 0;text-align:center;font-size:12.5px;line-height:1.45">' + esc(t('pin6_note')) + '</div>';
     } else {
-      o += '<label class="lbl" style="margin-top:0;text-align:center">' + esc(t('pin')) + '</label><input class="pininput" id="' + h.id + 'pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(st.pin) + '" oninput="' + h.pin + '(this,1)" onkeydown="if(event.key===\'Enter\'){' + h.enter + '()}">' +
+      o += '<label class="lbl" style="margin-top:0;text-align:center">' + esc(t('pin')) + '</label><input class="pininput" id="' + h.id + 'pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" value="' + esc(st.pin) + '" oninput="' + h.pin + '(this,1)" onkeydown="if(event.key===\'Enter\'){' + h.enter + '()}">' +
         '<div class="hint" style="text-align:center;margin-top:10px">' + esc(t('forgot_pin')) + '</div>';
     }
   }
@@ -3324,7 +3326,7 @@ async function loadMine(){
   const r = await rpc('ack_my_bulletins', { p_staff_id: me.id, p_pin: me.pin });
   if(!r.error && r.data.ok){ me.list = r.data.bulletins; render(); }
 }
-function meSignOut(){ mnFlush(); sessClear(); pfReset(); signOutClean(); GATES = []; gatesState = 'idle'; GL.st = null; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = { div: '', staffId: '', pin: '', pin2: '', msg: null, busy: false }; render(); }
+function meSignOut(){ siRevoke(); mnFlush(); sessClear(); pfReset(); signOutClean(); GATES = []; gatesState = 'idle'; GL.st = null; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = siBlank(); render(); }
 /* QC: nothing private stays on screen or in memory after a sign-out (timed, idle, another tab or by hand) */
 function signOutClean(){
   try { if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } PR.udata = null; PR.last = ''; } catch(e) {}
@@ -3454,7 +3456,7 @@ function onName(v){
   const pb = $('pinBlock'); if(pb && pb.scrollIntoView){ try { pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {} }
 }
 function onPin(inp, which){
-  const v = inp.value.replace(/\D/g, '').slice(0, 4); inp.value = v;
+  const v = inp.value.replace(/\D/g, '').slice(0, which === 3 ? 4 : 6); inp.value = v;
   if(which === 1) form.pin = v; else if(which === 3) form.code = v; else form.pin2 = v;
   updateBtn();
 }
@@ -3462,7 +3464,8 @@ function formValid(){
   const sel = staffList.find(function(s){ return String(s.id) === String(form.staffId); });
   if(!sel || form.busy) return false;
   if(!sel.has_pin && !sel.needs_code && !isGoDiv(sel.division)) return false;
-  if(!/^\d{4}$/.test(form.pin)) return false;
+  if(!/^\d{4,6}$/.test(form.pin)) return false;
+  if(!sel.has_pin && !/^\d{6}$/.test(form.pin)) return false;
   if(!sel.has_pin && form.pin !== form.pin2) return false;
   if(!sel.has_pin && sel.needs_code && !/^\d{4}$/.test(form.code || '')) return false;
   return true;
@@ -3482,6 +3485,7 @@ async function onAckClick(){
   const b = pub.bulletins.find(function(x){ return x.id === curB; });
   const sel = staffList.find(function(s){ return String(s.id) === String(form.staffId); });
   if(!b || !sel) return;
+  if(!sel.has_pin && pinWeak(form.pin)){ form.msg = { kind: 'error', text: t('pin_weak') }; form.pin = ''; form.pin2 = ''; renderAckForm(); return; }
   const quizFirst = needsQuiz(b, sel.id);
   const ok = quizFirst ? true : await confirmDialog(t('confirm_title'), esc(t('confirm_body', { bulletin: b.number, name: sel.name, division: sel.division })), t('confirm'), t('cancel'));
   if(!ok) return;
@@ -3494,6 +3498,7 @@ async function onAckClick(){
       if(r1.data.error === 'already_set'){ sel.has_pin = true; form.pin = ''; form.pin2 = ''; form.msg = { kind: 'error', text: t('err_already_set') }; }
       else if(r1.data.error === 'wrong_code'){ form.code = ''; form.msg = { kind: 'error', text: t('err_wrong_code') }; }
       else if(r1.data.error === 'code_expired') form.msg = { kind: 'error', text: t('err_code_expired') };
+      else if(r1.data.error === 'weak_pin'){ form.pin = ''; form.pin2 = ''; form.msg = { kind: 'error', text: t('pin_weak') }; }
       else form.msg = { kind: 'error', text: t('err_generic') };
       renderAckForm(); return;
     }
@@ -3515,6 +3520,7 @@ async function onAckClick(){
   form.pin = ''; form.pin2 = '';
   if(d.error === 'wrong_pin') form.msg = { kind: 'error', text: t('err_wrong_pin') };
   else if(d.error === 'locked') form.msg = { kind: 'error', text: t('err_locked') };
+  else if(d.error === 'must_change') form.msg = { kind: 'error', text: t('err_must') };
   else if(d.error === 'bulletin_not_found') form.msg = { kind: 'error', text: t('err_no_bulletin') };
   else if(d.error === 'not_required') form.msg = { kind: 'info', text: t(isGoDiv(sel.division) ? 'go_no_ack' : 'not_req') };
   else if(d.error === 'quiz_required'){ form.msg = { kind: 'error', text: t('quiz_req_err') }; renderAckForm(); await openQuiz(b, sel.id, form.pin); return; }
@@ -4612,7 +4618,7 @@ function hisRowMenu(hid){
   if(!isSuper()) return;
   const h = HIS.rows.find(function(x){ return x.id === hid; }); if(!h) return;
   openModal('<h2>History entry</h2>' + hisRowHTML(h).replace(' hrow"', ' hrow" style="border-top:0"') +
-    '<div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn ghost" onclick="adHistory(HIS.id)">Back</button><button class="btn c-red" onclick="hisDelete(' + hid + ')">Delete</button><button class="btn" onclick="hisEdit(' + hid + ')">Edit</button></div>');
+    '<div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn ghost" onclick="adHistory(HIS.id)">Back</button><button class="btn" onclick="hisEdit(' + hid + ')">Edit</button></div>');
 }
 function hisEdit(hid){
   const h = HIS.rows.find(function(x){ return x.id === hid; }); if(!h) return;
@@ -4911,6 +4917,7 @@ async function adAddStaff(){
   if(adAdding) return;
   const n = val('sName'), d = normDiv(val('sDiv')), all = !isGoDiv(d) && !!($('sAll') && $('sAll').checked);
   if(!n || !d){ toast('Name and division are required', 'error'); return; }
+  if(adDupName(n, d, 0)){ toast('Another person in ' + d + ' already has the sign-in name "' + n + '". Sign-in uses the name, so add a letter, for example John Sw.', 'error'); return; }
   adAdding = true;
   try {
     const r = await rpc('ack_admin_add_staff', { p_staff_id: me.id, p_pin: me.pin, p_name: n, p_division: d, p_all_bulletins: all });
@@ -5054,6 +5061,7 @@ function esActChg(id){ const r = $('esRep'), a = $('esActive'); if(r && a && !r.
 async function adSaveStaff(id){
   const n = val('esName'), d = normDiv(val('esDiv')), a = $('esActive').checked;
   if(!n || !d){ toast('Name and division are required', 'error'); return; }
+  if(a && adDupName(n, d, id)){ toast('Another person in ' + d + ' already has the sign-in name "' + n + '". Sign-in uses the name, so add a letter, for example John Sw.', 'error'); return; }
   const lk = admin.staff.find(function(x){ return x.id === id; });
   if(lk && isLockedSuper(lk) && (!a || n !== lk.name)){ toast('This Super Admin is locked: the name and Active setting cannot change', 'error'); return; }
   const r = await rpc('ack_admin_update_staff', { p_staff_id: me.id, p_pin: me.pin, p_id: id, p_name: n, p_division: d, p_active: a });
@@ -5170,7 +5178,7 @@ function fmtBkkLocalInput(iso){
   const b = new Date(d.getTime() + 7 * 3600000);
   return b.getUTCFullYear() + '-' + p(b.getUTCMonth() + 1) + '-' + p(b.getUTCDate()) + 'T' + p(b.getUTCHours()) + ':' + p(b.getUTCMinutes());
 }
-const AUDIT_TXT = { card_color: 'Changed card color', set_deadline_days: 'Changed default deadline', delete_bulletin: 'Deleted bulletin', save_gate: 'Saved gate', gate_on: 'Turned gate on', gate_off: 'Turned gate off', delete_gate: 'Deleted gate', move_gate: 'Moved gate', save_operator: 'Saved air operator', delete_operator: 'Deleted air operator', grant_ct: 'Gave CT access', revoke_ct: 'Removed CT access', grant_super: 'Made super admin', revoke_super: 'Removed super admin', grant_manager: 'Made OPS Manager', revoke_manager: 'Removed OPS Manager' };
+const AUDIT_TXT = { card_color: 'Changed card color', set_deadline_days: 'Changed default deadline', delete_bulletin: 'Deleted bulletin', save_gate: 'Saved gate', gate_on: 'Turned gate on', gate_off: 'Turned gate off', delete_gate: 'Deleted gate', move_gate: 'Moved gate', save_operator: 'Saved air operator', delete_operator: 'Deleted air operator', grant_ct: 'Gave CT access', revoke_ct: 'Removed CT access', grant_super: 'Made super admin', revoke_super: 'Removed super admin', grant_manager: 'Made OPS Manager', revoke_manager: 'Removed OPS Manager', pin_set: 'Set first PIN', pin_change: 'Changed PIN', pin_reset: 'PIN reset by CT', amend_ack: 'Changed acknowledgment time', create_ack: 'Added acknowledgment' };
 function staffOptions(sel, filterFn){
   const by = {}; admin.staff.filter(function(s){ return s.active && (!filterFn || filterFn(s)); }).forEach(function(s){ (by[s.division] = by[s.division] || []).push(s); });
   return Object.keys(by).sort(cmpDiv).map(function(d){
@@ -5208,7 +5216,7 @@ function adSuperHTML(){
   h += auditCardHTML();
   h += '<div class="drlinks">(<button onclick="drOpen=!drOpen;render()">Data Controls</button>)</div>';
   if(drOpen){
-    h += '<div class="card">' + ch('file', 'Data Controls') + '<p class="muted" style="margin-top:-4px">Find a record with the filters, then press Set time or Edit time to correct when a person acknowledged a bulletin. The history and statistics follow the time set here. This is not written to the audit log.</p>' + dcBarHTML() + '<div id="dc_body">' + LR.dc() + '</div></div>' +
+    h += '<div class="card">' + ch('file', 'Data Controls') + '<p class="muted" style="margin-top:-4px">Find a record with the filters, then press Set time or Edit time to correct when a person acknowledged a bulletin. The history and statistics follow the time set here. Every change made here is written to the audit log (who, bulletin, person, old time, new time).</p>' + dcBarHTML() + '<div id="dc_body">' + LR.dc() + '</div></div>' +
       '<div class="card" id="amForm">' + ch('file', 'Set acknowledgment time') +
       '<div class="cols"><div><label class="lbl" style="margin-top:0">Bulletin</label><select id="amB" onchange="amRefresh()"><option value="">Choose...</option>' + c.bullets.map(function(b){ return '<option value="' + b.id + '">' + esc(b.number) + ' - ' + esc(b.title) + '</option>'; }).join('') + '</select></div>' +
       '<div><label class="lbl" style="margin-top:0">Person</label>' + pkHTML('amP', function(){ return admin.staff.filter(function(s){ return s.active; }); }, amRefresh) + '</div></div>' +
@@ -7174,7 +7182,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "2.0", "date": "10 Dec 2026", "items": ["New look for the Terminal home. One card holds your greeting, a clock with rolling seconds, this week's days and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the old welcome, My day and bulletin status cards, and the Acting OPS Manager and gates stay below it.", "Tap your name for a lightning strike that changes your colour: blue, red, green, white, purple, pink or gold. The card background, the airport sign and the gates take the same colour. Your colour is kept on this device. The old Text colour picker on the gates is gone.", "One quiet ribbon line under the date replaces the rolling text bar and the occasion banner. It shows a friendly phrase, and on occasion days it shows the banner in your colour. The Plane animation is removed from the Super Admin banner list. A banner saved with Plane now shows as Shine.", "The runway animation is off by default. Switch it on with the cockpit button on the card. The daytime sky is dimmed in dark mode.", "Tiles react to a touch or a mouse: a soft press effect and a lift when the mouse is over them.", "LOA reservation has a My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device."]}, {"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "2.1", "date": "11 Dec 2026", "items": ["Sign-in now uses your division and your typed name, then your PIN. The name is not case sensitive, extra spaces are ignored and the full stop is optional. Example: John Smith = John S., John Swatch = John Sw. Needs SQL update 40.", "New and changed PINs have 6 digits. The same digit repeated (000000) and numbers in a row (123456, 654321) are not accepted. For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026.", "Existing 4-digit PINs keep working until 11 Feb 2027. After that you sign in once with your old PIN and choose a 6-digit PIN. CT and Super Admin accounts choose a 6-digit PIN at their first sign-in. CT one-time codes stay at 4 digits.", "The app no longer keeps your PIN on the phone. It keeps a session key that ends after 3 hours, after 30 minutes without use, when you sign out, when you change your PIN, or when CT resets it.", "The audit log can no longer be edited or erased. PIN set, change and reset by CT are now logged, and so is every acknowledgment time set by a Super Admin (who, bulletin, person, old time, new time, reason if given).", "Manage Staff will not allow two people in one division to have the same name, because sign-in uses the name."]}, {"v": "2.0", "date": "10 Dec 2026", "items": ["New look for the Terminal home. One card holds your greeting, a clock with rolling seconds, this week's days and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the old welcome, My day and bulletin status cards, and the Acting OPS Manager and gates stay below it.", "Tap your name for a lightning strike that changes your colour: blue, red, green, white, purple, pink or gold. The card background, the airport sign and the gates take the same colour. Your colour is kept on this device. The old Text colour picker on the gates is gone.", "One quiet ribbon line under the date replaces the rolling text bar and the occasion banner. It shows a friendly phrase, and on occasion days it shows the banner in your colour. The Plane animation is removed from the Super Admin banner list. A banner saved with Plane now shows as Shine.", "The runway animation is off by default. Switch it on with the cockpit button on the card. The daytime sky is dimmed in dark mode.", "Tiles react to a touch or a mouse: a soft press effect and a lift when the mouse is over them.", "LOA reservation has a My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device."]}, {"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -7899,6 +7907,7 @@ function faceGetOpts(cid, salt){
 }
 async function faceOn(){
   if(!me) return;
+  if(!me.rawPin){ toast(t('face_need_pin'), 'error'); return; }
   if(!faceSupported()){ toast(t('face_na'), 'error'); return; }
   try {
     const salt = crypto.getRandomValues(new Uint8Array(32));
@@ -7917,7 +7926,7 @@ async function faceOn(){
     }
     if(!prf){ toast(t('face_na'), 'error'); return; }
     const key = await faceKey(prf), iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify({ pin: me.pin })));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify({ pin: me.rawPin })));
     const all = faceAll(); all[String(me.id)] = { cid: b64u(cred.rawId), salt: b64u(salt), iv: b64u(iv), ct: b64u(ct), v: 1 }; faceSaveAll(all);
     toast(t('face_on_ok'), 'success');
   } catch(e){ toast(e && e.name === 'NotAllowedError' ? t('face_cancel') : t('face_na'), 'error'); }
@@ -9846,10 +9855,10 @@ function auBodyHTML(){
   if(!all.length) return '<div class="hint">No changes yet.</div>';
   let h = '<p class="muted" style="margin:0 0 8px">' + rows.length + ' of ' + all.length + ' entries</p>';
   if(!rows.length) return h + '<div class="hint">Nothing matches the filters.</div>';
-  h += '<div class="tablewrap"><table class="sf" data-tid="audit"><thead><tr><th>When</th><th>Action</th><th>By</th><th>Person / bulletin</th><th>Note</th><th></th></tr></thead><tbody>';
+  h += '<div class="tablewrap"><table class="sf" data-tid="audit"><thead><tr><th>When</th><th>Action</th><th>By</th><th>Person / bulletin</th><th>Note</th></tr></thead><tbody>';
   rows.forEach(function(a){
     h += '<tr><td style="white-space:nowrap">' + esc(fmtDT(a.at, 'en')) + '</td><td>' + esc(auLabel(a)) + '</td><td>' + esc(a.by) + '</td><td>' + esc(a.target || a.bulletin || '') + '</td><td>' + esc(a.reason || '') + '</td>' +
-      '<td style="white-space:nowrap"><button class="btn sm c-blue" onclick="adAuditEdit(' + a.id + ')">Edit</button> <button class="btn sm c-red" onclick="adAuditDelete(' + a.id + ')">Delete</button></td></tr>';
+      '</tr>';
   });
   return h + '</tbody></table></div>';
 }
@@ -10751,6 +10760,247 @@ function hqFlash(){
   Array.prototype.forEach.call(document.querySelectorAll('.gsw'), function(w){ w.classList.remove('hqfl'); void w.offsetWidth; w.classList.add('hqfl'); setTimeout(function(){ w.classList.remove('hqfl'); }, 800); });
 }
 hqGlobal(HQ.col);
+
+/* ====================== v2.1: SECURITY - division + typed name sign-in, session token, 6-digit PIN ======================
+   These definitions come after the older ones and replace them (the last function with a name wins).
+   Uses var, not let/const, because the first screen is drawn before this block has run. */
+Object.assign(I.en, {
+  si_pick_div: 'Choose your division', si_nm_ph: 'Type your name',
+  si_nm_hint: 'First name + first letter of surname. If a colleague in your division has the same, use two letters. Example: John Smith = John S., John Swatch = John Sw.',
+  err_name: 'Name not found in this division', err_name_dup: 'Two people share this name in this division. Please contact CT.',
+  pin6_note: 'For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026.',
+  pin_weak: 'This PIN is too easy to guess (same digit, or numbers in a row). Please choose a different one.',
+  must_t: 'Choose a new 6-digit PIN', must_b: 'Your PIN must now be 6 digits before you can continue.',
+  create_pin: 'Create a 6-digit PIN for the OPS Terminal app', si_btn_first: 'Save PIN and sign in', si_btn_change: 'Save new PIN and sign in',
+  face_need_pin: 'To turn Face ID on, sign out and sign in with your PIN first.',
+  err_must: 'Please sign in to the app and choose your new 6-digit PIN.', err_pin_fmt: 'The PIN must be 6 digits.'
+});
+Object.assign(I.th, {
+  si_pick_div: 'เลือก Division ของท่าน', si_nm_ph: 'พิมพ์ชื่อของท่าน',
+  si_nm_hint: 'ชื่อต้น + อักษรตัวแรกของนามสกุล หากมีเพื่อนร่วม Division ที่ซ้ำกัน ให้ใช้อักษร 2 ตัว เช่น John Smith = John S., John Swatch = John Sw.',
+  err_name: 'ไม่พบชื่อนี้ใน Division ที่เลือก', err_name_dup: 'มีผู้ใช้ชื่อซ้ำกันใน Division นี้ กรุณาติดต่อ CT',
+  pin6_note: 'เพื่อความปลอดภัย รหัส PIN เพิ่มเป็น 6 หลักตั้งแต่วันที่ 11 ธ.ค. 2569',
+  pin_weak: 'รหัส PIN นี้เดาง่ายเกินไป (เลขซ้ำกันทั้งหมด หรือเลขเรียงกัน) กรุณาเลือกรหัสอื่น',
+  must_t: 'กรุณาตั้งรหัส PIN ใหม่ 6 หลัก', must_b: 'ต้องเปลี่ยนรหัส PIN เป็น 6 หลักก่อนจึงจะใช้งานต่อได้',
+  create_pin: 'ตั้งรหัส PIN 6 หลักสำหรับ OPS Terminal App', si_btn_first: 'บันทึก PIN และเข้าสู่ระบบ', si_btn_change: 'บันทึก PIN ใหม่และเข้าสู่ระบบ',
+  face_need_pin: 'หากต้องการเปิด Face ID กรุณาออกจากระบบ แล้วเข้าสู่ระบบด้วยรหัส PIN ก่อน',
+  err_must: 'กรุณาเข้าสู่ระบบในแอป แล้วตั้งรหัส PIN ใหม่ 6 หลัก', err_pin_fmt: 'รหัส PIN ต้องมี 6 หลัก'
+});
+/* same rule as the database: 6 digits, not all the same digit, not a straight run up or down (0 follows 9) */
+function pinWeak(p){
+  if(!/^\d{6}$/.test(String(p))) return true;
+  let up = true, dn = true, same = true;
+  for(let i = 0; i < 5; i++){
+    const a = +p[i], b = +p[i + 1];
+    if(b !== a) same = false;
+    if((b - a + 10) % 10 !== 1) up = false;
+    if((a - b + 10) % 10 !== 1) dn = false;
+  }
+  return same || up || dn;
+}
+function siBlank(){
+  let w = null; try { w = JSON.parse(localStorage.getItem('ackWho') || 'null'); } catch(e) {}
+  return { mode: 'in', div: (w && w.dv) || '', nm: (w && w.nm) || '', pin: '', npin: '', pin2: '', code: '', id: '', needs_code: false, msg: null, busy: false };
+}
+var SI_DIVS = null, SI_DIVS_BUSY = false;
+function siDivList(){
+  const o = SI_DIVS ? SI_DIVS.slice() : [];
+  if(!SI_DIVS) (staffList || []).forEach(function(x){ if(x.division && o.indexOf(x.division) < 0) o.push(x.division); });
+  if(signin && signin.div && o.indexOf(signin.div) < 0) o.push(signin.div);
+  return o.sort(cmpDiv);
+}
+async function siLoadDivs(){
+  if(SI_DIVS || SI_DIVS_BUSY) return;
+  SI_DIVS_BUSY = true;
+  const r = await softRpc('ack_public_divisions');
+  SI_DIVS_BUSY = false;
+  if(r && r.data && r.data.ok && r.data.divisions && r.data.divisions.length){
+    SI_DIVS = r.data.divisions.slice();
+    if(!me && $('signinForm') && (signin.mode || 'in') === 'in' && !signin.pin && !signin.busy && document.activeElement !== $('siNm')) renderSignin();
+  }
+}
+function siRevoke(){
+  try {
+    if(me && /^t[0-9a-f]{64}$/.test(String(me.pin))) db.rpc('ack_sign_out', { p_staff_id: me.id, p_token: me.pin }).then(function(){}, function(){});
+  } catch(e) {}
+}
+function siWhoHTML(){
+  return '<div class="sipk"><span class="sav">' + esc(wcInit(signin.nm)) + '</span><div><b>' + esc(signin.nm) + '</b><span class="s">' + esc(signin.div) + '</span></div>' +
+    '<button type="button" class="silk" onclick="siBack()">' + esc(t('not_you')) + '</button></div>';
+}
+function renderSignin(){
+  const el = $('signinForm'); if(!el) return;
+  siLoadDivs();
+  const S = signin, mode = S.mode || 'in';
+  const pw = function(id, ph, which, val, max){ return '<input class="pininput" id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="' + max + '" value="' + esc(val || '') + '" oninput="siPin(this,' + which + ')"' + (which === 1 ? ' onkeydown="if(event.key===\'Enter\'){siGo()}"' : '') + '>'; };
+  let h = SOUT ? '<div class="msg info" style="margin:0 0 12px">' + ico('lock', 15) + ' ' + esc(t({ hard: 'sess_end', idle: 'sess_idle', other: 'sess_other', 'switch': 'sess_switch' }[SOUT] || 'sess_idle')) + '</div>' : '';
+  if(mode === 'in'){
+    h += faceBtnHTML();
+    h += '<div class="stp"><span class="sn">1</span>' + esc(t('step_division')) + '</div><select id="siDiv" onchange="siDiv(this.value)"><option value="">' + esc(t('si_pick_div')) + '</option>' +
+      siDivList().map(function(d){ return '<option value="' + esc(d) + '"' + (d === S.div ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select>';
+    h += '<div class="stp"><span class="sn">2</span>' + esc(t('step_name')) + '</div><input id="siNm" type="text" placeholder="' + esc(t('si_nm_ph')) + '" aria-label="' + esc(t('step_name')) + '" value="' + esc(S.nm) + '" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" oninput="siNm(this.value)" onkeydown="if(event.key===\'Enter\'){siFocusPin()}">' +
+      '<div class="muted" style="margin:6px 2px 0;font-size:12.5px;line-height:1.45">' + esc(t('si_nm_hint')) + '</div>';
+    h += '<div class="stp" id="pinBlock"><span class="sn">3</span>' + esc(t('step_pin')) + '</div><label class="lbl" style="margin-top:16px;text-align:center">' + esc(t('pin')) + '</label>' + pw('sipin', '', 1, S.pin, 6) +
+      '<div class="hint" style="text-align:center;margin-top:10px">' + esc(t('forgot_pin')) + '</div>';
+  } else if(mode === 'first'){
+    h += siWhoHTML() + '<div class="stp" id="pinBlock"><span class="sn">3</span>' + esc(t('step_pin')) + '</div>';
+    if(!S.needs_code){
+      h += '<div class="msg ftu askct" style="margin-top:0"><div class="ftu1">' + esc(t('ask_ct_title')) + '</div><div class="ftu2">' + esc(t('ask_ct_body')) + '</div></div>';
+    } else {
+      h += '<div class="msg ftu" style="margin-top:0"><div class="ftu1">' + esc(t('code_note')) + '</div><div class="ftu2">' + esc(t('internal_note')) + '</div></div>' +
+        '<label class="lbl">' + esc(t('code_label')) + '</label><input class="pininput" id="sicode" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="' + esc(S.code) + '" oninput="siPin(this,3)">' +
+        '<label class="lbl">' + esc(t('create_pin')) + '</label>' + pw('sinpin', '', 4, S.npin, 6) +
+        '<label class="lbl">' + esc(t('confirm_pin')) + '</label>' + pw('sipin2', '', 2, S.pin2, 6) +
+        '<div class="muted" style="margin:10px 2px 0;text-align:center;font-size:12.5px;line-height:1.45">' + esc(t('pin6_note')) + '</div>';
+    }
+  } else {
+    h += siWhoHTML() + '<div class="msg ftu" style="margin-top:12px"><div class="ftu1">' + esc(t('must_t')) + '</div><div class="ftu2">' + esc(t('must_b')) + '</div></div>' +
+      '<label class="lbl">' + esc(t('new_pin')) + '</label>' + pw('sinpin', '', 4, S.npin, 6) +
+      '<label class="lbl">' + esc(t('confirm_pin')) + '</label>' + pw('sipin2', '', 2, S.pin2, 6) +
+      '<div class="muted" style="margin:10px 2px 0;text-align:center;font-size:12.5px;line-height:1.45">' + esc(t('pin6_note')) + '</div>';
+  }
+  if(S.msg) h += '<div class="msg ' + S.msg.kind + '">' + esc(S.msg.text) + '</div>';
+  h += '<button class="btn wide" id="siBtn" onclick="siGo()" disabled>' + esc(S.busy ? t('wait') : t(mode === 'first' ? 'si_btn_first' : (mode === 'change' ? 'si_btn_change' : 'si_btn'))) + '</button>';
+  h += '<div class="hint" style="text-align:center;margin-top:12px"><a class="manlink" href="' + MANUAL_URL + '">' + esc(t('man_new')) + '</a></div>';
+  if(mode === 'in') h += '<div class="innote">' + ico('lock', 13) + ' ' + esc(t('internal_note')) + '</div>';
+  el.innerHTML = h; updateSiBtn();
+}
+function siDiv(v){ signin.div = v; signin.msg = null; updateSiBtn(); }
+function siNm(v){ signin.nm = v; signin.msg = null; updateSiBtn(); }
+function siPin(inp, which){
+  const v = inp.value.replace(/\D/g, '').slice(0, which === 3 ? 4 : 6); inp.value = v;
+  if(which === 1) signin.pin = v; else if(which === 2) signin.pin2 = v; else if(which === 3) signin.code = v; else signin.npin = v;
+  updateSiBtn();
+}
+function siFocusPin(){ setTimeout(function(){ const p = $('sipin'); if(p) try { p.focus({ preventScroll: true }); } catch(e) {} }, 30); }
+function siBack(){ const d = signin.div, n = signin.nm; signin = siBlank(); signin.div = d; signin.nm = n; renderSignin(); }
+function siNotYou(){ try { localStorage.removeItem('ackWho'); } catch(e) {} signin = siBlank(); renderSignin(); }
+function siValid(){
+  const S = signin, mode = S.mode || 'in'; if(S.busy) return false;
+  if(mode === 'in') return !!S.div && !!String(S.nm || '').trim() && /^\d{4,6}$/.test(S.pin || '');
+  if(!/^\d{6}$/.test(S.npin || '') || S.npin !== S.pin2) return false;
+  if(mode === 'first') return !!S.needs_code && /^\d{4}$/.test(S.code || '');
+  return true;
+}
+function updateSiBtn(){ const b = $('siBtn'); if(b) b.disabled = !siValid(); }
+async function siGo(){
+  if(!siValid()) return;
+  const S = signin, mode = S.mode || 'in';
+  if(mode !== 'in' && pinWeak(S.npin)){ S.msg = { kind: 'error', text: t('pin_weak') }; S.npin = ''; S.pin2 = ''; renderSignin(); return; }
+  S.busy = true; S.msg = null; renderSignin();
+  let pin = S.pin;
+  const fail = function(text, reset){ S.busy = false; S.msg = { kind: 'error', text: text }; if(reset) reset(); renderSignin(); };
+  if(mode === 'first'){
+    const r1 = await rpc('ack_set_pin', { p_staff_id: S.id, p_pin: S.npin, p_code: S.needs_code ? S.code : null });
+    if(r1.error) return fail(t('unavailable'));
+    if(!r1.data.ok){
+      const e = r1.data.error;
+      if(e === 'already_set') return fail(t('err_already_set'), function(){ S.mode = 'in'; S.pin = ''; S.npin = ''; S.pin2 = ''; });
+      if(e === 'wrong_code') return fail(t('err_wrong_code'), function(){ S.code = ''; });
+      if(e === 'code_expired') return fail(t('err_code_expired'));
+      if(e === 'locked') return fail(t('err_locked'));
+      if(e === 'weak_pin') return fail(t('pin_weak'), function(){ S.npin = ''; S.pin2 = ''; });
+      return fail(t('err_generic'));
+    }
+    pin = S.npin;
+  } else if(mode === 'change'){
+    const r1 = await rpc('ack_change_pin', { p_staff_id: S.id, p_old: S.pin, p_new: S.npin });
+    if(r1.error) return fail(t('unavailable'));
+    if(!r1.data.ok){
+      const e = r1.data.error;
+      if(e === 'wrong_pin') return fail(t('err_wrong_pin'), function(){ S.mode = 'in'; S.pin = ''; S.npin = ''; S.pin2 = ''; });
+      if(e === 'locked') return fail(t('err_locked'), function(){ S.mode = 'in'; S.pin = ''; });
+      if(e === 'weak_pin') return fail(t('pin_weak'), function(){ S.npin = ''; S.pin2 = ''; });
+      return fail(t('err_generic'));
+    }
+    pin = S.npin;
+  }
+  const r = await rpc('ack_sign_in', { p_division: S.div, p_name: S.nm, p_pin: pin });
+  S.busy = false;
+  if(r.error){ S.msg = { kind: 'error', text: t('unavailable') }; renderSignin(); return; }
+  const d = r.data;
+  if(!d || !d.ok){
+    const e = d && d.error;
+    if(e === 'no_pin'){ S.mode = 'first'; S.id = d.id; S.needs_code = !!d.needs_code; S.pin = ''; S.npin = ''; S.pin2 = ''; S.code = ''; }
+    else if(e === 'must_change'){ S.mode = 'change'; S.id = d.id; S.pin = pin; S.npin = ''; S.pin2 = ''; }
+    else {
+      S.pin = ''; S.npin = ''; S.pin2 = '';
+      S.msg = { kind: 'error', text: e === 'name_not_found' ? t('err_name') : (e === 'name_not_unique' ? t('err_name_dup') : (e === 'wrong_pin' ? t('err_wrong_pin') : (e === 'locked' ? t('err_locked') : t('err_generic')))) };
+    }
+    renderSignin(); return;
+  }
+  const lst = await rpc('ack_my_bulletins', { p_staff_id: d.id, p_pin: d.token });
+  if(lst.error || !lst.data || !lst.data.ok){ S.msg = { kind: 'error', text: t('unavailable') }; renderSignin(); return; }
+  head = null; headAuto = null;
+  me = { id: d.id, name: d.name, division: d.division, pin: d.token, rawPin: pin, list: lst.data.bulletins, roles: lst.data.roles || d.roles || {} };
+  await loadExtra();
+  await loadGates(); await loadCardColors();
+  if(isCT()) await loadAdmin(true);
+  try { localStorage.setItem('ackStaff', String(d.id)); localStorage.setItem('ackWho', JSON.stringify({ dv: d.division, nm: d.name })); } catch(e) {}
+  signin = siBlank();
+  sessStart = Date.now(); lastAct = Date.now(); SOUT = ''; sessSave();
+  myFilter = 'pending'; deepApply(); render(); PR.bad = 0; prBeat(); prOpen();
+}
+/* Face ID: the PIN stays encrypted on the phone as before; sign-in now goes through the division + name route */
+function siNorm2(s){ return String(s || '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim(); }
+function siFindStaff(){
+  const q = siNorm2(signin.nm); if(!signin.div || !q) return null;
+  return (staffList || []).filter(function(x){ return x.division === signin.div && siNorm2(x.name) === q; })[0] || null;
+}
+function faceTarget(){
+  if(!faceSupported()) return '';
+  const all = faceAll(), has = function(id){ return !!all[String(id)] && (staffList || []).some(function(x){ return String(x.id) === String(id); }); };
+  const f = siFindStaff(); if(f) return has(f.id) ? String(f.id) : '';
+  return '';
+}
+async function faceGo(){
+  const id = faceTarget(); if(!id || signin.busy) return;
+  const ent = faceAll()[String(id)]; if(!ent) return;
+  let pin = '';
+  try {
+    const a = await navigator.credentials.get(faceGetOpts(unb64u(ent.cid), unb64u(ent.salt)));
+    const e = a.getClientExtensionResults(), prf = e.prf && e.prf.results && e.prf.results.first; if(!prf) throw new Error('noprf');
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(ent.iv) }, await faceKey(prf), unb64u(ent.ct));
+    pin = String(JSON.parse(new TextDecoder().decode(pt)).pin || '');
+  } catch(e){
+    signin.msg = { kind: 'error', text: t(e && e.name === 'NotAllowedError' ? 'face_cancel' : 'face_fail') }; renderSignin(); return;
+  }
+  const st = (staffList || []).find(function(x){ return String(x.id) === String(id); }); if(!st) return;
+  signin.mode = 'in'; signin.div = st.division; signin.nm = st.name; signin.pin = pin; signin.npin = ''; signin.pin2 = ''; signin.code = '';
+  await siGo();
+  if(!me && (signin.mode || 'in') === 'in'){ faceDrop(id); signin.pin = ''; signin.msg = { kind: 'error', text: t('face_stale') }; renderSignin(); }
+}
+/* Change PIN from the account menu: 6 digits. The old sessions end when the PIN changes, so sign in again quietly with the new PIN. */
+function openChangePin(){
+  const f = function(id, lbl, first, max){ return '<label class="lbl"' + (first ? ' style="margin-top:0"' : '') + '>' + esc(lbl) + '</label><input class="pininput" id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="' + max + '" oninput="this.value=this.value.replace(/\\D/g,\'\')">'; };
+  openModal('<h2>' + esc(t('change_pin')) + '</h2>' + f('cpOld', t('old_pin'), true, 6) + f('cpNew', t('new_pin'), false, 6) + f('cpNew2', t('confirm_pin'), false, 6) +
+    '<div class="muted" style="margin:10px 2px 0;text-align:center;font-size:12.5px;line-height:1.45">' + esc(t('pin6_note')) + '</div>' +
+    '<div id="cpMsg"></div><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button><button class="btn" id="cpBtn" onclick="doChangePin()">' + esc(t('confirm')) + '</button></div>');
+}
+async function doChangePin(){
+  const o = val('cpOld'), n = val('cpNew'), n2 = val('cpNew2'), m = $('cpMsg');
+  const say = function(txt){ if(m) m.innerHTML = '<div class="msg error">' + esc(txt) + '</div>'; };
+  if(!/^\d{4,6}$/.test(o)){ say(t('err_wrong_pin')); return; }
+  if(!/^\d{6}$/.test(n)){ say(t('err_pin_fmt')); return; }
+  if(pinWeak(n)){ say(t('pin_weak')); return; }
+  if(n !== n2){ say(t('pin_mismatch')); return; }
+  const b = $('cpBtn'); if(b) b.disabled = true;
+  const r = await rpc('ack_change_pin', { p_staff_id: me.id, p_old: o, p_new: n });
+  if(b) b.disabled = false;
+  if(r.error){ say(t('unavailable')); return; }
+  if(!r.data.ok){ say(r.data.error === 'wrong_pin' ? t('err_wrong_pin') : (r.data.error === 'locked' ? t('err_locked') : (r.data.error === 'weak_pin' ? t('pin_weak') : t('err_generic')))); return; }
+  const s = await rpc('ack_sign_in', { p_division: me.division, p_name: me.name, p_pin: n });
+  if(s.error || !s.data || !s.data.ok){ closeModal(); meSignOut(); toast(t('pin_changed'), 'success'); return; }
+  me.pin = s.data.token; me.rawPin = n; if(head) head.pin = me.pin; sessSave();
+  const hadFace = faceHas(me.id); faceDrop(me.id);
+  closeModal(); toast(t('pin_changed') + (hadFace ? ' ' + t('face_re') : ''), 'success');
+}
+/* CT / Super Admin: does another active person in the same division already have this sign-in name? */
+function adDupName(n, d, id){
+  const q = siNorm2(n);
+  return (admin && admin.staff || []).filter(function(x){ return x.id !== id && x.active && x.division === d && siNorm2(x.name) === q; })[0] || null;
+}
+signin = siBlank();
 
 </script>
 </body>

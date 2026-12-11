@@ -150,7 +150,7 @@ main{padding:14px 12px 70px;overflow-x:hidden;overflow-x:clip}
 <div id="pdfStage"></div>
 <div id="toast" class="toast"></div>
 <script>
-const MAN_VERSION = '2.0';
+const MAN_VERSION = '2.1';
 /* ====================== v4.52: USER'S MANUAL. Signed-in only, text only. Read in English or Thai; print, preview or download a PDF in the chosen language. ====================== */
 const MAN = { L: null, cur: 0, turned: false };
 const MAN_DATE = { en: 'December 2026', th: 'ธันวาคม 2569' };
@@ -194,14 +194,18 @@ function manPages(){
       mNt('เคล็ดลับ: เพิ่ม OPS Terminal ไว้บนหน้าจอโทรศัพท์ เพื่อเปิดได้ในแตะเดียว (ข้อ 3.4)') },
   { n: '3', en: 'Getting started', th: 'เริ่มต้นใช้งาน',
     e: mH('3.1 First-time setup') + mP('You need the app link and a one-time code from CT. Your PIN is for OPS Terminal only.') +
-      mSt(['Open OPS Terminal and choose your name. If your name is not in the list, ask CT to add you.', 'If you have no code yet, the screen shows ' + mM('Ask CT for your one-time code') + '. CT gives you a 4-digit code. It works once and for 3 days.', 'Enter the code in ' + mM('One-time code from CT') + '.', 'Create your own 4-digit PIN: ' + mM('Create a 4-digit PIN for the OPS Terminal app') + '.', 'The app opens on the Terminal. Next time, sign in with your name and PIN.']) +
+      mSt(['Open OPS Terminal. Choose your division and type your name: first name + first letter of surname (John Smith = John S.). If a colleague in your division has the same, use two letters (John Swatch = John Sw.). Capital letters, extra spaces and the full stop do not matter. If the name is not found, ask CT to add you.', 'If you have no code yet, the screen shows ' + mM('Ask CT for your one-time code') + '. CT gives you a 4-digit code. It works once and for 3 days.', 'Enter the code in ' + mM('One-time code from CT') + '.', 'Create your own 6-digit PIN: ' + mM('Create a 6-digit PIN for the OPS Terminal app') + '. The same digit repeated (000000) and numbers in a row (123456, 654321) are not accepted.', 'The app opens on the Terminal. Next time, choose your division, type your name and enter your PIN.']) +
       mH('3.2 Your PIN') + mP('Nobody can view your PIN, not even a Super Admin. To change it, tap your name at the top of the screen, choose <b>Change PIN</b>, then enter your current PIN and the new one twice.') +
+      mP('<b>6 digits.</b> For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026. A PIN you set before that date (4 digits) works until 11 Feb 2027. After that, sign in once with your old PIN and the app asks you to choose a 6-digit PIN. CT and Super Admin accounts choose a 6-digit PIN at their first sign-in. The one-time code from CT stays at 4 digits.') +
+      mP('<b>Your PIN is not kept on your phone.</b> The app keeps a session key instead. It ends after 3 hours, after 30 minutes without use, when you sign out, when you change your PIN, or when CT resets it.') +
       mH('3.3 Face ID (optional)') + mP('On a phone that supports it, tap your name at the top of the screen and choose <b>Turn on Face ID</b>. Next time, tap <b>Sign in with Face ID</b>. Your PIN still works as the fallback.') +
       mH('3.4 Install on your phone') + mP('Installing puts an OPS Terminal icon on your phone. It opens full screen, like an app.') + mP('<b>iPhone</b>') + mSt(['Open the OPS Terminal link in Safari.', 'Tap the Share button.', 'Choose <b>Add to Home Screen</b>.']) + mP('<b>Android</b>') + mSt(['Open the OPS Terminal link in your browser.', 'Open the browser menu.', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.']) + mNt('Tip: on Android, an <b>Install</b> button may appear on the Terminal page. You can tap it instead. Once installed, the Terminal page shows ' + mM('This app is installed on this device.') + '') +
       mNt('This app is for internal use only. Do not share the app or your PIN outside the organization.', true),
     t: mH('3.1 การตั้งค่าครั้งแรก') + mP('ท่านต้องมีลิงก์แอปและรหัสใช้ครั้งเดียวจาก CT รหัส PIN ใช้กับ OPS Terminal เท่านั้น') +
-      mSt(['เปิด OPS Terminal และเลือกชื่อของท่าน หากไม่พบชื่อในรายการ ให้แจ้ง CT เพิ่มชื่อ', 'หากยังไม่มีรหัส หน้าจอจะแสดง ' + mM('กรุณาขอรหัสใช้ครั้งเดียวจาก CT') + ' CT จะให้รหัส 4 หลัก ใช้ได้ครั้งเดียวและภายใน 3 วัน', 'ใส่รหัสในช่อง ' + mM('รหัสใช้ครั้งเดียวจาก CT'), 'ตั้งรหัส PIN 4 หลักของท่านเอง: ' + mM('ตั้งรหัส PIN 4 หลักสำหรับใช้งาน OPS Terminal App'), 'แอปจะเปิดที่หน้า Terminal ครั้งต่อไปให้เข้าสู่ระบบด้วยชื่อและ PIN']) +
+      mSt(['เปิด OPS Terminal เลือก Division และพิมพ์ชื่อของท่าน: ชื่อต้น + อักษรตัวแรกของนามสกุล (John Smith = John S.) หากมีเพื่อนร่วม Division ที่ซ้ำกัน ให้ใช้อักษร 2 ตัว (John Swatch = John Sw.) ตัวพิมพ์ใหญ่เล็ก ช่องว่างเกิน และจุด ไม่มีผล หากไม่พบชื่อ ให้แจ้ง CT เพิ่มชื่อ', 'หากยังไม่มีรหัส หน้าจอจะแสดง ' + mM('กรุณาขอรหัสใช้ครั้งเดียวจาก CT') + ' CT จะให้รหัส 4 หลัก ใช้ได้ครั้งเดียวและภายใน 3 วัน', 'ใส่รหัสในช่อง ' + mM('รหัสใช้ครั้งเดียวจาก CT'), 'ตั้งรหัส PIN 6 หลักของท่านเอง: ' + mM('ตั้งรหัส PIN 6 หลักสำหรับ OPS Terminal App') + ' ไม่รับเลขซ้ำกันทั้งหมด (000000) และเลขเรียงกัน (123456, 654321)', 'แอปจะเปิดที่หน้า Terminal ครั้งต่อไปให้เลือก Division พิมพ์ชื่อ และใส่ PIN']) +
       mH('3.2 รหัส PIN ของท่าน') + mP('ไม่มีใครดู PIN ของท่านได้ แม้แต่ Super Admin หากต้องการเปลี่ยน ให้แตะชื่อของท่านที่ด้านบนของหน้าจอ เลือก <b>เปลี่ยนรหัส PIN</b> แล้วใส่ PIN ปัจจุบัน และ PIN ใหม่สองครั้ง') +
+      mP('<b>6 หลัก</b> เพื่อความปลอดภัย รหัส PIN เพิ่มเป็น 6 หลักตั้งแต่วันที่ 11 ธ.ค. 2569 PIN 4 หลักที่ตั้งไว้ก่อนวันนั้นใช้ได้ถึง 11 ก.พ. 2570 หลังจากนั้นให้เข้าสู่ระบบด้วย PIN เดิมหนึ่งครั้ง แล้วแอปจะให้ตั้ง PIN 6 หลัก บัญชี CT และ Super Admin ต้องตั้ง PIN 6 หลักเมื่อเข้าสู่ระบบครั้งแรก รหัสใช้ครั้งเดียวจาก CT ยังเป็น 4 หลัก') +
+      mP('<b>แอปไม่เก็บ PIN ไว้ในโทรศัพท์</b> แอปเก็บเพียงรหัสเซสชัน ซึ่งหมดอายุหลัง 3 ชั่วโมง หลังไม่ใช้งาน 30 นาที เมื่อออกจากระบบ เมื่อเปลี่ยน PIN หรือเมื่อ CT รีเซ็ต') +
       mH('3.3 Face ID (ทางเลือก)') + mP('บนโทรศัพท์ที่รองรับ แตะชื่อของท่านที่ด้านบนของหน้าจอ แล้วเลือก <b>เปิดใช้ Face ID</b> ครั้งต่อไปให้แตะ <b>เข้าสู่ระบบด้วย Face ID</b> รหัส PIN ยังใช้เป็นทางสำรองได้') +
       mH('3.4 ติดตั้งบนโทรศัพท์') + mP('การติดตั้งจะสร้างไอคอน OPS Terminal บนโทรศัพท์ของท่าน เปิดเต็มหน้าจอเหมือนแอป') + mP('<b>iPhone</b>') + mSt(['เปิดลิงก์ OPS Terminal ใน Safari', 'แตะปุ่มแชร์ (Share)', 'เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen)']) + mP('<b>Android</b>') + mSt(['เปิดลิงก์ OPS Terminal ในเบราว์เซอร์', 'เปิดเมนูของเบราว์เซอร์', 'เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>']) + mNt('เคล็ดลับ: บน Android อาจมีปุ่ม <b>ติดตั้ง</b> ปรากฏบนหน้า Terminal แตะปุ่มนั้นแทนได้ เมื่อติดตั้งแล้ว หน้า Terminal จะแสดงข้อความ ' + mM('ติดตั้งแอปนี้บนอุปกรณ์เครื่องนี้แล้ว')) +
       mNt('แอปนี้ใช้ภายในเท่านั้น ห้ามเผยแพร่แอปหรือ PIN นอกองค์กร', true) },
@@ -339,22 +343,22 @@ function manPages(){
       mP('แต่ละช่องใส่ได้สูงสุด <b>10 บรรทัด</b> (โดยทั่วไปประมาณ 6 บรรทัด) ตัวนับเหนือช่องแสดง ' + mM('n / 10') + ' เมื่อพิมพ์บรรทัดที่ 11 ตัวนับจะเป็นสีแดงและ <b>Save</b> จะถูกปฏิเสธพร้อมข้อความ ' + mM('Maximum is 10 lines for each signature') + ' อย่าพิมพ์คำลงท้ายของหนังสือ เพราะแอปเติมให้ หากต้องการลบชื่อตำแหน่ง ให้ลบข้อความในช่องแล้วกด Save') +
       mNt('หากช่องแสดง ' + mM('This needs SQL update 25.') + ' แสดงว่ายังไม่ได้เปิดใช้ฟีเจอร์ชื่อตำแหน่ง ให้แจ้ง CT การนำชื่อออกจากรายชื่อไม่ลบชื่อตำแหน่งที่บันทึกไว้ ชื่อตำแหน่งไม่รวมอยู่ใน Super Admin Backup และไม่บันทึกใน audit log') },
   { n: '8', en: 'FAQs', th: 'คำถามที่พบบ่อย',
-    e: mQ('Can anyone see my PIN?', 'No. PINs cannot be viewed by anyone, including Super Admins.') + mQ('How do I change my PIN?', 'Tap your name at the top of the screen and choose Change PIN.') +
+    e: mQ('Can anyone see my PIN?', 'No. PINs cannot be viewed by anyone, including Super Admins.') + mQ('How do I change my PIN?', 'Tap your name at the top of the screen and choose Change PIN.') + mQ('Why is my PIN now 6 digits?', 'For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026. A 4-digit PIN set earlier works until 11 Feb 2027.') +
       mQ('How long do I stay signed in?', 'Up to 30 minutes without use, and 3 hours at most.') + mQ('Do I acknowledge a Superseded bulletin?', 'No. It is kept as a record of issue and is not counted.') +
       mQ('I am in the GO Division and cannot acknowledge.', 'That is expected. ' + mM('GO Division does not acknowledge bulletins.')) + mQ('Who sees my acknowledgments?', 'Overall progress is visible to everyone. Details by person are for your Head of Division, the OPS Manager, CT and Super Admins.') +
       mQ('Can I share the app link?', 'Not outside the organization. It is for internal use only.'),
-    t: mQ('มีใครเห็น PIN ของฉันได้ไหม', 'ไม่ได้ ไม่มีใครดู PIN ได้ รวมถึง Super Admin') + mQ('เปลี่ยน PIN อย่างไร', 'แตะชื่อของท่านที่ด้านบนของหน้าจอ แล้วเลือกเปลี่ยนรหัส PIN') +
+    t: mQ('มีใครเห็น PIN ของฉันได้ไหม', 'ไม่ได้ ไม่มีใครดู PIN ได้ รวมถึง Super Admin') + mQ('เปลี่ยน PIN อย่างไร', 'แตะชื่อของท่านที่ด้านบนของหน้าจอ แล้วเลือกเปลี่ยนรหัส PIN') + mQ('ทำไม PIN ต้อง 6 หลัก', 'เพื่อความปลอดภัย รหัส PIN เพิ่มเป็น 6 หลักตั้งแต่วันที่ 11 ธ.ค. 2569 PIN 4 หลักที่ตั้งไว้ก่อนหน้านี้ใช้ได้ถึง 11 ก.พ. 2570') +
       mQ('อยู่ในระบบได้นานเท่าไร', 'ไม่ใช้งานได้ไม่เกิน 30 นาที และนานที่สุด 3 ชั่วโมง') + mQ('ต้องรับทราบ bulletin ที่ถูกแทนที่แล้วหรือไม่', 'ไม่ต้อง เก็บเป็นบันทึกการออกและไม่นับ') +
       mQ('ฉันอยู่ Division GO แต่รับทราบไม่ได้', 'เป็นไปตามปกติ ' + mM('Division GO ไม่ต้องกดรับทราบ Bulletin')) + mQ('ใครเห็นการรับทราบของฉันบ้าง', 'ความคืบหน้าโดยรวมทุกคนเห็นได้ รายละเอียดรายบุคคลเห็นได้โดยหัวหน้ากองของท่าน OPS Manager CT และ Super Admin') +
       mQ('แชร์ลิงก์แอปได้ไหม', 'แชร์ได้เฉพาะภายในองค์กร ห้ามส่งให้บุคคลภายนอก แอปนี้ใช้ภายในเท่านั้น') },
   { n: '9', en: 'Troubleshooting', th: 'การแก้ปัญหา',
     e: mH('9.1 Forgot your PIN') + mP('The sign-in screen says ' + mM('Forgot your PIN? Please contact CT.') + ' You cannot reset it yourself.') +
-      mSt(['Contact CT: ' + MAN_CT + '.', 'CT resets your PIN. The old PIN is cleared and CT gives you a new 4-digit one-time code.', 'Open the app, choose your name and enter the code.', 'Create a new PIN.']) +
+      mSt(['Contact CT: ' + MAN_CT + '.', 'CT resets your PIN. The old PIN is cleared and CT gives you a new 4-digit one-time code.', 'Open the app, choose your division, type your name and enter the code.', 'Create a new 6-digit PIN.']) +
       mNt('<b>You know your PIN but want a new one?</b> Sign in and use Change PIN (section 3.2).') +
       mNt('<b>Code not used within 3 days?</b> It expires. Ask CT for a new one.') +
       mNt('<b>Face ID users:</b> after a new PIN, sign in with the PIN, then turn Face ID on again.'),
     t: mH('9.1 ลืมรหัส PIN') + mP('หน้าเข้าสู่ระบบแสดง ' + mM('ลืมรหัส PIN? กรุณาติดต่อ CT') + ' ท่านรีเซ็ตเองไม่ได้') +
-      mSt(['ติดต่อ CT: ' + MAN_CT, 'CT รีเซ็ต PIN ให้ PIN เดิมจะถูกล้าง และ CT ให้รหัสใช้ครั้งเดียว 4 หลักใหม่', 'เปิดแอป เลือกชื่อ และใส่รหัส', 'ตั้ง PIN ใหม่']) +
+      mSt(['ติดต่อ CT: ' + MAN_CT, 'CT รีเซ็ต PIN ให้ PIN เดิมจะถูกล้าง และ CT ให้รหัสใช้ครั้งเดียว 4 หลักใหม่', 'เปิดแอป เลือก Division พิมพ์ชื่อ และใส่รหัส', 'ตั้ง PIN ใหม่ 6 หลัก']) +
       mNt('<b>จำ PIN ได้แต่ต้องการเปลี่ยน?</b> เข้าสู่ระบบแล้วใช้ เปลี่ยนรหัส PIN (ข้อ 3.2)') +
       mNt('<b>ไม่ได้ใช้รหัสภายใน 3 วัน?</b> รหัสจะหมดอายุ ขอรหัสใหม่จาก CT') +
       mNt('<b>ผู้ใช้ Face ID:</b> หลังตั้ง PIN ใหม่ ให้เข้าสู่ระบบด้วย PIN แล้วเปิด Face ID อีกครั้ง') },
@@ -376,7 +380,8 @@ function manPages(){
         [mM('You were signed out because the app was not used for 30 minutes.'), 'Sign in again. Sessions also end after 3 hours.'],
         [mM('The system is temporarily unavailable. Please try again in a few minutes.'), 'Wait a few minutes, then tap Try again.'],
         [mM('Face ID did not work. Please use your PIN.'), 'Use your PIN. If your PIN changed, turn Face ID on again.'],
-        ['Your name is not in the list', 'Ask CT to add you.'],
+        [mM('Name not found in this division'), 'Check the division and the spelling. Use first name + first letter of surname (John S.), or two letters if a colleague has the same (John Sw.). If it still fails, ask CT.'],
+        [mM('This PIN is too easy to guess (same digit, or numbers in a row). Please choose a different one.'), 'Choose a PIN that is not the same digit repeated and not numbers in a row, such as 482913.'],
         ['A SharePoint link asks you to sign in', 'Sign in with your Microsoft account (chapter 2).']]),
     t: mH('9.3 ปัญหาอื่น ๆ') + mTb(['สิ่งที่เห็น', 'วิธีแก้'], [
         [mM('รหัสใช้ครั้งเดียวหมดอายุแล้ว กรุณาขอรหัสใหม่จาก CT'), 'รหัสใช้ได้ 3 วัน ขอรหัสใหม่จาก CT'],
@@ -386,7 +391,8 @@ function manPages(){
         [mM('ระบบออกจากระบบให้อัตโนมัติ เนื่องจากไม่มีการใช้งานเกิน 30 นาที'), 'เข้าสู่ระบบอีกครั้ง เซสชันสิ้นสุดเมื่อครบ 3 ชั่วโมงด้วย'],
         [mM('ระบบไม่พร้อมใช้งานชั่วคราว กรุณาลองใหม่ในอีกสักครู่'), 'รอสักครู่ แล้วกด Try again'],
         [mM('Face ID ใช้งานไม่ได้ กรุณาใช้รหัส PIN'), 'ใช้ PIN หาก PIN เปลี่ยน ให้เปิด Face ID อีกครั้ง'],
-        ['ไม่พบชื่อของท่านในรายการ', 'แจ้ง CT เพิ่มชื่อ'],
+        [mM('ไม่พบชื่อนี้ใน Division ที่เลือก'), 'ตรวจสอบ Division และการสะกดชื่อ ใช้ชื่อต้น + อักษรตัวแรกของนามสกุล (John S.) หรือ 2 ตัวหากซ้ำกัน (John Sw.) หากยังไม่ได้ ให้แจ้ง CT'],
+        [mM('รหัส PIN นี้เดาง่ายเกินไป (เลขซ้ำกันทั้งหมด หรือเลขเรียงกัน) กรุณาเลือกรหัสอื่น'), 'เลือก PIN ที่ไม่ใช่เลขซ้ำกันทั้งหมดและไม่ใช่เลขเรียงกัน เช่น 482913'],
         ['ลิงก์ SharePoint ขอให้ลงชื่อเข้าใช้', 'ลงชื่อเข้าใช้ด้วยบัญชี Microsoft (บทที่ 2)']]) },
   { n: '10', en: 'Support and contact', th: 'การขอความช่วยเหลือและติดต่อ',
     e: mP('For any problem with sign-in, codes, access or bulletins, contact CT first.') + mNt('<b>Ask CT</b><br>ops_ct@caat.or.th') +
