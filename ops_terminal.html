@@ -2309,7 +2309,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="hin">
     <div class="logo"><svg viewBox="0 0 100 100" width="44" height="44" role="img" aria-label="OPS Terminal"><rect width="100" height="100" rx="22" fill="#1a2e4a"/><path d="M0,-20 C2,-20 3,-17 3,-12 L3,-4 L20,6 L20,10 L3,5 L3,13 L8,17 L8,20 L0,18 L-8,20 L-8,17 L-3,13 L-3,5 L-20,10 L-20,6 L-3,-4 L-3,-12 C-3,-17 -2,-20 0,-20 Z" transform="translate(50,34) rotate(45) scale(0.95)" fill="#2a9d8f"/><path d="M26.7 82.33C33.33 82.33 38.46 77.8 38.46 69.65C38.46 61.48 33.33 56.93 26.7 56.93C20.05 56.93 14.92 61.48 14.92 69.65C14.92 77.77 20.05 82.33 26.7 82.33ZM26.7 77.19C23.1 77.19 20.91 74.53 20.91 69.65C20.91 64.75 23.1 62.08 26.7 62.08C30.29 62.08 32.48 64.73 32.48 69.65C32.48 74.53 30.29 77.19 26.7 77.19ZM42.76 82H48.62V74.28H52.72C58.4 74.28 61.9 70.91 61.9 65.81C61.9 60.75 58.47 57.26 52.89 57.26H42.76ZM48.62 69.65V62.01H51.64C54.4 62.01 55.83 63.49 55.83 65.81C55.83 68.1 54.4 69.65 51.66 69.65ZM75.47 82.33C81.6 82.33 85.25 79.53 85.25 74.83C85.25 70.88 82.48 68.49 77.7 67.44L75.55 66.94C73.35 66.44 71.9 65.71 71.9 64.19C71.9 62.81 73.11 61.8 75.45 61.8C77.81 61.8 79.12 62.84 79.29 64.63H84.92C84.85 60.05 81.2 56.93 75.47 56.93C69.86 56.93 65.84 60 65.84 64.58C65.84 68.3 68.43 70.45 72.7 71.42L75.32 72.04C78.03 72.65 79.32 73.4 79.32 74.81C79.32 76.39 77.83 77.47 75.4 77.47C72.73 77.47 70.96 76.24 70.82 73.83H65.19C65.29 79.54 69.28 82.33 75.47 82.33Z" fill="#e8eff8"/></svg></div>
-    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v2.1</span></div></div>
+    <div class="ht"><h1 id="appTitle">OPS Terminal</h1><div class="sub">CT / OPS &middot; <span class="appv">v2.2</span></div></div>
     <div id="stat"><span id="conn">...</span></div>
     <button class="langbtn" id="searchBtn" onclick="openSearch()" aria-label="Search" title="Search (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
     <button class="langbtn" id="acctBtn" onclick="acctMenu(event)" aria-label="Account" hidden></button>
@@ -2320,7 +2320,7 @@ header.hd #stat #conn.ok{font-size:9px;letter-spacing:.4px}header.hd #stat #conn
 </header>
 <nav id="nav"></nav>
 <main class="wrap" id="view"></main>
-<footer class="appfoot">OPS Terminal &middot; <span class="appv">v2.1</span></footer>
+<footer class="appfoot">OPS Terminal &middot; <span class="appv">v2.2</span></footer>
 <div id="miniBar"></div>
 <div id="toasts"></div>
 <div id="modalRoot"></div>
@@ -2360,7 +2360,7 @@ function mgrOut(v){
   };
 })();
 
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 document.querySelectorAll('.appv').forEach(function(e){ e.textContent = 'v' + APP_VERSION; });   // the labels under the title and in the footer always follow the real version
 const CFG = {
   divOrder: ['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],
@@ -2615,7 +2615,7 @@ async function sessRestore(){
   head = null; headAuto = null;
   sessStart = o.ts; lastAct = Math.max(lastAct, o.la || o.ts); SOUT = '';
   me = { id: sel.id, name: sel.name, division: sel.division, pin: String(o.pin), list: r.data.bulletins, roles: r.data.roles || {} };
-  await loadExtra();
+  await loadExtra(); await loadStaff();
   await loadGates(); await loadCardColors();
   if(isCT()) await loadAdmin(true);
   myFilter = 'pending'; deepApply(); sessSave(); render(); PR.bad = 0; prBeat(); prOpen();
@@ -2890,9 +2890,9 @@ function confirmDialog(title, body, okLabel, cancelLabel, danger){
 
 /* ====================== DATA LOADING ====================== */
 async function loadPublic(){
-  const res = await Promise.all([rpc('ack_public_overview'), rpc('ack_public_staff')]);
-  if(res[0].error || res[1].error){ pubError = true; }
-  else { pub = res[0].data; staffList = res[1].data; pubError = false; }
+  const res = await Promise.all([rpc('ack_public_overview')]);
+  if(res[0].error){ pubError = true; }
+  else { pub = res[0].data; pubError = false; }
   pubLoaded = true;
   render();
 }
@@ -2919,7 +2919,7 @@ async function fetchAll(withStaff){
   const o = {}, jobs = [];
   jobs.push(rpc('ack_public_overview').then(function(r){ o.pub = r; }));
   jobs.push(softRpc('ack_banner_get').then(function(r){ o.banner = r; }));
-  if(withStaff || !me) jobs.push(rpc('ack_public_staff').then(function(r){ o.staff = r; }));
+  if(me && (withStaff || !staffList.length)) jobs.push(staffRpc().then(function(r){ o.staff = r; }));
   if(me){
     jobs.push(rpc('ack_my_bulletins', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.mine = r; }));
     jobs.push(rpc('ack_extra_data', { p_staff_id: me.id, p_pin: me.pin }).then(function(r){ o.extra = r; }));
@@ -3326,7 +3326,7 @@ async function loadMine(){
   const r = await rpc('ack_my_bulletins', { p_staff_id: me.id, p_pin: me.pin });
   if(!r.error && r.data.ok){ me.list = r.data.bulletins; render(); }
 }
-function meSignOut(){ siRevoke(); mnFlush(); sessClear(); pfReset(); signOutClean(); GATES = []; gatesState = 'idle'; GL.st = null; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = siBlank(); render(); }
+function meSignOut(){ siRevoke(); staffList = []; mnFlush(); sessClear(); pfReset(); signOutClean(); GATES = []; gatesState = 'idle'; GL.st = null; BUILTIN = { ack: { letter: 'A', no: 1 } }; ACT.state = 'idle'; ACT.days = {}; ACT.people = []; ACT.sel = {}; ACT.canEdit = false; LOA.state = 'idle'; LOA.ops = []; LOA.res = []; LOA.view = 'list'; LOA.hist = []; GP.drag = null; BNA.state = 'idle'; HC.state = 'idle'; LOA.kick = false; tmDivSel = ''; tmLoad = 0; batch = { on: false, sel: {} }; setLeaves([]); TERM_GR = -1; sessStart = 0; me = null; head = null; headAuto = null; admin = null; comp = null; superData = null; signin = siBlank(); render(); }
 /* QC: nothing private stays on screen or in memory after a sign-out (timed, idle, another tab or by hand) */
 function signOutClean(){
   try { if(PR.panel){ clearInterval(PR.panel); PR.panel = null; } PR.udata = null; PR.last = ''; } catch(e) {}
@@ -3442,13 +3442,7 @@ function renderAckForm(){
           '<p class="center" style="margin:10px 0 0"><button class="btn ghost sm" onclick="meSignOut()">' + esc(t('not_you')) + '</button></p>';
     el.innerHTML = h2; updateBtn(); return;
   }
-  let h = identityHTML(form, { div: 'onDiv', name: 'onName', pin: 'onPin', enter: 'onAckClick', id: '', noPin: function(x){ return isGoDiv(x.division); } }).html;
-  if(goNo){ el.innerHTML = h + '<div class="msg info">' + esc(t('go_no_ack')) + '</div>'; return; }
-  if(form.msg){ h += '<div class="msg ' + form.msg.kind + '">' + esc(form.msg.text) + '</div>'; }
-  const fsid = Number(form.staffId) || 0;
-  h += (fsid ? quizNoteHTML(b, fsid) : '') + '<button class="btn wide" id="ackBtn" onclick="onAckClick()" disabled>' + esc(form.busy ? t('wait') : (needsQuiz(b, fsid) ? t('quiz_take') : t('ack_btn'))) + '</button>';
-  el.innerHTML = h;
-  updateBtn();
+  el.innerHTML = '<div class="msg info" style="margin:0 0 12px">' + ico('lock', 15) + ' ' + esc(t('ack_signin', { n: b.number })) + '</div><div id="signinForm"></div>'; renderSignin(); return;
 }
 function onDiv(v){ form.div = v; form.staffId = ''; form.pin = ''; form.pin2 = ''; form.code = ''; form.msg = null; renderAckForm(); }
 function onName(v){
@@ -7182,7 +7176,7 @@ function termRunwayHTML(){
 
 
 /* ====================== VERSION CHANGE LOG ====================== */
-const CHANGELOG = [{"v": "2.1", "date": "11 Dec 2026", "items": ["Sign-in now uses your division and your typed name, then your PIN. The name is not case sensitive, extra spaces are ignored and the full stop is optional. Example: John Smith = John S., John Swatch = John Sw. Needs SQL update 40.", "New and changed PINs have 6 digits. The same digit repeated (000000) and numbers in a row (123456, 654321) are not accepted. For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026.", "Existing 4-digit PINs keep working until 11 Feb 2027. After that you sign in once with your old PIN and choose a 6-digit PIN. CT and Super Admin accounts choose a 6-digit PIN at their first sign-in. CT one-time codes stay at 4 digits.", "The app no longer keeps your PIN on the phone. It keeps a session key that ends after 3 hours, after 30 minutes without use, when you sign out, when you change your PIN, or when CT resets it.", "The audit log can no longer be edited or erased. PIN set, change and reset by CT are now logged, and so is every acknowledgment time set by a Super Admin (who, bulletin, person, old time, new time, reason if given).", "Manage Staff will not allow two people in one division to have the same name, because sign-in uses the name."]}, {"v": "2.0", "date": "10 Dec 2026", "items": ["New look for the Terminal home. One card holds your greeting, a clock with rolling seconds, this week's days and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the old welcome, My day and bulletin status cards, and the Acting OPS Manager and gates stay below it.", "Tap your name for a lightning strike that changes your colour: blue, red, green, white, purple, pink or gold. The card background, the airport sign and the gates take the same colour. Your colour is kept on this device. The old Text colour picker on the gates is gone.", "One quiet ribbon line under the date replaces the rolling text bar and the occasion banner. It shows a friendly phrase, and on occasion days it shows the banner in your colour. The Plane animation is removed from the Super Admin banner list. A banner saved with Plane now shows as Shine.", "The runway animation is off by default. Switch it on with the cockpit button on the card. The daytime sky is dimmed in dark mode.", "Tiles react to a touch or a mouse: a soft press effect and a lift when the mouse is over them.", "LOA reservation has a My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device."]}, {"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
+const CHANGELOG = [{"v": "2.2", "date": "11 Dec 2026", "items": ["A PIN is now accepted only at sign-in, when you create your first PIN and when you change it. Everything else uses the session key, so a PIN can no longer be tried against the other functions. Needs SQL update 41.", "Names and divisions are no longer readable before you sign in. The sign-in screen lists only the divisions. After you sign in, search and the people lists work as before.", "A bulletin link now opens the sign-in screen with the line 'Sign in to acknowledge bulletin ...'. After you sign in you land on that bulletin. If you are already signed in, it opens at once. The old form with the name list is removed.", "Face ID is kept. After this update, sign in with your PIN once and turn Face ID on again if the button is gone."]}, {"v": "2.1", "date": "11 Dec 2026", "items": ["Sign-in now uses your division and your typed name, then your PIN. The name is not case sensitive, extra spaces are ignored and the full stop is optional. Example: John Smith = John S., John Swatch = John Sw. Needs SQL update 40.", "New and changed PINs have 6 digits. The same digit repeated (000000) and numbers in a row (123456, 654321) are not accepted. For security reasons, the PIN has been increased to 6 digits on 11 Dec 2026.", "Existing 4-digit PINs keep working until 11 Feb 2027. After that you sign in once with your old PIN and choose a 6-digit PIN. CT and Super Admin accounts choose a 6-digit PIN at their first sign-in. CT one-time codes stay at 4 digits.", "The app no longer keeps your PIN on the phone. It keeps a session key that ends after 3 hours, after 30 minutes without use, when you sign out, when you change your PIN, or when CT resets it.", "The audit log can no longer be edited or erased. PIN set, change and reset by CT are now logged, and so is every acknowledgment time set by a Super Admin (who, bulletin, person, old time, new time, reason if given).", "Manage Staff will not allow two people in one division to have the same name, because sign-in uses the name."]}, {"v": "2.0", "date": "10 Dec 2026", "items": ["New look for the Terminal home. One card holds your greeting, a clock with rolling seconds, this week's days and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the old welcome, My day and bulletin status cards, and the Acting OPS Manager and gates stay below it.", "Tap your name for a lightning strike that changes your colour: blue, red, green, white, purple, pink or gold. The card background, the airport sign and the gates take the same colour. Your colour is kept on this device. The old Text colour picker on the gates is gone.", "One quiet ribbon line under the date replaces the rolling text bar and the occasion banner. It shows a friendly phrase, and on occasion days it shows the banner in your colour. The Plane animation is removed from the Super Admin banner list. A banner saved with Plane now shows as Shine.", "The runway animation is off by default. Switch it on with the cockpit button on the card. The daytime sky is dimmed in dark mode.", "Tiles react to a touch or a mouse: a soft press effect and a lift when the mouse is over them.", "LOA reservation has a My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device."]}, {"v": "1.11", "date": "10 Dec 2026", "items": ["New Terminal home card: greeting, clock with rolling seconds, this week's days, and tiles for Bulletins, My LOA, the Manual and your most urgent bulletin. It replaces the separate welcome, My day and bulletin status cards.", "The runway animation is now off by default. Turn it on or off with the cockpit button at the top right of the card. Your choice is kept on this device.", "Tap your name to change its colour (blue, red, green, white, purple, pink, gold). The card background changes to match. Your colour is kept on this device.", "LOA reservation has a new My AOCs filter. Tap Edit my AOCs and tick the operators you look after. The list is saved to your account (needs SQL update 38) with a copy on this device, and the page remembers the filter you last used.", "In dark mode the daytime runway sky is dimmed."]}, {"v": "1.10", "date": "8 Dec 2026", "items": ["Overview totals and My performance now leave out people who are not in reports, the same as the rest of the app. This needs SQL update 27 in the database.", "A person who left but was included by hand by a Super Admin is now also counted in My performance rankings."]}, {"v": "1.9", "date": "8 Dec 2026", "items": ["Data Controls (Super Admin Only) hides people who are not in reports by default. Choose Show people not in reports in its filters to see and correct their records.", "Fix: Data Controls and Set acknowledgment time showed the acknowledgment time of a person not in reports as empty. They now read the real time from the database."]}, {"v": "1.8", "date": "8 Dec 2026", "items": ["People who left (Inactive) are now left out of reports, dashboards and totals by default. A Super Admin can include them again with Include in reports in Edit. Unticking Active also unticks Include in reports.", "Fixes from the pre-release check: a revised bulletin no longer re-assigns people who have left; the staff sheet in the Excel report leaves out people who are not in reports; and see the further fixes below."]}, {"v": "1.7", "date": "8 Dec 2026", "items": ["New look for the section headers: a taller coloured header with a gradient tab strip. The colour changes with the tab you open.", "Manage staff: the PIN overview now has four panels (PIN active, No code yet, Code sent, Locked) with Issue codes, Renew codes and Unlock buttons. The separate Codes for everyone card is gone.", "Issue codes and draft messages now includes GO staff.", "Emails and messages no longer include a signature by default. Tick Include signature at the bottom to add it.", "Add a person no longer has the GO access box. Only the Super Admin can give GO access, from the person's row.", "Super Admin can untick Include in reports on a person (for example someone who has left). They are then left out of every report, dashboard and total, and their history stays in the database. This needs SQL update 26."]}, {"v": "1.6", "date": "8 Dec 2026", "items": ["In Thai, Gate is now ประตูขึ้นเครื่อง (it was ประตูทางออก) on the Terminal, in the empty-gates note and in the LOA reservation and Acting OPS Manager headers.", "The version shown under the title and in the footer now always follows the real version (it was stuck at v1.4)."]}, {"v": "1.5", "date": "8 Dec 2026", "items": ["Manage staff has a new overview at the top: total, active and inactive people, PIN status counts (including Locked) and people per division. Tap a count to filter the list.", "Staff cards are tidier, especially on the phone. Each shows the name with a HEAD | CT or MANAGER | OPS badge, then Access, PIN and Status rows. The division code sits at the top right, except when the badge already shows it.", "New labels: Super Admin has a black and blue glow, PIN active is teal with a key icon, Active is lime green, Inactive is red, and GO access shows who can edit the Acting OPS Manager calendar. The role filter has a GO access choice.", "In Thai, the manual is now called \u0e04\u0e39\u0e48\u0e21\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19."]}, {"v": "1.4", "date": "8 Dec 2026", "items": ["The TH and EN labels of the acting signatures now show a small Thai or British flag, in the editor and in the View Signatures window.", "In Thai, ลายมือชื่อ is now ชื่อตำแหน่ง (name and position), because the block holds a name and title, not a signature."]}, {"v": "1.3", "date": "8 Dec 2026", "items": ["Super Admin Only: signatures are now set inside the Acting OPS Managers card. Press Edit signatures next to a name and the four boxes open under that person. One person is open at a time, and the separate Acting signatures card is gone."]}, {"v": "1.2", "date": "8 Dec 2026", "items": ["Acting OPS Manager calendar: double-click, right-click or press and hold a selected day (one day or many) to open Assign Acting OPS Manager straight away. The menu shows how many days are selected.", "New View Signatures button under the calendar. It shows each person's signature for an internal memo and for an official CAAT letter, in Thai and English, with a Copy button. The letter adds its closing line by itself.", "Super Admin Only has a new Acting signatures card (under Acting OPS Managers) to set them, up to 10 lines each. Needs SQL update 25."]}, {"v": "1.1", "date": "7 Dec 2026", "items": ["Staff list: Edit, Unlock, Reset PIN or Issue code, Make or Remove OPS Manager and On Leave are now in one three-dot menu on every row. On the phone, swipe a row right for Edit and left for Reset PIN (Issue code when there is no PIN yet). Reset PIN still asks you to confirm first.", "The Leave action is now called On Leave."]}, {"v": "1.0", "date": "7 Dec 2026", "items": ["Production release."]}];
 function changelogHTML(){
   if(!CL.open) return '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Show</button>') + '</div>';
   let h = '<div class="card">' + ch('file', 'Change log', '<span class="chip blue">v' + esc(APP_VERSION) + '</span> <button class="btn ghost sm" onclick="clTog()">Hide</button>');
@@ -10933,7 +10927,7 @@ async function siGo(){
   if(lst.error || !lst.data || !lst.data.ok){ S.msg = { kind: 'error', text: t('unavailable') }; renderSignin(); return; }
   head = null; headAuto = null;
   me = { id: d.id, name: d.name, division: d.division, pin: d.token, rawPin: pin, list: lst.data.bulletins, roles: lst.data.roles || d.roles || {} };
-  await loadExtra();
+  await loadExtra(); await loadStaff();
   await loadGates(); await loadCardColors();
   if(isCT()) await loadAdmin(true);
   try { localStorage.setItem('ackStaff', String(d.id)); localStorage.setItem('ackWho', JSON.stringify({ dv: d.division, nm: d.name })); } catch(e) {}
@@ -11001,6 +10995,51 @@ function adDupName(n, d, id){
   return (admin && admin.staff || []).filter(function(x){ return x.id !== id && x.active && x.division === d && siNorm2(x.name) === q; })[0] || null;
 }
 signin = siBlank();
+
+/* ====================== v2.2: SECURITY STEP 2 - no public staff list, acknowledge-by-link signs in first ====================== */
+Object.assign(I.en, { ack_signin: 'Sign in to acknowledge bulletin {n}' });
+Object.assign(I.th, { ack_signin: 'เข้าสู่ระบบเพื่อรับทราบ Bulletin {n}' });
+/* The staff list is read only after sign-in (ack_staff_list). Before SQL update 41 it falls back to the old public list. */
+async function staffRpc(){
+  if(!me) return { data: [] };
+  let r = await softRpc('ack_staff_list', { p_staff_id: me.id, p_pin: me.pin });
+  if(r.missing) r = await softRpc('ack_public_staff');
+  if(r.error) return { error: r.error };
+  return { data: Array.isArray(r.data) ? r.data : [] };
+}
+async function loadStaff(){ const r = await staffRpc(); if(!r.error) staffList = r.data; }
+/* Face ID without a public list: it uses the name and division remembered on this phone */
+function faceWho(){ try { return JSON.parse(localStorage.getItem('ackWho') || 'null'); } catch(e) { return null; } }
+function faceTarget(){
+  if(!faceSupported()) return '';
+  let id = ''; try { id = localStorage.getItem('ackStaff') || ''; } catch(e) {}
+  const w = faceWho();
+  if(!id || !w || !faceAll()[String(id)]) return '';
+  if(signin.div !== w.dv || siNorm2(signin.nm) !== siNorm2(w.nm)) return '';
+  return String(id);
+}
+function faceBtnHTML(){
+  const id = faceTarget(); if(!id) return '';
+  const icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M9 10v1.5M15 10v1.5M12 10v3.5h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></svg>';
+  return '<button class="btn ghost wide facebtn" type="button" onclick="faceGo()"' + (signin.busy ? ' disabled' : '') + '>' + icon + esc(t('face_btn')) + '</button><div class="facor">' + esc(signin.nm) + ' &middot; ' + esc(t('face_or')) + '</div>';
+}
+async function faceGo(){
+  const id = faceTarget(); if(!id || signin.busy) return;
+  const ent = faceAll()[String(id)]; if(!ent) return;
+  const w = faceWho(); if(!w) return;
+  let pin = '';
+  try {
+    const a = await navigator.credentials.get(faceGetOpts(unb64u(ent.cid), unb64u(ent.salt)));
+    const e = a.getClientExtensionResults(), prf = e.prf && e.prf.results && e.prf.results.first; if(!prf) throw new Error('noprf');
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(ent.iv) }, await faceKey(prf), unb64u(ent.ct));
+    pin = String(JSON.parse(new TextDecoder().decode(pt)).pin || '');
+  } catch(e){
+    signin.msg = { kind: 'error', text: t(e && e.name === 'NotAllowedError' ? 'face_cancel' : 'face_fail') }; renderSignin(); return;
+  }
+  signin.mode = 'in'; signin.div = w.dv; signin.nm = w.nm; signin.pin = pin; signin.npin = ''; signin.pin2 = ''; signin.code = '';
+  await siGo();
+  if(!me && (signin.mode || 'in') === 'in'){ faceDrop(id); signin.pin = ''; signin.msg = { kind: 'error', text: t('face_stale') }; renderSignin(); }
+}
 
 </script>
 </body>
