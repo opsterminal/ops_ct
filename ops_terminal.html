@@ -5200,7 +5200,7 @@ function adSuperHTML(){
   let h = roleCard('Super admins', 'super', '');
   h += roleCard('CT access', 'ct', '');
   h += roleCard('OPS Managers', 'manager', t('mgr_note'));
-  h += actEligCardHTML();
+  h += actEligCardHTML() + sgOffCardHTML();
   h += roleCard('GO (Acting OPS Manager calendar)', 'go', t('go_note'));
   h += permCardHTML();
   h += batchSetCardHTML();
@@ -9269,7 +9269,6 @@ document.addEventListener('pointercancel', actLpStop);
 const SIG = { state: 'idle', rows: {}, kick: false };
 const SIGV = { id: null, l: 'th', k: 'memo' };
 const SGE = { id: null, d: null };
-const SG_CLOSE = { th: 'ขอแสดงความนับถือ', en: 'Yours sincerely,' };
 const SG_KEYS = ['memo_th', 'memo_en', 'letter_th', 'letter_en'];
 function sgRow(id){ return SIG.rows[id] || { memo_th: '', memo_en: '', letter_th: '', letter_en: '' }; }
 function sgLines(v){ const s = String(v || '').replace(/\s+$/, ''); return s ? s.split('\n').length : 0; }
@@ -9288,7 +9287,7 @@ function sgHeads(){
 function sgBlock(id, kind, lang){
   const body = String(sgRow(id)[kind + '_' + lang] || '').replace(/\s+$/, '');
   if(!body) return '';
-  return kind === 'letter' ? SG_CLOSE[lang] + '\n' + body : body;
+  return body;
 }
 async function sgOpen(){
   if(!me) return;
@@ -9316,7 +9315,7 @@ function sgRender(){
       SIGV.id = hs.some(function(x){ return x.id === todayAct; }) ? todayAct : (withSig || hs[0]).id;
     }
     h += '<select aria-label="' + esc(t('sg_t')) + '" onchange="sgPick(this.value)">' + hs.map(function(x){
-      return '<option value="' + x.id + '"' + (x.id === SIGV.id ? ' selected' : '') + '>' + esc(x.name + (x.division ? ' · ' + x.division : '') + (x.id === todayAct ? ' (' + t('sg_acting') + ')' : '')) + '</option>';
+      return '<option value="' + x.id + '"' + (x.id === SIGV.id ? ' selected' : '') + '>' + esc(x.name + (x.division ? ' · ' + x.division : '') + (x.official ? ' (' + t('sg_official') + ')' : (x.id === todayAct ? ' (' + t('sg_acting') + ')' : ''))) + '</option>';
     }).join('') + '</select>';
     h += '<div class="sgbar"><div class="seg sgsw"><button type="button" class="' + (SIGV.k === 'memo' ? 'on' : '') + '" onclick="sgSet(\'k\',\'memo\')">' + esc(t('sg_memo')) + '</button><button type="button" class="' + (SIGV.k === 'letter' ? 'on' : '') + '" onclick="sgSet(\'k\',\'letter\')">' + esc(t('sg_letter')) + '</button></div>' +
       '<div class="seg"><button type="button" class="' + (SIGV.l === 'th' ? 'on' : '') + '" onclick="sgSet(\'l\',\'th\')">' + sgFlag('th') + 'TH</button><button type="button" class="' + (SIGV.l === 'en' ? 'on' : '') + '" onclick="sgSet(\'l\',\'en\')">' + sgFlag('en') + 'EN</button></div></div>';
@@ -9350,7 +9349,7 @@ function sgPanelHTML(id){
   if(SIG.state !== 'ok') return spinner();
   const d = SGE.d || sgRow(id);
   const lab = { memo_th: 'Internal memo · TH', memo_en: 'Internal memo · EN', letter_th: 'Official CAAT letter · TH', letter_en: 'Official CAAT letter · EN' };
-  return '<p class="muted" style="margin:6px 0 0">Up to 10 lines each, in Thai and English. The letter adds its closing line by itself.</p><div class="sgg" id="sgBox">' + SG_KEYS.map(function(k){
+  return '<p class="muted" style="margin:6px 0 0">Up to 10 lines each, in Thai and English. The text is copied exactly as you type it.</p><div class="sgg" id="sgBox">' + SG_KEYS.map(function(k){
     return '<div><div class="row" style="justify-content:space-between;margin:10px 0 4px"><label class="lbl" style="margin:0" for="sg_' + k + '">' + sgFlag(k.slice(-2)) + lab[k] + '</label><span id="sgc_' + k + '">' + sgCntHTML(d[k]) + '</span></div><textarea class="hota" id="sg_' + k + '" rows="5" style="min-height:96px" oninput="sgCount(\'' + k + '\')">' + esc(d[k] || '') + '</textarea></div>';
   }).join('') + '</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost sm" onclick="sgClose()">Close</button><button class="btn sm" onclick="sgSave()">Save</button></div>';
 }
@@ -10079,11 +10078,11 @@ function actEligCardHTML(){
   if(ACT.state !== 'ok') return h + (ACT.state === 'error' ? '<div class="msg error">The list could not be loaded.</div>' : spinner()) + '</div>';
   const el = (ACT.elig || []).filter(function(x){ return x && x.id; }).slice().sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || '')); });
   if(isSuper() && SIG.state === 'idle' && !SIG.kick){ SIG.kick = true; loadSig().then(function(){ SIG.kick = false; if(tab === 'admin') render(); }, function(){ SIG.kick = false; }); }
-  if(SGE.id && !el.some(function(x){ return x.id === SGE.id; })){ SGE.id = null; SGE.d = null; }
+  if(SGE.id && !el.some(function(x){ return x.id === SGE.id; }) && !sgOffIds()[SGE.id]){ SGE.id = null; SGE.d = null; }
   h += el.length ? '<div class="tablewrap"><table><thead><tr><th>Name</th><th>Division</th><th></th></tr></thead><tbody>' + el.map(function(x){
-    const open = isSuper() && SGE.id === x.id, n = SIG.state === 'ok' ? sgSetN(x.id) : -1;
+    const open = isSuper() && SGE.id === x.id && !sgOffIds()[x.id], n = SIG.state === 'ok' ? sgSetN(x.id) : -1;
     return '<tr><td><b>' + esc(x.name) + '</b>' + (n >= 0 ? '<div class="sgmini' + (n === 4 ? ' ok' : '') + '">Signatures: ' + n + ' of 4 set</div>' : '') + '</td><td>' + divTag(x.division) + '</td><td><div class="sgbt">' +
-      (isSuper() ? '<button class="btn sm ghost" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="sgToggle(' + x.id + ')">' + ico('sig', 15) + (open ? 'Close' : 'Edit signatures') + '</button>' : '') +
+      (isSuper() && !sgOffIds()[x.id] ? '<button class="btn sm ghost" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="sgToggle(' + x.id + ')">' + ico('sig', 15) + (open ? 'Close' : 'Edit signatures') + '</button>' : '') +
       '<button class="btn sm c-red" onclick="aclSet(' + x.id + ',false)">Remove</button></div></td></tr>' +
       (open ? '<tr class="sgx"><td colspan="3">' + sgPanelHTML(x.id) + '</td></tr>' : '');
   }).join('') + '</tbody></table></div>' : '<div class="hint">Nobody is on the list yet. Add a name below.</div>';
@@ -11140,6 +11139,47 @@ async function updCheck(force){
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') updCheck(false); });
   window.addEventListener('online', function(){ updCheck(false); });
 })();
+
+/* v2.5 (no version change): signatures are copied exactly as typed; OPS Manager (Official) signatures */
+Object.assign(I.en, { sg_official: 'OPS Manager, Official' });
+Object.assign(I.th, { sg_official: 'ผจก.OPS ทางการ' });
+function sgOffList(){
+  const out = [], seen = {};
+  const add = function(id, name, division){ id = Number(id); if(id && !seen[id]){ seen[id] = 1; out.push({ id: id, name: name || '', division: division || '', official: true }); } };
+  (admin && admin.staff ? admin.staff : []).forEach(function(s){ if(s && s.active && s.is_manager) add(s.id, s.name, s.division); });
+  if(!out.length){
+    const known = {}; (ACT.elig || []).concat(ACT.people || []).forEach(function(p){ if(p && p.id) known[p.id] = 1; });
+    Object.keys(SIG.rows || {}).forEach(function(k){
+      if(known[k] || !SG_KEYS.some(function(c){ return String(SIG.rows[k][c] || '').trim(); })) return;
+      const p = (staffList || []).filter(function(s){ return String(s.id) === String(k); })[0];
+      if(p) add(p.id, p.name, p.division);
+    });
+  }
+  return out.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
+}
+function sgOffIds(){ const o = {}; sgOffList().forEach(function(x){ o[x.id] = true; }); return o; }
+function sgHeads(){
+  const off = sgOffList(), on = {}; off.forEach(function(x){ on[x.id] = 1; });
+  const src = ACT.eligOk ? ACT.elig : ACT.people, seen = {}, out = [];
+  (src || []).forEach(function(p){ if(p && p.id && !seen[p.id] && !on[p.id]){ seen[p.id] = 1; out.push({ id: p.id, name: p.name || '', division: p.division || '' }); } });
+  out.sort(function(a, b){ return String(a.name).localeCompare(String(b.name)); });
+  return off.concat(out);
+}
+function sgOffCardHTML(){
+  if(!isSuper()) return '';
+  if(SIG.state === 'idle' && !SIG.kick){ SIG.kick = true; loadSig().then(function(){ SIG.kick = false; if(tab === 'admin') render(); }, function(){ SIG.kick = false; }); }
+  const el = sgOffList();
+  if(SGE.id && !el.some(function(x){ return x.id === SGE.id; }) && !(ACT.elig || []).some(function(x){ return x.id === SGE.id; })){ SGE.id = null; SGE.d = null; }
+  let h = '<div class="card acl2" id="offCard">' + ch('sig', 'OPS Manager (Official)') + '<p class="muted" style="margin-top:-4px">Signatures for the OPS Manager. They show in View Signatures, but this person cannot be chosen as Acting OPS Manager in the calendar. The name comes from the OPS Manager role above.</p>';
+  if(!el.length) return h + '<div class="hint">Nobody has the OPS Manager role yet. Give the role above first.</div></div>';
+  h += '<div class="tablewrap"><table><thead><tr><th>Name</th><th>Division</th><th></th></tr></thead><tbody>' + el.map(function(x){
+    const open = SGE.id === x.id, n = SIG.state === 'ok' ? sgSetN(x.id) : -1;
+    return '<tr><td><b>' + esc(x.name) + '</b>' + (n >= 0 ? '<div class="sgmini' + (n === 4 ? ' ok' : '') + '">Signatures: ' + n + ' of 4 set</div>' : '') + '</td><td>' + divTag(x.division) + '</td><td><div class="sgbt">' +
+      '<button class="btn sm ghost" aria-expanded="' + (open ? 'true' : 'false') + '" onclick="sgToggle(' + x.id + ')">' + ico('sig', 15) + (open ? 'Close' : 'Edit signatures') + '</button></div></td></tr>' +
+      (open ? '<tr class="sgx"><td colspan="3">' + sgPanelHTML(x.id) + '</td></tr>' : '');
+  }).join('') + '</tbody></table></div></div>';
+  return h;
+}
 
 </script>
 </body>
