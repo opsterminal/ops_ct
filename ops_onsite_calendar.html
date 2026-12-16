@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OPS Onsite Calendar v1.6 -->
+<!-- OPS Onsite Calendar v1.7 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -344,6 +344,7 @@ body.selb{padding-bottom:150px}
 .hd2 #vs button{flex:1 1 auto;min-width:0}
 </style>
 
+<style>/* v1.7: daylight sky in light mode */.lt .hero{background:linear-gradient(180deg,#3f6a97 0,#c4a98a 230px,#e1c9a6 470px,#1b2c3e 600px)}</style>
 </head>
 <body class="lk">
 <style>
@@ -519,7 +520,7 @@ button.c:hover{box-shadow:inset 0 0 0 2px var(--blue),0 18px 28px -20px #000;tra
 <script>
 {
 const $=i=>document.getElementById(i),R=document.documentElement;
-const T={en:{ver:'CT / OPS · v1.6',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
+const T={en:{ver:'CT / OPS · v1.7',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',gO:'You are on site today!',gW:'You are WFH today!',gI:'You are on inspection today!',gN:'Today is not set yet.',gH:'Today is a holiday.',
 sO:'On site',sW:'WFH',sI:'Inspection',setl:'Set my days',neu:'New entry',det:'Details',detp:'Operator, location or type of inspection',fr:'From',to:'To',skip:'Weekends, holidays and past days are skipped.',save:'Save',clr:'Clear entry',open:'Open this day',myst:'My status',
 vD:'Day',vW:'Work week',vM:'Month',vR:'Roster',dN:'Names',dC:'Counts',dP:'Codes',fp:'Full page',fx:'Exit full page',fa:'Filter applied',fc:'Clear filter',show:'Show',divs:'Divisions',none:'Nobody',ca2:'Clear all',
@@ -540,7 +541,7 @@ aT:'Signed in through OPS Terminal as',so:'Sign out',lT:'You are signed out of O
 f0:'Purpose',f1:'Shows who plans to work at BTS Visionary Park, so divisions can plan meetings and cover.',f2:'Source',f3:'Days entered by each person in this app and stored in the OPS Terminal database. Names come from the OPS Terminal staff list. Holidays follow CAAT and public announcements.',f4:'Limitations',f5:'A day with no entry may be inspection or WFH. Weekends and public holidays are not counted.',
 rT:'Onsite Attendance Report',rM:'Onsite Attendance Metrics',rC:'Onsite Calendar',pr:'Printed',pg:'Page',sam:'CT / OPS',fi:'Findings',key:'Key figures',bas:'Basis of the figures',ppl:'People on site per working day, by month',
 g1:'On average {a} of {t} personnel were on site each working day ({p}%).',g2:'{d} is the fullest weekday with {a} people on average; {e} is the quietest with {b}.',g3:'{v} had the highest share of working days on site ({p}%).',g4:'Every division had someone on site on every working day.',g5:'Days with nobody on site: {l}.',g6:'{n} people have no on-site day recorded in this period.'},
-th:{ver:'CT / OPS · v1.6',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
+th:{ver:'CT / OPS · v1.7',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
 gm:'อรุณสวัสดิ์',ga:'สวัสดีตอนบ่าย',ge:'สวัสดีตอนเย็น',gO:'วันนี้ท่านเข้าสำนักงาน',gW:'วันนี้ท่าน WFH',gI:'วันนี้ท่านออกตรวจ',gN:'ยังไม่ได้ระบุสถานะวันนี้',gH:'วันนี้เป็นวันหยุด',
 sO:'เข้าสำนักงาน',sW:'WFH',sI:'ออกตรวจ',setl:'บันทึกวันของฉัน',neu:'เพิ่มรายการ',det:'รายละเอียด',detp:'ผู้ดำเนินการเดินอากาศ สถานที่ หรือประเภทการตรวจ',fr:'ตั้งแต่',to:'ถึง',skip:'ข้ามวันหยุดและวันที่ผ่านไปแล้ว',save:'บันทึก',clr:'ล้างรายการ',open:'เปิดวันนี้',myst:'สถานะของฉัน',
 vD:'วัน',vW:'สัปดาห์ทำงาน',vM:'เดือน',vR:'ตารางรายชื่อ',dN:'รายชื่อ',dC:'จำนวน',dP:'รหัส',fp:'เต็มหน้า',fx:'ออกจากเต็มหน้า',fa:'กรองอยู่',fc:'ล้างตัวกรอง',show:'แสดง',divs:'กอง',none:'ไม่มี',ca2:'ล้างทั้งหมด',
@@ -577,7 +578,7 @@ xDv:'กอง',xCd:'รหัส',xNm:'ชื่อ',xWd:'วันทำกา
 const TY=[{k:'O',en:'On site',th:'เข้าสำนักงาน',c:'#8f1d33',on:true,core:1},{k:'W',en:'WFH',th:'WFH',c:'#2f6fb3',on:true,core:1},{k:'I',en:'Inspection',th:'ออกตรวจ',c:'#3f7a55',on:true,core:1},
 {k:'LV',en:'Leave-vacation',th:'ลาพักผ่อน',c:'#7d8fa6',on:true},{k:'LP',en:'Leave-Personal',th:'ลากิจส่วนตัว',c:'#959ba5',on:true},{k:'LS',en:'Leave-Sick',th:'ลาป่วย',c:'#6d7a8c',on:true}];
 const isX=x=>!!x&&!['O','W','I'].includes(x);
-Object.assign(T.en,{ver:'CT / OPS · v1.6',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
+Object.assign(T.en,{ver:'CT / OPS · v1.7',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
 dr:'{n} on site, {w} WFH, {i} on inspection, {l} leave or other, {x} not specified',
 hN:'Click a day to set your status. Drag across days to set several. Hover to see names.',hT:'Tap a day to see who is in. Press and hold a day to set your status.',
 lkd:'On: staff changes to days before today need approval by their head. Heads, Managers and Super Admins can change them directly. Off: everyone can.',pdn:'You cannot change this day.',
@@ -591,7 +592,7 @@ tyN:'Select a row to edit it. On site, WFH and Inspection are built in. A type t
 mapL:'See Google Map',mapT:'BTS Visionary Park',mapS:'Map from Google, found by name search. Check the location before you travel.',mapE:'If the map does not appear, your network may block Google Maps. Use the button below.',mapO:'Open in Google Maps',
 wkT:'People on site, by day',wkN:'Select a day to show it above. Each bar is split by division.',
 swH:'Slide left or right, then lift your finger to save.',swH2:'Tap a choice to save it.',swC:'Cancel',swD:'Day details'});
-Object.assign(T.th,{ver:'CT / OPS · v1.6',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
+Object.assign(T.th,{ver:'CT / OPS · v1.7',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
 dr:'เข้าสำนักงาน {n} คน WFH {w} คน ออกตรวจ {i} คน ลาและอื่น ๆ {l} คน ไม่ได้ระบุ {x} คน',
 hN:'คลิกวันเพื่อระบุสถานะ ลากผ่านหลายวันเพื่อระบุพร้อมกัน ชี้ที่วันเพื่อดูรายชื่อ',hT:'แตะวันเพื่อดูรายชื่อ กดค้างที่วันเพื่อระบุสถานะ',
 lkd:'เปิด: บุคลากรที่แก้ไขวันที่ผ่านมาแล้วต้องได้รับอนุมัติจากหัวหน้ากอง หัวหน้ากอง ผู้จัดการ และ Super Admin แก้ไขได้โดยตรง ปิด: ทุกคนแก้ไขได้',pdn:'ท่านไม่สามารถแก้ไขวันนี้ได้',
@@ -623,7 +624,7 @@ cOn:'ออนไลน์',cOff:'ออฟไลน์',cWait:'กำลัง�
 kA:'อนุมัติคำขอ',kR:'ไม่อนุมัติคำขอ',kRj:'ไม่อนุมัติ',kT:'ประเภทกิจกรรม',
 hiN:'แสดง 12 เดือนล่าสุด ไม่เกิน 1000 รายการ ได้แก่ การแก้ไขวันที่ผ่านมาแล้ว คำขอที่อนุมัติและไม่อนุมัติ การแก้ไขแทนผู้อื่น วันหยุด ประเภทกิจกรรม และการตั้งค่า เวลาเป็นเวลากรุงเทพฯ'});
 
-Object.assign(T.en,{ver:'CT / OPS · v1.6',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
+Object.assign(T.en,{ver:'CT / OPS · v1.7',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
 n_tabs:'Sections',n_tCal:'Calendar',n_tMy:'My schedule',n_tMet:'Metrics',
 n_bO:'ON-SITE SCHEDULE',n_bOs:'Who is in the office',n_bW:'WFH SCHEDULE',n_bWs:'Who works from home',n_bI:'INSPECTION SCHEDULE',n_bIs:'Who is out on inspection',n_bX:'LEAVE AND OTHER ABSENCE',n_bXs:'Who is on leave or away',n_bA:'ALL ACTIVITY',n_bAs:'On site, WFH, inspection and leave together',
 n_mO:'On site',n_mW:'WFH',n_mI:'Inspection',n_mX:'Leave',n_mA:'All',n_mdL:'Show on the calendar',
@@ -637,7 +638,7 @@ n_myT:'My schedule',n_my14:'My next 14 days',n_myM:'My month',n_myTot:'{n} worki
 n_icT:'Add to my phone or Outlook calendar',n_icP1:'Next 4 weeks',n_icP2:'Next 3 months',n_icI:'Include',n_icB:'Download calendar file (.ics)',n_icN:'A copy of your days as of now. Download again after you change them.',n_icNo:'No days to add',n_icOk:'Calendar file ready: {n} days',
 n_rq:'My requests',n_rqNo:'No change requests.',n_hi:'History of my changes',n_hiNo:'No changes in the last 12 months.',n_hiNA:'History is not available yet.',n_hiMe:'me',n_hiLoad:'Loading',n_ld:'Loading the months needed',
 n_jump:'Show on the calendar',n_cO:'on site',n_cW:'working from home',n_cI:'on inspection',n_cX:'on leave or away'});
-Object.assign(T.th,{ver:'CT / OPS · v1.6',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
+Object.assign(T.th,{ver:'CT / OPS · v1.7',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
 n_tabs:'ส่วนต่าง ๆ',n_tCal:'ปฏิทิน',n_tMy:'ตารางของฉัน',n_tMet:'สถิติ',
 n_bO:'ตารางเข้าสำนักงาน',n_bOs:'ใครเข้าสำนักงาน',n_bW:'ตารางทำงานที่บ้าน (WFH)',n_bWs:'ใครทำงานที่บ้าน',n_bI:'ตารางออกตรวจ',n_bIs:'ใครออกตรวจ',n_bX:'ตารางการลาและอื่น ๆ',n_bXs:'ใครลาหรือไม่อยู่',n_bA:'ทุกกิจกรรม',n_bAs:'เข้าสำนักงาน WFH ออกตรวจ และลา รวมกัน',
 n_mO:'เข้าสำนักงาน',n_mW:'WFH',n_mI:'ออกตรวจ',n_mX:'ลา',n_mA:'ทั้งหมด',n_mdL:'แสดงในปฏิทิน',
@@ -768,7 +769,7 @@ function entry(a,b,k='O'){pop.hidden=true;back=document.activeElement;S.who=ME;i
 
 /* paper */
 const now=()=>new Date().toLocaleString(LG==='th'?'th-TH-u-ca-buddhist':'en-GB',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const sheet=(ti,b,i,n,ls,per)=>`<div class="a4${ls?' ls':''}"><div class="ph"><div><h1>${ti}</h1><p>CT / OPS · ${t('place')}</p></div><div class="r"><p><b>${per}</b></p><p>${t('pr')} ${now()}</p></div></div>${b}<div class="pf"><span>${t('f5')}</span><span style="white-space:nowrap;flex:none">${t('sam')} · v1.6 · ${t('pg')} ${i}/${n}</span></div></div>`;
+const sheet=(ti,b,i,n,ls,per)=>`<div class="a4${ls?' ls':''}"><div class="ph"><div><h1>${ti}</h1><p>CT / OPS · ${t('place')}</p></div><div class="r"><p><b>${per}</b></p><p>${t('pr')} ${now()}</p></div></div>${b}<div class="pf"><span>${t('f5')}</span><span style="white-space:nowrap;flex:none">${t('sam')} · v1.7 · ${t('pg')} ${i}/${n}</span></div></div>`;
 const pCal=m=>{const c=cells(m,false);let h=`<table class="pc"><tr>${[0,1,2,3,4].map(i=>`<th>${WN(i,'long')}</th>`).join('')}</tr>`;c.forEach((s,i)=>{if(i%5===0)h+='<tr>';h+=s.slice(0,7)!==m?'<td style="background:#f5f8fb"></td>':!wk(s)?`<td class="o"><b>${+s.slice(8)}</b><br>${hn(s)}</td>`:`<td><div class="u"><span>${+s.slice(8)}</span><b>${at(s).length}</b></div><div class="m">${D.map(d=>{const k=at(s,d).length;return`<span style="background:${k?d.pale:'#f1f4f8'};color:${k?d.dk:'#4a5568'}">${d.c}<b>${k||'–'}</b></span>`}).join('')}<span style="width:60px;background:#e3edf8;color:#1e4d8c">WFH<b>${P.filter(p=>st(p,s).t==='W').length}</b></span><span style="width:60px;background:#e2eee6;color:#3f6b50">${t('sI')}<b>${P.filter(p=>st(p,s).t==='I').length}</b></span><span style="width:60px;background:#e8ebef;color:#4a5568">${LG==='th'?'ลา':'Leave'}<b>${P.filter(p=>isX(st(p,s).t)).length}</b></span></div></td>`;if(i%5===4)h+='</tr>'});return h+`</table><p style="margin-top:8px;font-size:12px">${D.filter(d=>d.c!==d.k).map(d=>d.c+' = '+d.k).join(' &nbsp; ')}</p>`};
 const bars=(l,u)=>{const x=Math.max(.0001,...l.map(a=>a[1]||0));return`<div class="bs">${l.map(a=>`<div><b>${a[1]==null?'–':n1(a[1])}</b><i style="height:${Math.round((a[1]||0)/x*74)}px${u?';background:#2a9d8f':''}"></i>${a[0]}</div>`).join('')}</div>`};
 const pK=c=>`<div class="ks">${KP(c).map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join('')}</div>`,pMet=(c,r)=>`${r?'':`<h2>${t('key')}</h2>${pK(c)}`}<div class="cc"><div><h2>${t('wdD')}</h2>${bars(c.w.map((x,i)=>[WN(i),x]))}</div>${r?'':`<div><h2>${t('ppl')}</h2>${bars(c.tr.map(x=>[F(x[0]+'-01',{month:'short'}),x[1]]),1)}</div>`}</div><h2>${t('dvT')}</h2><table class="pt"><tr>${[1,2,3,4,5,7,8,10,9,6].map(i=>`<th>${t('t'+i)}</th>`).join('')}</tr>${c.dv.map(x=>`<tr><td><i style="background:${x.d.a}"></i>${x.d.k}</td><td>${sz(x.d)}</td><td>${n1(x.av)}</td><td>${n1(x.pp)}</td><td>${Math.round(x.sh*100)}%</td><td>${x.w||'–'}</td><td>${x.i||'–'}</td><td>${x.x||'–'}</td><td>${x.ns||'–'}</td><td>${x.zero||'–'}</td></tr>`).join('')}</table><p style="margin-top:8px;font-size:12px;color:#4a5568">${t('dvD')}</p>`;
@@ -813,7 +814,7 @@ function goDay(s){S.cd=s;S.m=s.slice(0,7);if(S.v==='mon'||S.v==='ros')S.v='day';
 
 function text(){R.lang=LG;if(window.connDraw)connDraw();updText();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lg').textContent=LG==='en'?'ไทย':'EN';$('am').innerHTML=`<p>${t('aT')}<br><b>${esc(ME.n)} · ${esc(ME.d.k)}</b><br><small>${t({super:'ra',mgr:'rmg',head:'rh',staff:'rs'}[S.role]||'rs')}</small></p>${S.role==='super'?`<button class="sw" id="lks" role="switch" aria-checked="${S.lock}"><span><b>${t('lk')}</b><small>${t('lkd')}</small></span><i></i></button><button class="b gry mi" data-am="hol">${t('mHol')}</button><button class="b gry mi" data-am="his">${t('mHis')}</button><button class="b gry mi" data-am="exp">${t('mExp')}</button><button class="b gry mi" data-am="typ">${t('mTyp')}</button>`:''}<button class="b gry mi" data-am="req">${t('mReq')}${apList().length?`<span class="bdg num">${apList().length}</span>`:''}</button><button class="b gry" id="so" style="width:100%">${t('so')}</button>`;$('abq').textContent=apList().length||'';
 const f=$('pf').value,s=$('ps').value||'1';$('pf').innerHTML=`<option value="">${t('all')}</option>`+D.map(d=>`<option value="${d.i}">${d.k}</option>`).join('');$('pf').value=f;$('ps').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('s'+i)}</option>`).join('');$('ps').value=s;
-$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v1.6 · ${now()}</p>`}
+$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v1.7 · ${now()}</p>`}
 function all(){if(!ME){if(LK)lockUI(LK);return}text();hero();cal();met()}
 $('wk').onclick=e=>{const b=e.target.closest('[data-w]');if(b){S.d=b.dataset.w;hero()}};$('fl').onclick=e=>{const b=e.target.closest('[data-f]');if(b)drawer(S.d,+b.dataset.f)};
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('td').onclick=()=>{S.cd=S.d=TODAY;while(!wk(S.d))S.d=ad(S.d,1);S.cd=S.d;go(TODAY.slice(0,7))};$('we').onclick=()=>{S.we=!S.we;cal()};$('pr').onclick=printer;
@@ -824,7 +825,7 @@ $('rg').onclick=e=>{const b=e.target.closest('[data-r]');if(b){S.rg=b.dataset.r;
 $('mod').addEventListener('click',e=>{if(e.target.closest('[data-cl]')||e.target.hasAttribute('data-ov'))close();else if(e.target.closest('[data-nt]')){const b=e.target.closest('[data-nt]');b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('nr').hidden=b.dataset.nt!=='I';if(b.dataset.nt==='I')$('nd').focus()}else if(e.target.closest('[data-ms]')){const k=e.target.closest('[data-ms]').dataset.ms,s=e.target.closest('[data-s]').dataset.s;if(k==='I'){$('msr').hidden=false;$('msi').focus();e.target.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===e.target))}else{const n=x2Range(s,$('mu')?.value,{t:k});close();keep(all);saved(n)}}else if('mi'in e.target.dataset){const s0=e.target.closest('[data-s]').dataset.s,n=x2Range(s0,$('mu')?.value,{t:'I',rm:$('msi').value.trim()});close();keep(all);saved(n)}else if(e.target.id==='doS')pdf(e.target);else if(e.target.id==='doP'){if(window.top!==window)return toast(t('pB'));$('paper').innerHTML=pages(S.doc).join('');window.print()}});$('mod').addEventListener('change',e=>{if(e.target.name==='doc'){S.doc=e.target.value;paper()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!cx.hidden)cxo();else if(LP)lensOff();else if($('mod').innerHTML)close();else if(S.fp)$('fpb').click();else if(!$('am').hidden)$('am').hidden=true}});
 $('ab').onclick=()=>{const o=$('am').hidden;$('am').hidden=!o;$('ab').setAttribute('aria-expanded',o)};addEventListener('pointerdown',e=>{if(!e.target.closest('#acc'))$('am').hidden=true});
-$('lg').onclick=()=>{LG=LG==='en'?'th':'en';all()};$('th').onclick=()=>{R.classList.toggle('lt');met()};let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.ed)cal();if($('pvw'))paper()},200)});
+$('lg').onclick=()=>{LG=LG==='en'?'th':'en';all()};$('th').onclick=()=>{R.classList.toggle('lt');met();try{window.TW&&TW.theme&&TW.theme(R.classList.contains('lt'))}catch(e){}};let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!S.ed)cal();if($('pvw'))paper()},200)});
 /* ====================== LIVE v1.1: leave and activity types, approval of past days, quick menu, hold-and-slide, map ====================== */
 const PAL=['#7d8fa6','#959ba5','#6d7a8c','#5f8f7a','#4f86a8','#3e9c94'];
 const TL=k=>{if(!k)return t('ns');const y=TY.find(x=>x.k===k);return y?(LG==='th'?y.th:y.en):k},SL=k=>k==='X'?t('sXs'):k?t('s'+k):t('ns'),TC=k=>(TY.find(x=>x.k===k)||{c:'#8a94a3'}).c,XT=()=>TY.filter(y=>!y.core);
@@ -899,7 +900,7 @@ setInterval(()=>{if(SES&&!document.hidden&&!INF)refreshReq()},12e4);
 connDraw();
 
 /* ====================== v1.2: tabs, schedule filter, staff picker, My schedule, update bar ====================== */
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 const X2={in:0,myP:'14',myD:null,hiOpen:false,hi:null,flash:0,nd:0,ics:{p:'4',k:new Set(['O'])}};
 const X2M=['O','W','I','X','A'],X2SH={O:['O'],W:['W'],I:['I'],X:['X'],A:['O','W','I','X']},X2C={O:'#8f1d33',W:'#2f6fb3',I:'#3f7a55',X:'#6d7a8c',A:'#1e4d8c'};
 /* the type being shown: "All" counts people on site and lists the other activity inside each day */
@@ -1446,7 +1447,7 @@ function frame(now,sk){const dt=Math.max(0,Math.min(.05,(now-last)/1000||.016));
 if(!still){if(!drag)tz+=(.16+Math.sin(T/9)*.09-tz)*.006;traffic(dt);EX.forEach(c=>{for(let i=0;i<c.n;i++){let x=c.a.getX(i)+c.v*dt;if(x>82)x-=164;if(x<-82)x+=164;c.a.setX(i,x)}c.a.needsUpdate=true});SU.t.value=T;BL.forEach(b=>{const w=Math.max(0,Math.sin(T*2.5+b.userData.o));b.material.opacity=.1+.9*w**2.4});
 train.position.x+=dt*3.3;if(wait>0){wait-=dt;if(wait<=0)train.position.x=edge(-1)}else if(train.position.x-TL>edge(1))wait=3}
 az+=(tz-az)*.12;const d=cam.userData.d;cam.position.set(Math.sin(az)*d,12.4*(d/41)**.7,Math.cos(az)*d);cam.lookAt(0,nar?7.6:7.1,0);cam.updateMatrixWorld();
-{const e=nar?[.82,.84,7.4]:[.925,.845,8.4];v.set(e[0],e[1],.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(185).add(cam.position);moon.m.position.copy(v);moon.h.position.copy(v);const s=e[2]*(nar?d/41:1);moon.m.scale.set(s,s,1);moon.h.scale.set(s*4.2,s*4.2,1)}
+{const e=nar?[.82,.84,7.4]:[.925,.845,8.4];v.set(e[0],e[1],.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(185).add(cam.position);moon.m.position.copy(v);moon.h.position.copy(v);const s=e[2]*(nar?d/41:1),f=LT?.9:1;moon.m.scale.set(s*f,s*f,1);moon.h.scale.set(s*(LT?2.94:4.2),s*(LT?2.94:4.2),1)}
 if(!still)shoot(dt);
 if(set){let mv=false;wins.forEach((w,k)=>{const c=cur[k],A=act<0?null:wins[act],nb=A&&A.y===w.y&&Math.abs(A.x-w.x)<PT*1.2,g=w.on?col[w.i]:nb?warm:off,f=k===act?1.15:nb||hov<0||hov===w.i?1:w.on?.35:.8,e=still?1:Math.min(1,dt*(5-.28*w.i));const R=g.r*f,G=g.g*f,B=g.b*f;if(Math.abs(c.r-R)+Math.abs(c.g-G)+Math.abs(c.b-B)>.004){c.r+=(R-c.r)*e;c.g+=(G-c.g)*e;c.b+=(B-c.b)*e;mv=true;im.setColorAt(k,c)}hal[k].visible=!!w.on;hal[k].material.opacity=w.on?.2*f:0});im.instanceColor.needsUpdate=true;set=mv}
 if(act>=0&&live)live.material.map.needsUpdate=true;if(sk)return;r.render(sc,cam);
@@ -1459,7 +1460,19 @@ const pick=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,z:tz,m:0};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx));tz=Math.max(-.75,Math.min(.75,drag.z-dx*.005));kick()}else if(e.pointerType==='mouse'){const k=pick(e);cv.style.cursor=k<0?'grab':'pointer';hi(k<0?-1:wins[k].i);O.who(k<0?null:wins[k].p,e.clientX,e.clientY)}});
 const up=e=>{if(drag&&drag.m<6&&e.type==='pointerup'){const k=pick(e);if(k>=0){play(k);O.show(wins[k].p,e.clientX,e.clientY,e.pointerType!=='mouse')}else{play(-1);O.hide()}kick()}drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{hi(-1);O.who(null)});
 sc.traverse(o=>{const m=o.material;if(m&&m.blending===ADD){m.toneMapped=false;m.fog=false}});cv.addEventListener('webglcontextlost',()=>cv.classList.remove('on'));cv.addEventListener('webglcontextrestored',()=>{cv.classList.add('on');set=true;kick()});traffic(0);
-window.TW={ok:true,set:target,hi,end(){play(-1)}};size();target();document.getElementById('fb').innerHTML='';cv.classList.add('on');window.__tw={frame,wins,pos,train,veh,before,sc,shot(){nx=0},st:()=>({wait,x:train.position.x,e:[edge(-1),edge(1)],TL}),stop(){vis=false},go(){vis=true;kick()}}
+var LT=0;
+const THM=(()=>{const hem=sc.children.find(o=>o.isHemisphereLight),dr=sc.children.find(o=>o.isDirectionalLight);if(!hem||!dr)return()=>{};
+const O={fc:sc.fog.color.clone(),fn:sc.fog.near,ff:sc.fog.far,ex:r.toneMappingExposure,hc:hem.color.clone(),hg:hem.groundColor.clone(),hi:hem.intensity,dc:dr.color.clone(),di:dr.intensity,dp:dr.position.clone(),mm:moon.m.material.map,mo:moon.m.material.opacity,hc2:moon.h.material.color.clone(),ho:moon.h.material.opacity};
+const sun=(()=>{const q=document.createElement('canvas');q.width=q.height=256;const g=q.getContext('2d'),a=g.createRadialGradient(128,128,0,128,128,128);a.addColorStop(0,'rgba(255,246,222,1)');a.addColorStop(.3,'rgba(250,224,160,1)');a.addColorStop(.4,'rgba(244,208,134,.95)');a.addColorStop(.46,'rgba(240,200,120,.35)');a.addColorStop(.62,'rgba(240,200,130,.1)');a.addColorStop(1,'rgba(240,200,130,0)');g.fillStyle=a;g.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(q);t.encoding=THREE.sRGBEncoding;return t})();
+let hid=null,wm=null;
+const scan=()=>{hid=[];wm=[];sc.traverse(m=>{if(m===moon.m||m===moon.h||m===sc)return;const t=m.material;
+if(m.isPoints||(m.isSprite&&(m.scale.x>4||(t&&t.blending===ADD)))||(t&&t.blending===ADD&&!m.isSprite)||(m.isMesh&&!m.isInstancedMesh&&t&&m.position.length()>150))hid.push(m);
+if(m.isInstancedMesh&&t&&t.map&&t.toneMapped===false)wm.push([t,t.color.clone()])})};
+return l=>{LT=l?1:0;if(!hid)scan();
+if(l){sc.fog.color.set(0xb9a98f);sc.fog.near=60;sc.fog.far=190;r.toneMappingExposure=.88;hem.color.set(0x8fb0d6);hem.groundColor.set(0x4a4036);hem.intensity=.7;dr.color.set(0xffdca8);dr.intensity=1;dr.position.set(22,12,16);moon.m.material.map=sun;moon.m.material.opacity=.92;moon.h.material.color.set(0xffdca0);moon.h.material.opacity=.07}
+else{sc.fog.color.copy(O.fc);sc.fog.near=O.fn;sc.fog.far=O.ff;r.toneMappingExposure=O.ex;hem.color.copy(O.hc);hem.groundColor.copy(O.hg);hem.intensity=O.hi;dr.color.copy(O.dc);dr.intensity=O.di;dr.position.copy(O.dp);moon.m.material.map=O.mm;moon.m.material.opacity=O.mo;moon.h.material.color.copy(O.hc2);moon.h.material.opacity=O.ho}
+hid.forEach(m=>m.layers.set(l?1:0));wm.forEach(([t,c0])=>{if(l)t.color.setScalar(.6);else t.color.copy(c0)});size();typeof kick==='function'&&kick()}})();
+window.TW={ok:true,set:target,hi,end(){play(-1)},theme:THM};THM(!!document.querySelector('.lt'));size();target();document.getElementById('fb').innerHTML='';cv.classList.add('on');window.__tw={frame,wins,pos,train,veh,before,sc,shot(){nx=0},st:()=>({wait,x:train.position.x,e:[edge(-1),edge(1)],TL}),stop(){vis=false},go(){vis=true;kick()}}
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="window.THR=1;window.go3d&&go3d()" async></script>
