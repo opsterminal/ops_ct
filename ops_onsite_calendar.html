@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OPS Onsite Calendar v2.0 -->
+<!-- OPS Onsite Calendar v2.1 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -221,7 +221,6 @@ body:has(#calS.fp) #tabs{display:none}
 /* days when every chosen person is on site */
 .dc.tg{box-shadow:inset 0 0 0 2px var(--teal)}
 .dc.tg::before{content:'✓';position:absolute;right:6px;bottom:6px;z-index:2;width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(180deg,#178a83,#126e69)}
-.my b.mm{font-weight:760;margin-right:3px}
 /* codes legend: collapsed */
 details.lgd>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}details.lgd>summary::-webkit-details-marker{display:none}
 details.lgd>summary h3{margin:0;flex:1}details.lgd>summary svg{transition:transform .2s}details.lgd[open]>summary svg{transform:rotate(90deg)}details.lgd .lgc{margin-top:12px}
@@ -479,8 +478,8 @@ button.c:hover{box-shadow:inset 0 0 0 2px var(--blue),0 18px 28px -20px #000;tra
 .wkh,.wkr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.wkh{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,var(--p1),var(--p1));border-bottom:1px solid var(--line)}.wkh>*{padding:7px 10px;font-size:13px;font-weight:650;color:var(--mut);text-align:left;background:none}.wkh .t{color:var(--teal)}
 .wkr{position:relative;border-bottom:1px solid var(--line)}.wkr:last-child{border:0}
 .dc{position:relative;display:flex;flex-direction:column;gap:2px;min-height:236px;padding:5px 5px 8px;border-right:1px solid var(--line);background:linear-gradient(180deg,var(--cell),var(--cell2));text-align:left;cursor:pointer;transition:background .2s,box-shadow .2s;user-select:none;border-radius:0}.dc:last-child{border-right:0}
-.dc:hover{box-shadow:inset 0 0 0 1px var(--blue)}.dc.p{background:var(--p2)}.dc.p>*{opacity:.88}.dc.out,.dc.off{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(130,150,175,.07) 9px 10px),var(--p2);box-shadow:none!important;color:var(--mut)}.dc.out{background:var(--p2)}.dc.off p{font-size:13px;padding:0 5px}.dc.t{box-shadow:inset 0 0 0 2px var(--teal)}.dc.sel{background:linear-gradient(160deg,rgba(33,120,160,.55),rgba(33,104,180,.4));box-shadow:inset 0 0 0 1px #8fd0f5}
-.dh1{display:flex;align-items:center;gap:6px;height:24px;padding:0 4px;font-size:13px}.dh1>b{font-weight:650;font-variant-numeric:tabular-nums}.dc.t .dh1>b{background:linear-gradient(180deg,#178a83,#126e69);color:#fff;border-radius:12px;min-width:24px;height:24px;line-height:24px;text-align:center}.dh1 .tot{margin-left:auto;font-size:18px;font-weight:750}.dh1 .tot small{font-size:12px}
+.dc:hover{box-shadow:inset 0 0 0 1px var(--blue)}.dc.p{background:var(--p2)}.dc.p>*{opacity:.88}.dc.out,.dc.off{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(130,150,175,.07) 9px 10px),var(--p2);box-shadow:none!important;color:var(--mut)}.dc.out{background:var(--p2)}.dc.off p{font-size:13px;padding:0 5px}.dc.t{--tg:47,183,173;z-index:2;outline:2px solid rgb(var(--tg));outline-offset:-2px;box-shadow:0 0 0 4px rgba(var(--tg),.18),0 0 26px 5px rgba(var(--tg),.42),inset 0 0 22px rgba(var(--tg),.22)}.lt .dc.t{--tg:21,128,122}.dc.sel{background:linear-gradient(160deg,rgba(33,120,160,.55),rgba(33,104,180,.4));box-shadow:inset 0 0 0 1px #8fd0f5}
+.dh1{display:flex;align-items:center;gap:6px;height:24px;padding:0 4px;font-size:13px}.dh1>b{font-weight:650;font-variant-numeric:tabular-nums}.dh1 .tot{margin-left:auto;font-size:18px;font-weight:750}.dh1 .tot small{font-size:12px}
 .dh1>b,.my{white-space:nowrap}.dh1>b{flex:none}.my{overflow:hidden;text-overflow:ellipsis;font-style:normal;font-size:11px;line-height:17px;font-weight:650;padding:0 6px;border-radius:5px;color:#fff;background:#8f1d33}.my.W{background:#2f6fb3}.my.I{background:#3f7a55}
 .ln{flex:none}.ev{display:block;flex:none;height:17px;line-height:17px;padding:0 5px 0 8px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;background:linear-gradient(var(--d),var(--d)) 0/3px 100% no-repeat,var(--db);color:var(--ink)}.ev b{font-weight:700;color:var(--dt);margin-right:6px}.ev:hover{filter:brightness(1.2)}.ev.W{--d:#6fa6df;--db:rgba(111,166,223,.14);--dt:#a5cbf2}.lt .ev.W{--d:#3d74b3;--dt:#24558c}:lang(th) .ev{line-height:18px;height:18px}
 .ib{position:absolute;z-index:2;height:18px;line-height:17px;padding:0 6px 0 11px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;color:#dff3e6;background:repeating-linear-gradient(135deg,#8fcaa4 0 2px,#3f6b51 2px 4px) 0/5px 100% no-repeat,#274a3a;border:1px dashed #7db693;cursor:pointer}.ib b{font-weight:700;color:#a9e0bd}.lt .ib{background:repeating-linear-gradient(135deg,#3f6b51 0 2px,#a9cdb6 2px 4px) 0/5px 100% no-repeat,#dcecdf;color:#1f4230;border-color:#5f8f6f}.lt .ib b{color:#2c5a40}
@@ -499,6 +498,24 @@ button.c:hover{box-shadow:inset 0 0 0 2px var(--blue),0 18px 28px -20px #000;tra
 #calS .fs{display:none}
 @media(max-width:1100px){.ox{display:block}#sd{display:none}#calS .fs{display:flex}}
 @container(max-width:640px){.dc .sb{flex-wrap:wrap;height:auto;gap:3px;margin-top:auto;padding:0 2px}.dc .sb.one{display:block;height:10px;border-radius:3px;background:rgba(160,185,215,.18);overflow:hidden;margin:auto 3px 3px}.dc .sb .sf{display:block;height:10px;width:var(--w);background:var(--c);border-radius:3px;flex:none}.dc .sb i.sc{flex:none;height:19px;padding:0 4px;border-radius:5px;background:var(--c);color:var(--fg);font:700 12px/19px system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;font-style:normal;white-space:nowrap}.dc,.wkr:has(.e) .dc{min-height:92px;padding:4px 3px}.dc .ev,.ib,.ln,.ft,.dc .my{display:none}.dc.ppl .qs{display:flex}.dh1{height:auto;flex-direction:column;align-items:flex-start;gap:0;padding:0 3px}.dh1 .tot{margin:0;font-size:24px;line-height:1.2}.dc .sb{display:flex}.wkh>*{padding:6px 2px;text-align:center}.dc.off p{font-size:11px;line-height:1.3;padding:0 3px;overflow-wrap:anywhere}.dc.e{min-height:92px;padding:6px 4px}.dc.e .ea{font-size:11px;margin-top:8px;line-height:1.25}.dc.e .eb{display:none}.wv .wkh{display:none}.wv .wkr{display:block}.wv .dc{min-height:0}.dc.t .dh1>b{min-width:22px}#cal .qs{gap:2px}#cal .qs .q{min-width:0;height:17px;padding:0 2px}}
+/* v2.1 Me banner over the date, standard date and count sizes */
+.dh1{--dsz:13px}
+@media(min-width:701px){.dh1{--dsz:18.334px;font-size:var(--dsz)}.dh1>b{font-weight:800}.dc .dh1 .tot{font-size:20.333px!important}}
+.my.P{--tc:#9fb4ca}
+@container(min-width:641px){
+.dh1:has(.my)>.dnum{position:absolute;width:0;overflow:hidden;visibility:hidden}
+.dh1{padding:0 4px;gap:6px}.dh1 .tot{flex:none;white-space:nowrap}
+.dc .dh1 .my{position:relative;flex:1 1 auto;min-width:0;height:26px;margin:0 6px 0 -4px;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;outline:0!important;overflow:visible;display:block;font-size:12px;font-weight:600;color:#fff!important;white-space:nowrap;text-overflow:clip;line-height:26px}
+.my .pp{position:absolute;inset:0;display:flex;align-items:center;gap:0;padding:0 8px 0 8px;border-radius:6px;overflow:hidden;text-shadow:0 1px 0 rgba(0,0,0,.4);background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 56%,transparent),color-mix(in srgb,var(--tc) 20%,transparent) 52%,color-mix(in srgb,var(--tc) 0%,transparent)),linear-gradient(180deg,color-mix(in srgb,color-mix(in srgb,var(--tc) 30%,#07101c) 90%,transparent),color-mix(in srgb,color-mix(in srgb,var(--tc) 12%,#07101c) 90%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 58%,transparent),inset 0 1px 0 rgba(255,255,255,.45),0 5px 8px -5px var(--tc)}
+.my .pp::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 62%,#fff 38%),var(--tc) 55%,color-mix(in srgb,var(--tc) 0%,transparent));pointer-events:none}
+.my .dd{display:flex;align-items:center;flex:none;min-width:20px;font-size:var(--dsz);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.my .mq{position:relative;display:flex;align-items:center;justify-content:center;flex:none;height:100%;margin:0;padding:0 4px 0 10px;font-size:11px;font-weight:780;line-height:1;letter-spacing:.08em;text-transform:uppercase}
+.my .mq::before{content:'';position:absolute;left:5px;top:22%;bottom:22%;width:1px;background:rgba(255,255,255,.35)}
+.my .st{min-width:0;padding-left:8px;line-height:1;overflow:hidden;text-overflow:ellipsis}
+.my .dd+.st{padding-left:10px}
+}
+@container(min-width:641px) and (max-width:1059px){.my .mq{font-size:0;letter-spacing:0;padding:0 0 0 10px}.my .st{padding-left:4px}}
+@container(max-width:640px){.my .dd{display:none}}
 @media(max-width:700px){.tbx .sp,.tbx #we{display:none}.tbx .seg{width:100%}.tbx .seg button{flex:1;padding:0 4px;font-size:13px}.tbx .b{flex:1;padding:0 8px;white-space:nowrap}.ot h2{font-size:22px}.spl{grid-template-columns:1fr 1fr}#hb .b{flex:1;padding:0 8px}#eb .ty{width:100%}.two{grid-template-columns:1fr}}
 </style>
 <nav id="tabs"><div class="in tin"><div class="tl2" role="tablist"></div><div id="tdyA"></div></div></nav>
@@ -559,7 +576,7 @@ button.c:hover{box-shadow:inset 0 0 0 2px var(--blue),0 18px 28px -20px #000;tra
 <script>
 {
 const $=i=>document.getElementById(i),R=document.documentElement;
-const T={en:{ver:'CT / OPS · v2.0',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
+const T={en:{ver:'CT / OPS · v2.1',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',gO:'You are on site today!',gW:'You are WFH today!',gI:'You are on inspection today!',gN:'Today is not set yet.',gH:'Today is a holiday.',
 sO:'On site',sW:'WFH',sI:'Inspection',setl:'Set my days',neu:'New entry',det:'Details',detp:'Operator, location or type of inspection',fr:'From',to:'To',skip:'Weekends, holidays and past days are skipped.',save:'Save',clr:'Clear entry',open:'Open this day',myst:'My status',
 vD:'Day',vW:'Work week',vM:'Month',vR:'Roster',dN:'Names',dC:'Counts',dP:'Codes',fp:'Full page',fx:'Exit full page',fa:'Filter applied',fc:'Clear filter',show:'Show',divs:'Divisions',none:'Nobody',ca2:'Clear all',
@@ -580,7 +597,7 @@ aT:'Signed in through OPS Terminal as',so:'Sign out',lT:'You are signed out of O
 f0:'Purpose',f1:'Shows who plans to work at BTS Visionary Park, so divisions can plan meetings and cover.',f2:'Source',f3:'Days entered by each person in this app and stored in the OPS Terminal database. Names come from the OPS Terminal staff list. Holidays follow CAAT and public announcements.',f4:'Limitations',f5:'A day with no entry may be inspection or WFH. Weekends and public holidays are not counted.',
 rT:'Onsite Attendance Report',rM:'Onsite Attendance Metrics',rC:'Onsite Calendar',pr:'Printed',pg:'Page',sam:'CT / OPS',fi:'Findings',key:'Key figures',bas:'Basis of the figures',ppl:'People on site per working day, by month',
 g1:'On average {a} of {t} personnel were on site each working day ({p}%).',g2:'{d} is the fullest weekday with {a} people on average; {e} is the quietest with {b}.',g3:'{v} had the highest share of working days on site ({p}%).',g4:'Every division had someone on site on every working day.',g5:'Days with nobody on site: {l}.',g6:'{n} people have no on-site day recorded in this period.'},
-th:{ver:'CT / OPS · v2.0',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
+th:{ver:'CT / OPS · v2.1',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
 gm:'อรุณสวัสดิ์',ga:'สวัสดีตอนบ่าย',ge:'สวัสดีตอนเย็น',gO:'วันนี้ท่านเข้าสำนักงาน',gW:'วันนี้ท่าน WFH',gI:'วันนี้ท่านออกตรวจ',gN:'ยังไม่ได้ระบุสถานะวันนี้',gH:'วันนี้เป็นวันหยุด',
 sO:'เข้าสำนักงาน',sW:'WFH',sI:'ออกตรวจ',setl:'บันทึกวันของฉัน',neu:'เพิ่มรายการ',det:'รายละเอียด',detp:'ผู้ดำเนินการเดินอากาศ สถานที่ หรือประเภทการตรวจ',fr:'ตั้งแต่',to:'ถึง',skip:'ข้ามวันหยุดและวันที่ผ่านไปแล้ว',save:'บันทึก',clr:'ล้างรายการ',open:'เปิดวันนี้',myst:'สถานะของฉัน',
 vD:'วัน',vW:'สัปดาห์ทำงาน',vM:'เดือน',vR:'ตารางรายชื่อ',dN:'รายชื่อ',dC:'จำนวน',dP:'รหัส',fp:'เต็มหน้า',fx:'ออกจากเต็มหน้า',fa:'กรองอยู่',fc:'ล้างตัวกรอง',show:'แสดง',divs:'กอง',none:'ไม่มี',ca2:'ล้างทั้งหมด',
@@ -617,7 +634,7 @@ xDv:'กอง',xCd:'รหัส',xNm:'ชื่อ',xWd:'วันทำกา
 const TY=[{k:'O',en:'On site',th:'เข้าสำนักงาน',c:'#8f1d33',on:true,core:1},{k:'W',en:'WFH',th:'WFH',c:'#2f6fb3',on:true,core:1},{k:'I',en:'Inspection',th:'ออกตรวจ',c:'#3f7a55',on:true,core:1},
 {k:'LV',en:'Leave-vacation',th:'ลาพักผ่อน',c:'#7d8fa6',on:true},{k:'LP',en:'Leave-Personal',th:'ลากิจส่วนตัว',c:'#959ba5',on:true},{k:'LS',en:'Leave-Sick',th:'ลาป่วย',c:'#6d7a8c',on:true}];
 const isX=x=>!!x&&!['O','W','I'].includes(x);
-Object.assign(T.en,{ver:'CT / OPS · v2.0',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
+Object.assign(T.en,{ver:'CT / OPS · v2.1',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
 dr:'{n} on site, {w} WFH, {i} on inspection, {l} leave or other, {x} not specified',
 hN:'Click a day to set your status. Drag across days to set several. Hover to see names.',hT:'Tap a day to see who is in. Press and hold a day to set your status.',
 lkd:'On: staff changes to days before today need approval by their head. Heads, Managers and Super Admins can change them directly. Off: everyone can.',pdn:'You cannot change this day.',
@@ -631,7 +648,7 @@ tyN:'Select a row to edit it. On site, WFH and Inspection are built in. A type t
 mapL:'See Google Map',mapT:'BTS Visionary Park',mapS:'Map from Google, found by name search. Check the location before you travel.',mapE:'If the map does not appear, your network may block Google Maps. Use the button below.',mapO:'Open in Google Maps',
 wkT:'People on site, by day',wkN:'Select a day to show it above. Each bar is split by division.',
 swH:'Slide left or right, then lift your finger to save.',swH2:'Tap a choice to save it.',swC:'Cancel',swD:'Day details'});
-Object.assign(T.th,{ver:'CT / OPS · v2.0',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
+Object.assign(T.th,{ver:'CT / OPS · v2.1',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
 dr:'เข้าสำนักงาน {n} คน WFH {w} คน ออกตรวจ {i} คน ลาและอื่น ๆ {l} คน ไม่ได้ระบุ {x} คน',
 hN:'คลิกวันเพื่อระบุสถานะ ลากผ่านหลายวันเพื่อระบุพร้อมกัน ชี้ที่วันเพื่อดูรายชื่อ',hT:'แตะวันเพื่อดูรายชื่อ กดค้างที่วันเพื่อระบุสถานะ',
 lkd:'เปิด: บุคลากรที่แก้ไขวันที่ผ่านมาแล้วต้องได้รับอนุมัติจากหัวหน้ากอง หัวหน้ากอง ผู้จัดการ และ Super Admin แก้ไขได้โดยตรง ปิด: ทุกคนแก้ไขได้',pdn:'ท่านไม่สามารถแก้ไขวันนี้ได้',
@@ -663,7 +680,7 @@ cOn:'ออนไลน์',cOff:'ออฟไลน์',cWait:'กำลัง�
 kA:'อนุมัติคำขอ',kR:'ไม่อนุมัติคำขอ',kRj:'ไม่อนุมัติ',kT:'ประเภทกิจกรรม',
 hiN:'แสดง 12 เดือนล่าสุด ไม่เกิน 1000 รายการ ได้แก่ การแก้ไขวันที่ผ่านมาแล้ว คำขอที่อนุมัติและไม่อนุมัติ การแก้ไขแทนผู้อื่น วันหยุด ประเภทกิจกรรม และการตั้งค่า เวลาเป็นเวลากรุงเทพฯ'});
 
-Object.assign(T.en,{ver:'CT / OPS · v2.0',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
+Object.assign(T.en,{ver:'CT / OPS · v2.1',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
 n_tabs:'Sections',n_tCal:'Calendar',n_tMy:'My schedule',n_tMet:'Metrics',
 n_bO:'ON-SITE SCHEDULE',n_bOs:'Who is in the office',n_bW:'WFH SCHEDULE',n_bWs:'Who works from home',n_bI:'INSPECTION SCHEDULE',n_bIs:'Who is out on inspection',n_bX:'LEAVE AND OTHER ABSENCE',n_bXs:'Who is on leave or away',n_bA:'ALL ACTIVITY',n_bAs:'On site, WFH, inspection and leave together',
 n_mO:'On site',n_mW:'WFH',n_mI:'Inspection',n_mX:'Leave',n_mA:'All',n_mdL:'Show on the calendar',
@@ -677,7 +694,7 @@ n_myT:'My schedule',n_my14:'My next 14 days',n_myM:'My month',n_myTot:'{n} worki
 n_icT:'Add to my phone or Outlook calendar',n_icP1:'Next 4 weeks',n_icP2:'Next 3 months',n_icI:'Include',n_icB:'Download calendar file (.ics)',n_icN:'A copy of your days as of now. Download again after you change them.',n_icNo:'No days to add',n_icOk:'Calendar file ready: {n} days',
 n_rq:'My requests',n_rqNo:'No change requests.',n_hi:'History of my changes',n_hiNo:'No changes in the last 12 months.',n_hiNA:'History is not available yet.',n_hiMe:'me',n_hiLoad:'Loading',n_ld:'Loading the months needed',
 n_jump:'Show on the calendar',n_cO:'on site',n_cW:'working from home',n_cI:'on inspection',n_cX:'on leave or away'});
-Object.assign(T.th,{ver:'CT / OPS · v2.0',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
+Object.assign(T.th,{ver:'CT / OPS · v2.1',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
 n_tabs:'ส่วนต่าง ๆ',n_tCal:'ปฏิทิน',n_tMy:'ตารางของฉัน',n_tMet:'สถิติ',
 n_bO:'ตารางเข้าสำนักงาน',n_bOs:'ใครเข้าสำนักงาน',n_bW:'ตารางทำงานที่บ้าน (WFH)',n_bWs:'ใครทำงานที่บ้าน',n_bI:'ตารางออกตรวจ',n_bIs:'ใครออกตรวจ',n_bX:'ตารางการลาและอื่น ๆ',n_bXs:'ใครลาหรือไม่อยู่',n_bA:'ทุกกิจกรรม',n_bAs:'เข้าสำนักงาน WFH ออกตรวจ และลา รวมกัน',
 n_mO:'เข้าสำนักงาน',n_mW:'WFH',n_mI:'ออกตรวจ',n_mX:'ลา',n_mA:'ทั้งหมด',n_mdL:'แสดงในปฏิทิน',
@@ -724,7 +741,7 @@ const n=we?7:5;while(o.slice(0,n).every(x=>x.slice(0,7)!==m))o.splice(0,n);while
 /* one bar per inspection: same people, same details, consecutive days */
 function bars1(w){const by={};w.forEach((s,c)=>{if(wk(s)&&S.sh.has('I'))is(s,null,'I').forEach(p=>{(by[p.id]??=[]).push([c,st(p,s).rm||''])})});const g={};for(const id in by){let r=null;const put=()=>{if(r)(g[r.join('|')]??={a:r[0],b:r[1],rm:r[2],p:[]}).p.push(PB(id))};by[id].forEach(([c,rm])=>{if(r&&c===r[1]+1&&rm===r[2])r[1]=c;else{put();r=[c,c,rm]}});put()}
 const L=[];Object.values(g).sort((a,b)=>a.a-b.a||b.b-a.b).forEach(x=>{let i=0;while(L[i]>x.a)i++;x.l=i;L[i]=x.b+1});return{n:L.length,l:Object.values(g)}}
-const nm=l=>l.map(fn).join(', '),mine=s=>{const n=REQ.filter(r=>r.state==='P'&&r.s===s&&r.p!==ME&&canAp(r)).length;if(pendOf(ME,s))return`<i class="my P">${t('n_me')} · ${t('pnd')}</i>`;if(n)return`<i class="my P">${t('pnd')} ${n}</i>`;const x=st(ME,s).t;return x?`<i class="my ${isX(x)?'X':x}" style="--tc:${TC(x)}"><b class="mm">${t('n_me')}</b> ${isX(x)?x:t('s'+x)}</i>`:''};
+const nm=l=>l.map(fn).join(', '),mine=(s,lab)=>{const D=`<b class="dd" aria-hidden="true">${lab}</b>`;const n=REQ.filter(r=>r.state==='P'&&r.s===s&&r.p!==ME&&canAp(r)).length;if(pendOf(ME,s))return`<i class="my P"><span class="pp">${D}<b class="mq">${t('n_me')}</b><span class="st">${t('pnd')}</span></span></i>`;if(n)return`<i class="my P"><span class="pp">${D}<span class="st">${t('pnd')} ${n}</span></span></i>`;const x=st(ME,s).t;return x?`<i class="my ${isX(x)?'X':x}" style="--tc:${TC(x)}"><span class="pp">${D}<b class="mq">${t('n_me')}</b><span class="st">${isX(x)?x:t('s'+x)}</span></span></i>`:''};
 const SBL={O:'O',W:'W',I:'I',X:'L'};
 function sbar(s,tt){const sc=k=>{const c=k==='X'?X2C.X:x2Col(k);return`--c:${c};--fg:${CR('#ffffff',c)>=4.5?'#fff':'#0b1727'}`};
 if(S.md==='A')return`<span class="sb all">${['O','W','I','X'].map(k=>{const n=is(s,null,k).length;return n?`<i class="sc" style="${sc(k)}">${SBL[k]} ${n}</i>`:''}).join('')}</span>`;
@@ -737,7 +754,7 @@ const V=D.filter(d=>S.f.has(d.i)),O=S.sh.has('O')?is(s,null,'O'):[],W=S.sh.has('
 if(S.dp==='nam'){h=V.map(d=>{const l=S.sh.has('O')?ac(s,d):[];return l.length?`<span class="ev d${d.i}" data-k="${d.i}"><b>${d.c} ${l.length}</b>${nm(l)}</span>`:''}).join('')+(W.length?`<span class="ev W" data-t="W"><b>WFH ${W.length}</b>${nm(W)}</span>`:'')+XS(s,'nam')}
 else if(S.dp==='div')h=`<span class="mx">${V.map(d=>{const k=MC(s,d);return`<span class="k d${d.i}${k?'':' z'}" data-k="${d.i}" style="--s:${k/sz(d)*100}%">${d.c}<b>${k||'–'}</b></span>`}).join('')}</span><span class="ft">${S.md==='A'?`<span data-t="W">WFH <b>${W.length}</b></span>`:''}${S.md==='A'?`<span data-t="I">${t('sI')} <b>${I.length}</b></span>`:''}${S.md==='A'?`<span data-t="X">${t('sXs')} <b>${is(s,null,'X').length}</b></span>`:''}</span>`;
 else h=`<span class="qs">${O.map(Q).join('')}</span>`+(W.length?`<span class="ev W" data-t="W"><b>WFH ${W.length}</b>${W.map(p=>p.c).join(' ')}</span>`:'')+XS(s,'ppl');
-return`<div role="button" tabindex="0" class="dc${s===TODAY?' t':s<TODAY?' p':''}${TG(s)?' tg':''}" data-d="${s}" aria-label="${LD(s)}: ${S.md==='A'?['O','W','I','X'].map(k=>is(s,null,k).length+' '+t('n_c'+k)).join(', '):MC(s)+' '+t('n_c'+MK())}"><span class="dh1"><b>${lab}</b>${mine(s)}<span class="tot">${MC(s)}<small> / ${tt}</small></span></span><span class="ln" style="height:${pad*20}px"></span>${h}${sbar(s,tt)}</div>`}
+return`<div role="button" tabindex="0" class="dc${s===TODAY?' t':s<TODAY?' p':''}${TG(s)?' tg':''}" data-d="${s}" aria-label="${LD(s)}: ${S.md==='A'?['O','W','I','X'].map(k=>is(s,null,k).length+' '+t('n_c'+k)).join(', '):MC(s)+' '+t('n_c'+MK())}"><span class="dh1"><b class="dnum">${lab}</b>${mine(s,lab)}<span class="tot">${MC(s)}<small> / ${tt}</small></span></span><span class="ln" style="height:${pad*20}px"></span>${h}${sbar(s,tt)}</div>`}
 function month(){const m=S.m,n=S.we?7:5,c=cells(m);let h=`<div class="ok" style="--n:${n}"><div class="wkh">${Array.from({length:n},(_,i)=>`<div>${WN(i,innerWidth<700?'short':'long')}</div>`).join('')}</div>`;
 for(let i=0;i<c.length;i+=n){const w=c.slice(i,i+n),b=S.ed?{n:0,l:[]}:bars1(w.map(s=>s.slice(0,7)===m?s:'2000-01-01'));h+=`<div class="wkr">${w.map(s=>dayCell(s,m,b.n)).join('')}${b.l.map(x=>`<span class="ib" data-d="${w[x.a]}" data-j="${esc(x.rm)}" data-q="${x.p.map(p=>p.id)}" style="left:calc(${x.a/n*100}% + 3px);width:calc(${(x.b-x.a+1)/n*100}% - 7px);top:${31+x.l*20}px"><b>${t('sI')}</b> ${nm(x.p)} · ${esc(x.rm)}</span>`).join('')}</div>`}return h+'</div>'}
 const grp=(s,k)=>D.filter(d=>S.f.has(d.i)).map(d=>{const l=is(s,d,k);return l.length?`<div class="gp d${d.i}"><h5><i></i>${d.k}<span>${l.length}</span></h5>${l.map(p=>`<p class="${p===ME?'me':''}">${Q(p)}<span>${p.n}${k==='I'&&st(p,s).rm?`<small>${esc(st(p,s).rm)}</small>`:''}${k==='X'?`<small>${TL(st(p,s).t)}</small>`:''}</span></p>`).join('')}</div>`:''}).join('')||`<p class="nob">${t('none')}</p>`;
@@ -813,7 +830,7 @@ function entry(a,b,k='O'){pop.hidden=true;back=document.activeElement;S.who=ME;i
 
 /* paper */
 const now=()=>new Date().toLocaleString(LG==='th'?'th-TH-u-ca-buddhist':'en-GB',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-const sheet=(ti,b,i,n,ls,per)=>`<div class="a4${ls?' ls':''}"><div class="ph"><div><h1>${ti}</h1><p>CT / OPS · ${t('place')}</p></div><div class="r"><p><b>${per}</b></p><p>${t('pr')} ${now()}</p></div></div>${b}<div class="pf"><span>${t('f5')}</span><span style="white-space:nowrap;flex:none">${t('sam')} · v2.0 · ${t('pg')} ${i}/${n}</span></div></div>`;
+const sheet=(ti,b,i,n,ls,per)=>`<div class="a4${ls?' ls':''}"><div class="ph"><div><h1>${ti}</h1><p>CT / OPS · ${t('place')}</p></div><div class="r"><p><b>${per}</b></p><p>${t('pr')} ${now()}</p></div></div>${b}<div class="pf"><span>${t('f5')}</span><span style="white-space:nowrap;flex:none">${t('sam')} · v2.1 · ${t('pg')} ${i}/${n}</span></div></div>`;
 const pCal=m=>{const c=cells(m,false);let h=`<table class="pc"><tr>${[0,1,2,3,4].map(i=>`<th>${WN(i,'long')}</th>`).join('')}</tr>`;c.forEach((s,i)=>{if(i%5===0)h+='<tr>';h+=s.slice(0,7)!==m?'<td style="background:#f5f8fb"></td>':!wk(s)?`<td class="o"><b>${+s.slice(8)}</b><br>${hn(s)}</td>`:`<td><div class="u"><span>${+s.slice(8)}</span><b>${at(s).length}</b></div><div class="m">${D.map(d=>{const k=at(s,d).length;return`<span style="background:${k?d.pale:'#f1f4f8'};color:${k?d.dk:'#4a5568'}">${d.c}<b>${k||'–'}</b></span>`}).join('')}<span style="width:60px;background:#e3edf8;color:#1e4d8c">WFH<b>${P.filter(p=>st(p,s).t==='W').length}</b></span><span style="width:60px;background:#e2eee6;color:#3f6b50">${t('sI')}<b>${P.filter(p=>st(p,s).t==='I').length}</b></span><span style="width:60px;background:#e8ebef;color:#4a5568">${LG==='th'?'ลา':'Leave'}<b>${P.filter(p=>isX(st(p,s).t)).length}</b></span></div></td>`;if(i%5===4)h+='</tr>'});return h+`</table><p style="margin-top:8px;font-size:12px">${D.filter(d=>d.c!==d.k).map(d=>d.c+' = '+d.k).join(' &nbsp; ')}</p>`};
 const bars=(l,u)=>{const x=Math.max(.0001,...l.map(a=>a[1]||0));return`<div class="bs">${l.map(a=>`<div><b>${a[1]==null?'–':n1(a[1])}</b><i style="height:${Math.round((a[1]||0)/x*74)}px${u?';background:#2a9d8f':''}"></i>${a[0]}</div>`).join('')}</div>`};
 const pK=c=>`<div class="ks">${KP(c).map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><em>${k[2]}</em></div>`).join('')}</div>`,pMet=(c,r)=>`${r?'':`<h2>${t('key')}</h2>${pK(c)}`}<div class="cc"><div><h2>${t('wdD')}</h2>${bars(c.w.map((x,i)=>[WN(i),x]))}</div>${r?'':`<div><h2>${t('ppl')}</h2>${bars(c.tr.map(x=>[F(x[0]+'-01',{month:'short'}),x[1]]),1)}</div>`}</div><h2>${t('dvT')}</h2><table class="pt"><tr>${[1,2,3,4,5,7,8,10,9,6].map(i=>`<th>${t('t'+i)}</th>`).join('')}</tr>${c.dv.map(x=>`<tr><td><i style="background:${x.d.a}"></i>${x.d.k}</td><td>${sz(x.d)}</td><td>${n1(x.av)}</td><td>${n1(x.pp)}</td><td>${Math.round(x.sh*100)}%</td><td>${x.w||'–'}</td><td>${x.i||'–'}</td><td>${x.x||'–'}</td><td>${x.ns||'–'}</td><td>${x.zero||'–'}</td></tr>`).join('')}</table><p style="margin-top:8px;font-size:12px;color:#4a5568">${t('dvD')}</p>`;
@@ -858,7 +875,7 @@ function goDay(s){S.cd=s;S.m=s.slice(0,7);if(S.v==='mon'||S.v==='ros')S.v='day';
 
 function text(){R.lang=LG;if(window.connDraw)connDraw();updText();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lg').textContent=LG==='en'?'ไทย':'EN';$('am').innerHTML=`<p>${t('aT')}<br><b>${esc(ME.n)} · ${esc(ME.d.k)}</b><br><small>${t({super:'ra',mgr:'rmg',head:'rh',staff:'rs'}[S.role]||'rs')}</small></p>${S.role==='super'?`<button class="sw" id="lks" role="switch" aria-checked="${S.lock}"><span><b>${t('lk')}</b><small>${t('lkd')}</small></span><i></i></button><button class="b gry mi" data-am="hol">${t('mHol')}</button><button class="b gry mi" data-am="his">${t('mHis')}</button><button class="b gry mi" data-am="exp">${t('mExp')}</button><button class="b gry mi" data-am="typ">${t('mTyp')}</button>`:''}<button class="b gry mi" data-am="req">${t('mReq')}${apList().length?`<span class="bdg num">${apList().length}</span>`:''}</button><button class="b gry" id="so" style="width:100%">${t('so')}</button>`;$('abq').textContent=apList().length||'';
 const f=$('pf').value,s=$('ps').value||'1';$('pf').innerHTML=`<option value="">${t('all')}</option>`+D.map(d=>`<option value="${d.i}">${d.k}</option>`).join('');$('pf').value=f;$('ps').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('s'+i)}</option>`).join('');$('ps').value=s;
-$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v2.0 · ${now()}</p>`}
+$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v2.1 · ${now()}</p>`}
 function all(){if(!ME){if(LK)lockUI(LK);return}text();hero();cal();met()}
 $('wk').onclick=e=>{const b=e.target.closest('[data-w]');if(b){S.d=b.dataset.w;hero()}};$('fl').onclick=e=>{const b=e.target.closest('[data-f]');if(b)drawer(S.d,+b.dataset.f)};
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('td').onclick=()=>{S.cd=S.d=TODAY;while(!wk(S.d))S.d=ad(S.d,1);S.cd=S.d;go(TODAY.slice(0,7))};$('we').onclick=()=>{S.we=!S.we;cal()};$('pr').onclick=printer;
@@ -945,7 +962,7 @@ setInterval(()=>{if(SES&&!document.hidden&&!INF)refreshReq()},12e4);
 connDraw();
 
 /* ====================== v1.2: tabs, schedule filter, staff picker, My schedule, update bar ====================== */
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const X2={in:0,myP:'14',myD:null,hiOpen:false,hi:null,flash:0,nd:0,ics:{p:'4',k:new Set(['O'])}};
 const X2M=['O','W','I','X','A'],X2SH={O:['O'],W:['W'],I:['I'],X:['X'],A:['O','W','I','X']},X2C={O:'#8f1d33',W:'#2f6fb3',I:'#3f7a55',X:'#6d7a8c',A:'#1e4d8c'};
 /* the type being shown: "All" counts people on site and lists the other activity inside each day */
