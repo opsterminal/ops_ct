@@ -470,7 +470,7 @@ body.pv-open .toast{z-index:120}
 @media (max-width:440px){.pv-bar{gap:6px;padding-left:12px;padding-right:12px}.pv-bar .btn{padding-left:10px;padding-right:10px}.pv-bar .btn-dl .bl{display:none}}
 .pv-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 12px 40px}
 .pv-page{width:794px;min-height:1123px;margin:0 auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:45px 49px 53px;box-sizing:border-box;position:relative;transform:translateZ(0);overflow:hidden;border-radius:2px;color:#1a2e4a}
-.pv-page .rp-wm{position:absolute;top:520px}
+.pv-page .rp-wm{position:absolute;top:516px}
 /* v3.74: report content always sits above the watermark and cover plane, so neither can hide text */
 .rp>*:not(.rp-wm):not(.rp-ico){position:relative;z-index:1}
 .rp>.rp-ico{z-index:3}
@@ -840,7 +840,7 @@ body[data-sec=pipe]{--sec:#3e6a9e;--sec-2:#2b4f7d;--sec-lt:#93b4d9;--sec-soft:#e
 .rp-ico{position:absolute;right:0;top:12px;width:30px;height:30px;border-radius:8px;opacity:.95}
 .rp{position:relative}
 .rp-h{padding-right:40px}
-.rp-wm{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:46px;font-weight:800;letter-spacing:.06em;color:rgba(30,77,140,.065);white-space:nowrap;pointer-events:none;z-index:0}
+.rp-wm{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:46px;font-weight:800;letter-spacing:.06em;color:rgba(30,77,140,.065);white-space:nowrap;pointer-events:none;z-index:0}
 .rp-mix{margin:8px 0 2px}
 .rp-mbar{display:flex;height:7px;border-radius:5px;overflow:hidden;background:#e6ecf2}
 .rp-mbar i{display:block;height:100%}
@@ -1732,9 +1732,95 @@ body[data-view="simple"] .fleetline:not(.muted):has(> button){background:transpa
 @media (prefers-reduced-motion:reduce){ .bdg::before,#shell .chip::before{animation:none!important;display:none} }
 @media print{ .bdg::before,.chip::before{display:none!important} }
 @media print{ .gpick{display:none!important} }
+/* v3.95: sign-in gate (same method as the OPS Onsite Calendar) */
+body.lk{background:#07111f}
+body.lk>*:not(#lkr){visibility:hidden}
+#lkr:empty{display:none}
+#lkr{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(900px 500px at 80% -10%,rgba(42,157,143,.22),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(37,99,168,.28),transparent 60%),#07111f;font-family:var(--font);-webkit-text-size-adjust:100%}
+#lock{width:min(430px,100%);padding:32px;border-radius:24px;background:linear-gradient(170deg,#1c426c,#11253d 60%);border:1px solid rgba(190,220,255,.3);box-shadow:0 40px 80px -20px #000;color:#eaf2fb;text-align:left}
+#lock h2{font-size:28px;line-height:1.25;margin:14px 0 10px;font-weight:700;color:#eaf2fb}
+#lock p{font-size:16px;line-height:1.55;color:#c3d5ea;margin:0 0 22px}
+#lock[lang=th]{font-family:'Noto Sans Thai',var(--font)}
+#lock[lang=th] h2{line-height:1.5}
+#lock[lang=th] p{line-height:1.75}
+#lock .lkb{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;border:1px solid rgba(190,230,235,.45);border-radius:12px;background:linear-gradient(135deg,#187a74,#1e4d8c);color:#fff;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);transition:filter .2s,transform .2s}
+#lock .lkb:hover{filter:brightness(1.08)}
+#lock .lkb:active{transform:scale(.98)}
+#lock .lkb:focus-visible,#lock .lkg:focus-visible{outline:3px solid #8fd6f5;outline-offset:3px}
+#lock .lkg{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:12px;padding:8px 16px;border:1px solid rgba(190,220,255,.3);border-radius:12px;background:#2d3f55;color:#eaf2fb;font-weight:600;font-size:15px;line-height:1.3;font-family:inherit;cursor:pointer}
+#lock .lkg:active{transform:scale(.98)}
+.lkspin{display:block;width:44px;height:44px;margin:0 0 4px;border-radius:50%;border:4px solid rgba(190,220,255,.25);border-top-color:#43c3b4;animation:lkrot 1s linear infinite}
+@keyframes lkrot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lkspin{animation:none}#lock .lkb,#lock .lkg{transition:none}}
 </style>
 </head>
-<body data-sec="cert">
+<body class="lk" data-sec="cert">
+<div id="lkr"></div>
+<script>
+/* v3.96: OPS Terminal sign-in gate. Same method as the OPS Onsite Calendar: reads the OPS Terminal session (ackSess), never asks for a PIN here, and now also asks the server (tool_session_check) whether the sign-in is still valid. */
+(function(){
+'use strict';
+var SK='ackSess',HARD=3*36e5,IDLE=30*6e4,OPS='https://opsterminal.github.io/ops_ct/ops_terminal.html',SB='https://xnauczzrkjupjfpolvzr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuYXVjenpya2p1cGpmcG9sdnpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwOTk3OTIsImV4cCI6MjA5NjY3NTc5Mn0.qxyTGXF7DlqhxyR6xyi2inYPEVCgQBVkRM8Ca5zpd3s';
+var SES=null,OK=false,LK='',lastW=0,started=false,lastId='',lastBad='',pend=null,busy=false,lastSeen=Date.now();
+var T={
+en:{lT:'You are signed out of OPS Terminal',lP:'The AOC Fee Calculator uses your OPS Terminal sign-in. Sign in there and the calculator opens by itself.',lB:'Sign in at OPS Terminal',
+seT:'Session ended',seH:'Your session ended after 3 hours. Please sign in again at OPS Terminal.',seI:'You were signed out because the app was not used for 30 minutes. Please sign in again at OPS Terminal.',seG:'Your OPS Terminal session has ended. Please sign in again.',
+swT:'Another person signed in',swP:'Someone else signed in on this browser. Open the AOC Fee Calculator again to continue as that person.',swB:'Open again',
+erT:'The AOC Fee Calculator could not check your sign-in',erP:'Check the internet connection and try again.',erB:'Try again',
+ldT:'Loading the AOC Fee Calculator',ldP:'One moment please.',lg:'ภาษาไทย'},
+th:{lT:'ท่านออกจากระบบ OPS Terminal แล้ว',lP:'AOC Fee Calculator ใช้การเข้าสู่ระบบของ OPS Terminal เมื่อเข้าสู่ระบบแล้ว เครื่องคำนวณจะเปิดให้อัตโนมัติ',lB:'เข้าสู่ระบบที่ OPS Terminal',
+seT:'เซสชันสิ้นสุดแล้ว',seH:'เซสชันสิ้นสุดลงหลังผ่านไป 3 ชั่วโมง กรุณาเข้าสู่ระบบที่ OPS Terminal อีกครั้ง',seI:'ระบบออกจากระบบให้อัตโนมัติ เนื่องจากไม่มีการใช้งานเกิน 30 นาที กรุณาเข้าสู่ระบบที่ OPS Terminal อีกครั้ง',seG:'เซสชัน OPS Terminal สิ้นสุดแล้ว กรุณาเข้าสู่ระบบอีกครั้ง',
+swT:'มีผู้อื่นเข้าสู่ระบบ',swP:'มีผู้อื่นเข้าสู่ระบบในเบราว์เซอร์นี้ กรุณาเปิด AOC Fee Calculator ใหม่เพื่อใช้งานในชื่อผู้นั้น',swB:'เปิดใหม่',
+erT:'AOC Fee Calculator ตรวจสอบการเข้าสู่ระบบไม่ได้',erP:'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง',erB:'ลองอีกครั้ง',
+ldT:'กำลังโหลด AOC Fee Calculator',ldP:'กรุณารอสักครู่',lg:'EN'}};
+function lang(){try{return localStorage.getItem('aoc.lang')==='th'?'th':'en'}catch(e){return 'en'}}
+function tx(k){return T[lang()][k]}
+function sessRead(){try{var o=JSON.parse(localStorage.getItem(SK)||'null'),n=Date.now();
+  if(!o||!o.id||!/^t[0-9a-f]{64}$/.test(String(o.pin))||!o.ts)return null;
+  if(o.ts-n>6e4)return null;if(n-o.ts>HARD)return{why:'hard'};if(n-(o.la||o.ts)>IDLE)return{why:'idle'};return o}catch(e){return null}}
+function lockUI(k){LK=k||'';var L=document.getElementById('lkr'),b=document.body;if(!L)return;b.classList.toggle('lk',!!k);
+  if(!k){L.innerHTML='';b.style.overflow='';return}
+  var ic='<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#8fd6f5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3M12 14.5v2.5"/></svg>',
+  go='<a class="lkb" href="'+OPS+'">'+tx('lB')+'</a>',
+  X={load:['<i class="lkspin"></i>',tx('ldT'),tx('ldP'),''],out:[ic,tx('lT'),tx('lP'),go],hard:[ic,tx('seT'),tx('seH'),go],idle:[ic,tx('seT'),tx('seI'),go],end:[ic,tx('seT'),tx('seG'),go],
+  'switch':[ic,tx('swT'),tx('swP'),'<button type="button" class="lkb" id="lkrl">'+tx('swB')+'</button>'],
+  err:[ic,tx('erT'),tx('erP'),'<button type="button" class="lkb" id="lkrt">'+tx('erB')+'</button>']}[k];
+  L.innerHTML='<div id="lock" role="dialog" aria-modal="true" aria-live="polite" lang="'+lang()+'">'+X[0]+'<h2>'+X[1]+'</h2><p>'+X[2]+'</p>'+X[3]+
+  (k==='load'?'':'<button type="button" class="lkg" id="lkgl">'+tx('lg')+'</button>')+'</div>';
+  b.style.overflow='hidden';var f=L.querySelector('.lkb');if(f)f.focus()}
+function halt(k){try{if(started&&typeof persistNow==='function')persistNow()}catch(e){}if(k==='end'&&SES)lastBad=SES.pin;SES=null;OK=false;lockUI(k)}
+/* ask the server whether this sign-in is valid; only a clear "no" locks the page while it is in use */
+function verify(quiet){if(!SES||busy)return;busy=true;var s=SES,c=new AbortController(),m=setTimeout(function(){c.abort()},10000);
+  fetch(SB+'/rest/v1/rpc/tool_session_check',{method:'POST',signal:c.signal,headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_staff_id:+s.id,p_token:s.pin})})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(m);busy=false;if(SES!==s)return;
+    if(j&&j.ok===true){OK=true;go();return}
+    if(j&&j.ok===false){halt('end');return}
+    throw 0}).catch(function(){clearTimeout(m);busy=false;if(SES!==s)return;if(!OK&&!started)lockUI('err')})}
+function go(){if(!SES||!OK)return;if(pend&&!started){var f=pend;pend=null;try{f()}finally{started=true;lastId=String(SES.id)}}if(SES&&OK)lockUI('')}
+function watch(){if(!SES)return false;var o=sessRead();
+  if(!o){halt('out');return false}if(o.why){halt(o.why);return false}
+  if(String(o.id)!==String(SES.id)){halt('switch');return false}
+  if(o.pin!==SES.pin){SES.pin=o.pin;OK=false;verify()}return true}
+function act(){if(!SES||!watch())return;var n=Date.now();if(n-lastW<15e3)return;lastW=n;
+  try{var o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&String(o.id)===String(SES.id)&&o.pin===SES.pin){o.la=n;localStorage.setItem(SK,JSON.stringify(o))}}catch(e){}}
+['pointerdown','keydown','wheel','touchstart'].forEach(function(ev){addEventListener(ev,act,{passive:true,capture:true})});
+function tryBoot(){if(SES||LK==='load'||LK==='err'||LK==='switch')return;var o=sessRead();
+  if(o&&!o.why&&o.pin!==lastBad){if(!started||String(o.id)!==lastId){location.reload();return}SES=o;OK=false;lockUI('load');verify()}}
+addEventListener('storage',function(e){if(e.key!==SK&&e.key!==null)return;if(SES)watch();else tryBoot()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){lastSeen=Date.now();return}
+  if(SES){if(watch()&&OK&&Date.now()-lastSeen>6e4)verify(true)}else tryBoot()});
+setInterval(function(){if(SES)watch();else tryBoot()},15000);
+setInterval(function(){if(SES&&OK&&!document.hidden)verify(true)},3e5);
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
+  if(t.closest('#lkrl')){location.reload();return}
+  if(t.closest('#lkrt')){if(SES){lockUI('load');verify()}else location.reload();return}
+  if(t.closest('#lkgl')){try{localStorage.setItem('aoc.lang',lang()==='th'?'en':'th')}catch(x){}lockUI(LK)}},true);
+var o0=sessRead();
+if(!o0)lockUI('out');else if(o0.why)lockUI(o0.why);else{SES=o0;lockUI('load');verify()}
+/* the app starts only after the local check and the server check both pass; otherwise nothing is built or drawn */
+window.AOC_GATE={run:function(fn){pend=fn;go()}};
+})();
+</script>
 
 <header class="hero">
   <div class="grid"></div><div class="aur a1"></div><div class="aur a2"></div>
@@ -2547,8 +2633,11 @@ function esc(s){ if(s==null) return ''; return String(s).replace(/&/g,'&amp;').r
 let uid=0; const nid=()=> 't'+(++uid);
 /* ---------- Version (major.minor): change APP_VERSION and APP_DATE, and add an entry to APP_LOG, for every release.
    Minor (1.0 > 1.1) = small change or fix. Major (1.1 > 2.0) = new feature or a rate change. ---------- */
-const APP_VERSION='3.93', APP_DATE='2026-11-24';
+const APP_VERSION='3.96', APP_DATE='2026-12-17';
 const APP_LOG=[
+  {v:'3.96',d:'2026-12-17',en:['Sign-in: the calculator now also asks the OPS Terminal server whether your sign-in is still valid, the same way as the OPS Onsite Calendar. A sign-in that the server rejects locks the page. If the server cannot be reached when the page opens, the lock screen has a Try again button. The check repeats every 5 minutes and when you return to the page after a minute away. All fee results are unchanged.'],th:['การเข้าสู่ระบบ: เครื่องคำนวณนี้ตรวจสอบกับเซิร์ฟเวอร์ OPS Terminal ด้วยว่าการเข้าสู่ระบบยังใช้ได้หรือไม่ เช่นเดียวกับ OPS Onsite Calendar หากเซิร์ฟเวอร์ไม่รับรอง หน้านี้จะถูกล็อก หากติดต่อเซิร์ฟเวอร์ไม่ได้ตอนเปิดหน้า หน้าจอล็อกมีปุ่มลองอีกครั้ง ระบบตรวจซ้ำทุก 5 นาที และเมื่อกลับมาที่หน้านี้หลังจากไม่ได้ใช้งานเกิน 1 นาที ผลการคำนวณค่าธรรมเนียมไม่เปลี่ยนแปลง']},
+  {v:'3.95',d:'2026-12-17',en:['Sign-in: the calculator now needs your OPS Terminal sign-in, the same way as the OPS Onsite Calendar. If you are signed out, a lock screen with a button to OPS Terminal is shown and nothing else loads. The session ends after 3 hours, or after 30 minutes without use. All fee results are unchanged.'],th:['การเข้าสู่ระบบ: เครื่องคำนวณนี้ต้องใช้การเข้าสู่ระบบ OPS Terminal เช่นเดียวกับ OPS Onsite Calendar หากยังไม่ได้เข้าสู่ระบบ จะแสดงหน้าจอล็อกพร้อมปุ่มไปยัง OPS Terminal และไม่โหลดเนื้อหาอื่น เซสชันสิ้นสุดหลัง 3 ชั่วโมง หรือเมื่อไม่มีการใช้งาน 30 นาที ผลการคำนวณค่าธรรมเนียมไม่เปลี่ยนแปลง']},
+  {v:'3.94',d:'2026-12-17',en:['Reports: the “ESTIMATE – NOT AN INVOICE” watermark is now centred on the page in the PDF, the print preview and the printed page, and appears on every page of the PDF.'],th:['รายงาน: ลายน้ำ “ประมาณการ – มิใช่ใบแจ้งหนี้” อยู่กึ่งกลางหน้ากระดาษใน PDF ตัวอย่างก่อนพิมพ์ และหน้าที่พิมพ์ และแสดงทุกหน้าของ PDF']},
   {v:'3.93',d:'2026-11-24',en:['Added a “Back to OPS Terminal” button at the top of the page.'],th:['เพิ่มปุ่ม “Back to OPS Terminal” ที่ด้านบนของหน้า']},
   {v:'3.92',d:'2026-11-22',en:['Certificate: when the principal card is not first, it now has a “Move to top” button (nothing moves unless tapped). The “Make principal” button is now labelled “Make principal and move to top”.'],th:['ใบรับรอง: เมื่อการ์ดแบบหลักไม่ได้อยู่บนสุด จะมีปุ่ม “ย้ายขึ้นบนสุด” (จะไม่มีการย้ายหากไม่ได้แตะ) และปุ่ม “ตั้งเป็นแบบหลัก” เปลี่ยนเป็น “ตั้งเป็นแบบหลักและย้ายขึ้นบนสุด”']},
   {v:'3.91',d:'2026-11-22',en:['Simple view: the principal note on a card is hidden together with its empty box, so no blank gap is left on the Certificate page.'],th:['มุมมองแบบง่าย: ซ่อนข้อความแบบหลักบนการ์ดพร้อมกรอบที่ว่างเปล่า เพื่อไม่ให้เหลือช่องว่างในหน้าใบรับรอง']},
@@ -4897,12 +4986,28 @@ function loadPdfLib(){
    zero-width spaces (Intl.Segmenter) so the captured lines match the browser layout. */
 function pdfSource(){
   const host=document.createElement('div'); host.className='rp-x'; host.innerHTML=reportHTML();
+  host.querySelectorAll('.rp-wm').forEach(e=>e.remove());   /* v3.94: the watermark is stamped per page in makePdf */
   let seg=null; try{ seg=new Intl.Segmenter('th',{granularity:'word'}); }catch(e){}
   if(seg){
     const w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(n=>{ if(/[\u0E00-\u0E7F]/.test(n.nodeValue)) n.nodeValue=Array.from(seg.segment(n.nodeValue),x=>x.segment).join('\u200B'); });
   }
   return host;
+}
+/* v3.94: watermark for the PDF. html2canvas cannot place a fixed element per page, so it is drawn once on a transparent
+   canvas (same text, size, angle and tint as the printed page) and stamped at the exact centre of every PDF page. */
+function wmImage(){
+  const W=794*2, H=1123*2, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  g.translate(W/2,H/2); g.rotate(-28*Math.PI/180); g.scale(2,2);
+  g.font='800 46px Inter, "Noto Sans Thai", "Sarabun", sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+  try{ g.letterSpacing='2.76px'; }catch(e){}
+  g.fillStyle='rgba(30,77,140,.065)'; g.fillText(L('ESTIMATE – NOT AN INVOICE','ประมาณการ – มิใช่ใบแจ้งหนี้'),0,0);
+  return c.toDataURL('image/png');
+}
+function stampWatermark(pdf){
+  const img=wmImage(), n=pdf.internal.getNumberOfPages();
+  for(let i=1;i<=n;i++){ pdf.setPage(i); pdf.addImage(img,'PNG',0,0,210,297,'wm','FAST'); }
+  return pdf;
 }
 async function makePdf(){
   await loadPdfLib();
@@ -4914,7 +5019,7 @@ async function makePdf(){
     html2canvas:{scale:2,backgroundColor:'#ffffff',logging:false,scrollX:0,scrollY:0},
     jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
     pagebreak:{mode:['css','legacy'],after:['.rp-cover'],avoid:['tr','.rp-blk','.rp-sign','.rp-tot','.rp-kpis','.rp-s h3','.rp-h','li']}
-  }).from(pdfSource(),'element').outputPdf('blob'); }
+  }).from(pdfSource(),'element').toPdf().get('pdf').then(stampWatermark).outputPdf('blob'); }
   finally{ window.scrollTo(0,y); }
 }
 const canShareFile=f=>{ try{ return !!(f && navigator.canShare && navigator.canShare({files:[f]})); }catch(e){ return false; } };
@@ -5288,7 +5393,7 @@ function init(){
   renderAll();
   if(S.settings.notify.open) dscShow();
 }
-init();
+window.AOC_GATE.run(init);
 </script>
 </body>
 </html>
