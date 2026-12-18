@@ -75,14 +75,14 @@
 #caat-wfh-app .previewstage{background:#dce6ee;border-radius:10px;border:1px solid #d5e0ea;padding:12px}
 #caat-wfh-app .paperwrap{container-type:inline-size;max-width:100%;margin:auto}
 #caat-wfh-app .paper{background:white;color:#000;padding:6.7% 3.2% 5.8% 6.7%;min-height:70.71cqw;border:1px solid #cbd5df;box-shadow:0 5px 14px #13304d22;font-family:"TH SarabunPSK","Sarabun","Noto Sans Thai",Arial,sans-serif;overflow-wrap:anywhere}
-#caat-wfh-app .formtitle{font-size:1.782cqw;text-align:center;font-weight:700;margin-bottom:3cqw}
-#caat-wfh-app .formid{text-align:center;font-size:1.663cqw;font-weight:700;margin-bottom:3cqw;line-height:1.65}
-#caat-wfh-app .formtable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.337cqw;line-height:1.4}
+#caat-wfh-app .formtitle{font-size:1.544cqw;text-align:center;font-weight:700;margin-bottom:3cqw}
+#caat-wfh-app .formid{text-align:center;font-size:1.425cqw;font-weight:700;margin-bottom:3cqw;line-height:1.65}
+#caat-wfh-app .formtable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.099cqw;line-height:1.4}
 #caat-wfh-app .formtable th,#caat-wfh-app .formtable td{border:0.7px solid #111;vertical-align:top;padding:.55cqw;white-space:pre-wrap;overflow-wrap:anywhere}
-#caat-wfh-app .formtable th{text-align:center;font-weight:700;font-size:1.505cqw;height:6.9cqw}
+#caat-wfh-app .formtable th{text-align:center;font-weight:700;font-size:1.267cqw;height:6.9cqw}
 #caat-wfh-app .formtable td.complete{background:#c6dfb6}
 #caat-wfh-app .formtable td.continuous{background:#d8e1f1}
-#caat-wfh-app .sigbox{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4.3cqw;border:.7px solid #111;font-size:1.354cqw;text-align:center;line-height:1.5;break-inside:avoid}
+#caat-wfh-app .sigbox{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4.3cqw;border:.7px solid #111;font-size:1.116cqw;text-align:center;line-height:1.5;break-inside:avoid}
 #caat-wfh-app .sig{min-width:0;padding:0.8cqw 0.95cqw 1.2cqw;overflow-wrap:normal}
 #caat-wfh-app .sig:not(:last-child){border-right:.7px solid #111}
 #caat-wfh-app .sig > .sigrow{display:block;margin:0.3cqw 0}
@@ -391,7 +391,7 @@
         <div class="connection-actions"><button class="btnx blue" data-action="connect-sql" type="button">Connect Supabase</button><button class="btnx" data-action="disconnect-sql" type="button">Disconnect</button></div>
         <details class="sql-setup"><summary>Database setup instructions and SQL</summary>
          <ol><li>Create a dedicated Supabase project and open SQL Editor.</li><li>Run the updated SQL below (also safe to run after the previous setup). Enable Anonymous Sign-ins for staff. Review RLS and abuse protection before deployment.</li><li>Optional: create a dedicated email/password Super Admin in Authentication &gt; Users and add its UUID to <code>wfh_admins</code>. Until then, the default Manager is locked.</li><li>Enter the project URL and publishable key above, connect, then use the default Manager or sign in as Super Admin to change the Manager’s name and position. Staff save their own and head details from the profile tab.</li><li>For consistent origin-based storage and native file sharing, host this one HTML file on an approved HTTPS origin. To distribute a preconfigured file, edit the <code>defaultConnection</code> values in the source. Staff connect anonymously, without Microsoft accounts.</li></ol>
-         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.2 | 18 Dec 2026
+         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.3 | Database schema v1.2 (unchanged) | 18 Dec 2026
 -- Run in the dedicated WFH Supabase SQL Editor.
 -- *** No existing data is erased; tables and permissions are created or updated. Existing v1.1 report rows are copied, not moved. ***
 begin;
@@ -559,7 +559,7 @@ commit;
       <div id="studio-settings-notice" class="notice" aria-live="polite"></div>
     </div>
   </section>
-  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.2 · 18 Dec 2026</span></div>
+  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.3 · 18 Dec 2026</span></div>
 </div>
 <script>
 (()=>{
@@ -1048,7 +1048,7 @@ commit;
  }
  const nextImage=src=>new Promise((res)=>{if(!src)return res(null);const img=new Image();img.onload=()=>res(img);img.onerror=()=>res(null);img.src=src});
  async function renderPages(scale=1.6,override=null){
-   await Promise.all([document.fonts.load('400 14px "WFH Latin"'),document.fonts.load('700 16px "WFH Latin"'),document.fonts.load('400 14px "WFH Thai"','ผู้ดำเนินการเดินอากาศ'),document.fonts.load('700 16px "WFH Thai"','แบบรายงาน')]);await document.fonts.ready;
+   await Promise.all([document.fonts.load('400 10px "WFH Latin"'),document.fonts.load('700 13px "WFH Latin"'),document.fonts.load('400 10px "WFH Thai"','ผู้ดำเนินการเดินอากาศ'),document.fonts.load('700 13px "WFH Thai"','แบบรายงาน')]);await document.fonts.ready;
    const data=override?.data||reportSnapshot(), signs=override?.signs||getSigners().map(x=>[...x]), imageInputs=await Promise.all((override?.images||sigimages).map(nextImage));
    const pages=[];let canvas,ctx,y,pageNo=0;
     const widths=PDF_WIDTHS.slice();
@@ -1056,7 +1056,7 @@ commit;
     // Give short date/status cells extra width when ordinary content needs it.
     // Preserve an A4 page and minimum narrative widths; very long tokens wrap.
     for(const idx of [0,3]){
-      const required=Math.max(widths[idx],...data.tasks.map(row=>Math.min(PDF_TABLE_W*.15,Math.max(...pdfPieces(String(row[idx]||"")).map(t=>measureMixed(sizeProbe,t,12,false)),0)+15)));
+      const required=Math.max(widths[idx],...data.tasks.map(row=>Math.min(PDF_TABLE_W*.15,Math.max(...pdfPieces(String(row[idx]||"")).map(t=>measureMixed(sizeProbe,t,10,false)),0)+15)));
       let extra=required-widths[idx];
       if(extra>0){
         const donors=[1,2,4],minimum=[.18,.27,.21],capacity=donors.map((d,i)=>Math.max(0,widths[d]-minimum[i]*PDF_TABLE_W)),sum=capacity.reduce((a,b)=>a+b,0);
@@ -1078,25 +1078,25 @@ commit;
           }
           baseline+=gap;
         };
-        centered("แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน (Work From Home)",15,23,21);
-        centered("ชื่อ – นามสกุล........"+(data.person.name||"................")+"........ ตำแหน่ง........"+(data.person.role||"................")+"........",14,3,20);
-        centered("สำนัก/ฝ่าย/ศูนย์........"+(data.person.dept||"................")+"........ กอง........"+(data.person.division||"................")+"........",14,9,20);
+        centered("แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน (Work From Home)",13,23,21);
+        centered("ชื่อ – นามสกุล........"+(data.person.name||"................")+"........ ตำแหน่ง........"+(data.person.role||"................")+"........",12,3,20);
+        centered("สำนัก/ฝ่าย/ศูนย์........"+(data.person.dept||"................")+"........ กอง........"+(data.person.division||"................")+"........",12,9,20);
         y=Math.max(174,baseline);
         if(y+70>PDF_BOTTOM){newPage(false);return}
         tableHeaders();
-      }else{drawText(ctx,"- "+pageNo+" -",PDF_W/2,53,13,false,"center");y=80;if(!signatureOnly)tableHeaders()}
+      }else{drawText(ctx,"- "+pageNo+" -",PDF_W/2,53,11,false,"center");y=80;if(!signatureOnly)tableHeaders()}
     }
     function tableHeaders(){
       const headers=["วันที่","งานที่ได้รับมอบหมาย","งานหรือผลผลิตที่คาดหวัง","ระยะเวลาแล้วเสร็จ","ความก้าวหน้า/ผลสำเร็จของงาน"];
-      const cells=headers.map((h,i)=>linesFor(ctx,h,widths[i]-10,14,true));
+      const cells=headers.map((h,i)=>linesFor(ctx,h,widths[i]-10,12,true));
       const height=Math.max(48,Math.max(...cells.map(x=>x.lines.length))*18+12);
       let x=PDF_X;cells.forEach((c,i)=>{
         ctx.strokeRect(x,y,widths[i],height);
-        c.lines.forEach((line,j)=>drawText(ctx,line,x+widths[i]/2,y+16+j*18,14,true,"center"));x+=widths[i];
+        c.lines.forEach((line,j)=>drawText(ctx,line,x+widths[i]/2,y+16+j*18,12,true,"center"));x+=widths[i];
       });y+=height;
     }
     newPage(true);
-    const rowFont=12,rowLine=17,pad=5;
+    const rowFont=10,rowLine=17,pad=5;
    for(const row of data.tasks){
      const cells=row.map((txt,i)=>linesFor(ctx,txt,widths[i]-2*pad,rowFont,false));
      let maxLines=Math.max(...cells.map(c=>c.lines.length)), offset=0;
@@ -1116,7 +1116,7 @@ commit;
        offset+=n;y+=height;if(offset<maxLines)newPage(false);
      }
    }
-   const sigW=PDF_TABLE_W/3,sigFont=12,sigLine=17;
+   const sigW=PDF_TABLE_W/3,sigFont=10,sigLine=17;
     const names=signs.map(s=>linesFor(ctx,"( "+(s[0]||"................................")+" )",sigW-18,sigFont).lines);
     const positions=signs.map(s=>linesFor(ctx,"ตำแหน่ง "+(s[1]||"........................"),sigW-18,sigFont).lines);
     const dates=signs.map(s=>linesFor(ctx,"วันที่ "+s[2],sigW-18,sigFont).lines);
