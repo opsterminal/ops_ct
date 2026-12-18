@@ -75,14 +75,14 @@
 #caat-wfh-app .previewstage{background:#dce6ee;border-radius:10px;border:1px solid #d5e0ea;padding:12px}
 #caat-wfh-app .paperwrap{container-type:inline-size;max-width:100%;margin:auto}
 #caat-wfh-app .paper{background:white;color:#000;padding:6.7% 3.2% 5.8% 6.7%;min-height:70.71cqw;border:1px solid #cbd5df;box-shadow:0 5px 14px #13304d22;font-family:"TH SarabunPSK","Sarabun","Noto Sans Thai",Arial,sans-serif;overflow-wrap:anywhere}
-#caat-wfh-app .formtitle{font-size:1.544cqw;text-align:center;font-weight:700;margin-bottom:3cqw}
-#caat-wfh-app .formid{text-align:center;font-size:1.425cqw;font-weight:700;margin-bottom:3cqw;line-height:1.65}
+#caat-wfh-app .formtitle{font-size:1.425cqw;text-align:center;font-weight:700;margin-bottom:1.95cqw}
+#caat-wfh-app .formid{text-align:center;font-size:1.306cqw;font-weight:700;margin-bottom:1.95cqw;line-height:1.65}
 #caat-wfh-app .formtable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.099cqw;line-height:1.4}
 #caat-wfh-app .formtable th,#caat-wfh-app .formtable td{border:0.7px solid #111;vertical-align:top;padding:.55cqw;white-space:pre-wrap;overflow-wrap:anywhere}
-#caat-wfh-app .formtable th{text-align:center;font-weight:700;font-size:1.267cqw;height:6.9cqw}
+#caat-wfh-app .formtable th{text-align:center;font-weight:700;font-size:1.148cqw;height:6.9cqw}
 #caat-wfh-app .formtable td.complete{background:#c6dfb6}
 #caat-wfh-app .formtable td.continuous{background:#d8e1f1}
-#caat-wfh-app .sigbox{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4.3cqw;border:.7px solid #111;font-size:1.116cqw;text-align:center;line-height:1.5;break-inside:avoid}
+#caat-wfh-app .sigbox{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.795cqw;border:.7px solid #111;font-size:1.116cqw;text-align:center;line-height:1.5;break-inside:avoid}
 #caat-wfh-app .sig{min-width:0;padding:0.8cqw 0.95cqw 1.2cqw;overflow-wrap:normal}
 #caat-wfh-app .sig:not(:last-child){border-right:.7px solid #111}
 #caat-wfh-app .sig > .sigrow{display:block;margin:0.3cqw 0}
@@ -391,7 +391,7 @@
         <div class="connection-actions"><button class="btnx blue" data-action="connect-sql" type="button">Connect Supabase</button><button class="btnx" data-action="disconnect-sql" type="button">Disconnect</button></div>
         <details class="sql-setup"><summary>Database setup instructions and SQL</summary>
          <ol><li>Create a dedicated Supabase project and open SQL Editor.</li><li>Run the updated SQL below (also safe to run after the previous setup). Enable Anonymous Sign-ins for staff. Review RLS and abuse protection before deployment.</li><li>Optional: create a dedicated email/password Super Admin in Authentication &gt; Users and add its UUID to <code>wfh_admins</code>. Until then, the default Manager is locked.</li><li>Enter the project URL and publishable key above, connect, then use the default Manager or sign in as Super Admin to change the Manager’s name and position. Staff save their own and head details from the profile tab.</li><li>For consistent origin-based storage and native file sharing, host this one HTML file on an approved HTTPS origin. To distribute a preconfigured file, edit the <code>defaultConnection</code> values in the source. Staff connect anonymously, without Microsoft accounts.</li></ol>
-         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.4 | Database schema v1.2 (unchanged) | 18 Dec 2026
+         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.5 | Database schema v1.2 (unchanged) | 18 Dec 2026
 -- Run in the dedicated WFH Supabase SQL Editor.
 -- *** No existing data is erased; tables and permissions are created or updated. Existing v1.1 report rows are copied, not moved. ***
 begin;
@@ -559,7 +559,7 @@ commit;
       <div id="studio-settings-notice" class="notice" aria-live="polite"></div>
     </div>
   </section>
-  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.4 · 18 Dec 2026</span></div>
+  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.5 · 18 Dec 2026</span></div>
 </div>
 <script>
 (()=>{
@@ -650,7 +650,7 @@ commit;
   root.querySelector('[data-action="delete"]').disabled=tasks.length<=1;protectThai($("#studio-tasks"));
  }
  function loadTask(){$$("[data-task]").forEach(x=>{x.value=tasks[selected][Number(x.dataset.task)]||"";grow(x)})}
- function paper(){removeMismatchedSignatures();
+ function paper(){syncSignatureVisibility();
   Object.keys(person).forEach(k=>$("#studio-pdf-"+k).textContent=person[k]||"........................");
   $("#studio-shortname").textContent=person.name||"ชื่อผู้ปฏิบัติงาน";$("#studio-shortdept").textContent=person.role+" · "+person.dept+" / "+person.division;
   const body=$("#studio-rows");body.replaceChildren();
@@ -659,7 +659,7 @@ commit;
   getSigners().forEach((s,i)=>{
     const box=create("div","sig");
     const slot=create("div","sigslot");
-    if(sigimages[i]){const img=create("img");img.src=sigimages[i];img.alt="Uploaded signature";slot.append(img)}
+    if(activeSignature(i)){const img=create("img");img.src=activeSignature(i);img.alt="Uploaded signature";slot.append(img)}
     const signatureLine=create("div","signature-line");
     signatureLine.append(create("span","sign-label whole-line","ลงชื่อ"),create("span","dots"));
     const nameRow=create("div","sigrow");
@@ -758,7 +758,7 @@ commit;
  async function saveWorkingDraft(){clearTimeout(localSaveTimer);return storeDraft({quiet:true})}
  async function openPrevious(entry){
    if(busy)return;
-   if(workingDirty&&!confirm("Open this saved report? Unsaved changes to the current working draft will be replaced. Save first to retain them."))return;
+   if(workingDirty&&!confirm("Are you sure you want to open this saved report? Unsaved changes to the current working draft will be replaced. Save first to retain them."))return;
    clearTimeout(localSaveTimer);if(!setWorkingReport(entry))return;await saveWorkingDraft();setDraftStatus("Saved report opened");toggleHistory(false);showTab("tasks");
  }
  async function exportPrevious(entry){
@@ -830,22 +830,29 @@ commit;
    const scope=i===1?person.division.trim().toUpperCase():i===2?person.dept.trim().toUpperCase():person.dept.trim().toUpperCase();
    return [i,name,scope].join("|");
  }
- function removeMismatchedSignatures(){
+ function activeSignature(i){return signatureOwner(i)&&sigowners[i]===signatureOwner(i)?sigimages[i]:null}
+ function activeSignatureImages(){return sigimages.map((_,i)=>activeSignature(i))}
+ const displayedSignatures=[null,null,null];
+ function syncSignatureVisibility(){
    let changed=false;
-   for(let i=0;i<3;i++)if(sigimages[i]&&sigowners[i]!==signatureOwner(i)){sigimages[i]=null;sigowners[i]=null;uploadTile(i,null);changed=true}
-   if(changed){refreshSignatureState();persistSignatureCache()}
+   for(let i=0;i<3;i++){
+     const visible=activeSignature(i);
+     if(displayedSignatures[i]!==visible){uploadTile(i,visible);changed=true}
+     const remove=$('[data-remove="'+i+'"]');if(remove)remove.classList.toggle("show",!!sigimages[i]);
+   }
+   if(changed)refreshSignatureState();
    return changed;
  }
- async function persistSignatureCache(){
+ async function persistSignatureCache({clear=false}={}){
    try{
      if(remember){await localPut("signature-cache",{remember:true,images:[...sigimages],owners:[...sigowners]})}
-     else await localDelete("signature-cache");
+     else if(clear)await localDelete("signature-cache");
    }catch(e){notice("Signature cache is unavailable on this browser. Images will remain available only during this session.")}
  }
  function refreshSignatureState(){
    $("#remember-signatures").checked=remember;
-   const c=$("#signature-count");c.textContent=sigimages.filter(Boolean).length+" / 3";
-   $("#signature-note").textContent=remember?"Automatically saved in this browser. Never uploaded to Supabase.":"Images stay in this session unless Remember signatures is enabled.";
+   const c=$("#signature-count");c.textContent=activeSignatureImages().filter(Boolean).length+" / 3";
+   $("#signature-note").textContent=sigimages.some((src,i)=>src&&!activeSignature(i))?"Signature kept but hidden because the signatory changed. Remove or replace it only after confirmation.":remember?"Automatically saved in this browser. Never uploaded to Supabase.":"Images stay in this session unless Remember signatures is enabled.";
  }
  async function initializeStorage(){
    setModeBusy(true);
@@ -859,7 +866,7 @@ commit;
      }
      const prefs=await localGet("signature-cache");
      if(prefs&&prefs.remember&&Array.isArray(prefs.images)){
-       remember=true;for(let i=0;i<3;i++){if(typeof prefs.images[i]==="string"&&/^data:image\/(png|jpeg);base64,/.test(prefs.images[i])){if(prefs.owners?.[i]===signatureOwner(i)&&signatureOwner(i)){sigimages[i]=prefs.images[i];sigowners[i]=prefs.owners[i];uploadTile(i,sigimages[i])}}}
+       remember=true;for(let i=0;i<3;i++){if(typeof prefs.images[i]==="string"&&/^data:image\/(png|jpeg);base64,/.test(prefs.images[i])){if(typeof prefs.owners?.[i]==="string"&&prefs.owners[i]){sigimages[i]=prefs.images[i];sigowners[i]=prefs.owners[i];uploadTile(i,activeSignature(i))}}}
      }
      const conf=await localGet("connection");if(conf&&conf.url&&conf.key)connection=conf;else connection={...defaultConnection};
    }catch(e){notice("Local storage could not be opened. Download the PDF before leaving the page.")}
@@ -952,7 +959,7 @@ commit;
        slot=[1,2,3,4,5,6,7].find(i=>!history.some(e=>e.slot===i));
        if(!slot){
          previous=[...history].sort(oldestFirst)[0];slot=previous.slot;replacing=true;
-         if(!confirm("7 of 7 report slots are full. Replace the oldest saved report dated "+dateLabel(dateFromEntry(previous))+"? Its previous content will be overwritten. Cancel to export it as a PDF first.")){
+         if(!confirm("7 of 7 report slots are full. Are you sure you want to replace the oldest saved report dated "+dateLabel(dateFromEntry(previous))+"? Its previous content will be overwritten. Cancel to export it as a PDF first.")){
            toggleHistory(true);notice("No report replaced. Export the oldest report from Previous Reports, then save again.");return;
          }
        }
@@ -990,7 +997,7 @@ commit;
  }
  async function signOutAdmin(){if(adminClient)await adminClient.auth.signOut().catch(()=>{});adminClient=null;adminAllowed=false;$("#admin-status").textContent="Signed out.";setAdminControls()}
  async function disconnectSQL(){
-   if(!confirm("Disconnect Supabase on this browser? Your local report and signatures will remain. The SQL data will not be deleted."))return;
+   if(!confirm("Are you sure you want to disconnect Supabase on this browser? Your local report and signatures will remain. The SQL data will not be deleted."))return;
    await signOutAdmin();staffClient=null;connection={url:"",key:""};await localDelete("connection").catch(()=>{});$("#supabase-url").value="";$("#supabase-key").value="";historyScope="local";history=await readLocalHistory("local").catch(()=>[]);activeRecordId=null;activeRevision=null;draftScope="local";workingDirty=nonempty(reportSnapshot());settings=plainClone(DEFAULT_MANAGER);syncReportDate();renderSigners();paper();await saveWorkingDraft();sqlStatus("Local mode · no SQL connection");setAdminControls();updateHistoryUI();
  }
  async function persistSettings(){
@@ -1048,8 +1055,8 @@ commit;
  }
  const nextImage=src=>new Promise((res)=>{if(!src)return res(null);const img=new Image();img.onload=()=>res(img);img.onerror=()=>res(null);img.src=src});
  async function renderPages(scale=1.6,override=null){
-   await Promise.all([document.fonts.load('400 10px "WFH Latin"'),document.fonts.load('700 13px "WFH Latin"'),document.fonts.load('400 10px "WFH Thai"','ผู้ดำเนินการเดินอากาศ'),document.fonts.load('700 13px "WFH Thai"','แบบรายงาน')]);await document.fonts.ready;
-   const data=override?.data||reportSnapshot(), signs=override?.signs||getSigners().map(x=>[...x]), imageInputs=await Promise.all((override?.images||sigimages).map(nextImage));
+   await Promise.all([document.fonts.load('400 10px "WFH Latin"'),document.fonts.load('700 12px "WFH Latin"'),document.fonts.load('400 10px "WFH Thai"','ผู้ดำเนินการเดินอากาศ'),document.fonts.load('700 12px "WFH Thai"','แบบรายงาน')]);await document.fonts.ready;
+   const data=override?.data||reportSnapshot(), signs=override?.signs||getSigners().map(x=>[...x]), imageInputs=await Promise.all((override?.images||activeSignatureImages()).map(nextImage));
    const pages=[];let canvas,ctx,y,pageNo=0;
     const widths=PDF_WIDTHS.slice();
     const sizeProbe=document.createElement("canvas").getContext("2d");
@@ -1078,21 +1085,21 @@ commit;
           }
           baseline+=gap;
         };
-        centered("แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน (Work From Home)",13,23,21);
-        centered("ชื่อ – นามสกุล........"+(data.person.name||"................")+"........ ตำแหน่ง........"+(data.person.role||"................")+"........",12,3,20);
-        centered("สำนัก/ฝ่าย/ศูนย์........"+(data.person.dept||"................")+"........ กอง........"+(data.person.division||"................")+"........",12,9,20);
-        y=Math.max(174,baseline);
+        centered("แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน (Work From Home)",12,8,21);
+        centered("ชื่อ – นามสกุล........"+(data.person.name||"................")+"........ ตำแหน่ง........"+(data.person.role||"................")+"........",11,3,20);
+        centered("สำนัก/ฝ่าย/ศูนย์........"+(data.person.dept||"................")+"........ กอง........"+(data.person.division||"................")+"........",11,3,20);
+        y=Math.max(147,baseline);
         if(y+70>PDF_BOTTOM){newPage(false);return}
         tableHeaders();
       }else{drawText(ctx,"- "+pageNo+" -",PDF_W/2,53,11,false,"center");y=80;if(!signatureOnly)tableHeaders()}
     }
     function tableHeaders(){
       const headers=["วันที่","งานที่ได้รับมอบหมาย","งานหรือผลผลิตที่คาดหวัง","ระยะเวลาแล้วเสร็จ","ความก้าวหน้า/ผลสำเร็จของงาน"];
-      const cells=headers.map((h,i)=>linesFor(ctx,h,widths[i]-10,12,true));
+      const cells=headers.map((h,i)=>linesFor(ctx,h,widths[i]-10,11,true));
       const height=Math.max(48,Math.max(...cells.map(x=>x.lines.length))*18+12);
       let x=PDF_X;cells.forEach((c,i)=>{
         ctx.strokeRect(x,y,widths[i],height);
-        c.lines.forEach((line,j)=>drawText(ctx,line,x+widths[i]/2,y+16+j*18,12,true,"center"));x+=widths[i];
+        c.lines.forEach((line,j)=>drawText(ctx,line,x+widths[i]/2,y+16+j*18,11,true,"center"));x+=widths[i];
       });y+=height;
     }
     newPage(true);
@@ -1123,7 +1130,7 @@ commit;
     const nameN=Math.max(...names.map(a=>a.length)),posN=Math.max(...positions.map(a=>a.length)),dateN=Math.max(...dates.map(a=>a.length));
     const details=signs.map((s,i)=>[...names[i],...Array(nameN-names[i].length).fill(""),...positions[i],...Array(posN-positions[i].length).fill(""),...dates[i],...Array(dateN-dates[i].length).fill("")]);
     const total=nameN+posN+dateN,height=70+total*sigLine+12;
-    if(y+34+Math.min(height,PDF_BOTTOM-90)>PDF_BOTTOM){newPage(false,true);y+=9}else y+=34;
+    if(y+22+Math.min(height,PDF_BOTTOM-90)>PDF_BOTTOM){newPage(false,true);y+=6}else y+=22;
     let offset=0,firstPart=true;
     while(offset<total){
       const top=firstPart?70:12;
@@ -1210,12 +1217,12 @@ commit;
  function toggleExpand(flag){expanded=flag;$(".shell").classList.toggle("expanded",expanded);$$(".expandword").forEach((el,i)=>el.textContent=expanded?"Back to editor":i===0?"Preview PDF":"Expand");requestAnimationFrame(growVisible)}
  function newReport(){
    if(busy)return;
-   if(workingDirty&&!confirm("Start a new WFH report? Unsaved changes to the current working draft will be replaced. Previously saved reports remain in history."))return;
+   if(workingDirty&&!confirm("Are you sure you want to start a new WFH report? Unsaved changes to the current working draft will be replaced. Previously saved reports remain in history."))return;
    clearTimeout(localSaveTimer);tasks=[["","","","",""]];selected=0;reportDate=bangkokDate();generatedAt="";savedAt="";activeRecordId=null;activeRevision=null;draftScope=historyScope;workingDirty=false;
    syncReportDate();renderList();loadTask();renderSigners();paper();showTab("tasks");toggleHistory(false);setDraftStatus("New report",false);storeDraft({quiet:true});
  }
 
- function uploadTile(i,src){
+ function uploadTile(i,src){displayedSignatures[i]=src;
   const input=$('[data-upload="'+i+'"]'),label=input.parentElement,remove=$('[data-remove="'+i+'"]');
   [...label.children].forEach(c=>{if(c!==input)c.remove()});
   if(src){const img=create("img");img.src=src;img.alt="Selected signature";label.prepend(img);label.classList.add("hasfile");remove.classList.add("show")}
@@ -1224,15 +1231,15 @@ commit;
  $$("[data-upload]").forEach(input=>input.addEventListener("change",()=>{
   const i=Number(input.dataset.upload),file=input.files&&input.files[0];if(!file)return;const owner=signatureOwner(i);if(!owner){notice("Complete the relevant signatory name and division before uploading a signature.");input.value="";return}
   if(!/image\/(png|jpeg)/.test(file.type)||file.size>8*1024*1024){notice("Please select a PNG or JPG image under 8 MB.");input.value="";return}
-  const reader=new FileReader();reader.onload=()=>{if(typeof reader.result==="string"){if(signatureOwner(i)!==owner){notice("Signatory changed. Please upload the correct signature again.");return}sigimages[i]=reader.result;sigowners[i]=owner;uploadTile(i,sigimages[i]);paper();refreshSignatureState();persistSignatureCache();notice(remember?"Signature saved in this browser. Nothing was uploaded.":"Signature inserted for this session.");}};reader.onerror=()=>notice("Unable to read this image.");reader.readAsDataURL(file);
+  const reader=new FileReader();reader.onload=()=>{if(typeof reader.result==="string"){if(signatureOwner(i)!==owner){notice("Signatory changed. Please upload the correct signature again.");return}if(sigimages[i]&&sigimages[i]!==reader.result&&!confirm("Are you sure you want to replace the existing signature image? The previous image will no longer be saved.")){input.value="";return}sigimages[i]=reader.result;sigowners[i]=owner;uploadTile(i,sigimages[i]);paper();refreshSignatureState();persistSignatureCache();notice(remember?"Signature saved in this browser. Nothing was uploaded.":"Signature inserted for this session.");}};reader.onerror=()=>notice("Unable to read this image.");reader.readAsDataURL(file);
  }));
- $$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.remove);sigimages[i]=null;sigowners[i]=null;uploadTile(i,null);paper();refreshSignatureState();persistSignatureCache();notice("Signature removed from this device.")}));
+ $$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.remove);if(!confirm("Are you sure you want to remove this signature from this device?"))return;sigimages[i]=null;sigowners[i]=null;uploadTile(i,null);paper();refreshSignatureState();persistSignatureCache();notice("Signature removed from this device.")}));
  $$("[data-profile]").forEach(x=>x.addEventListener("input",()=>{person[x.dataset.profile]=x.value;grow(x);dirty();profileStatus("Profile changed · Save profile");paper();renderSigners()}));
  $$("[data-head]").forEach(x=>x.addEventListener("input",()=>{head[x.dataset.head]=x.value;grow(x);dirty();profileStatus("Profile changed · Save profile");paper();renderSigners()}));
  $$("[data-task]").forEach(x=>x.addEventListener("input",()=>{tasks[selected][Number(x.dataset.task)]=x.value;grow(x);dirty();renderList();paper()}));
  $$("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
- $("#remember-signatures").addEventListener("change",async e=>{remember=e.target.checked;refreshSignatureState();await persistSignatureCache();notice(remember?"Signature cache enabled on this browser.":"Signature cache disabled and saved images removed; current session images remain.")});
+ $("#remember-signatures").addEventListener("change",async e=>{if(!e.target.checked&&remember&&!confirm("Are you sure you want to stop remembering signatures? Saved signature images will be removed from this browser cache; current session images will remain.")){e.target.checked=true;return}remember=e.target.checked;refreshSignatureState();await persistSignatureCache({clear:!remember});notice(remember?"Signature cache enabled on this browser.":"Signature cache disabled and saved images removed; current session images remain.")});
  $$("[data-action]").forEach(b=>b.addEventListener("click",async()=>{
   const a=b.dataset.action;
   if(a==="settings"){openSettings();if(adminOpen)setAdminControls()}
@@ -1240,7 +1247,7 @@ commit;
   else if(a==="save-profile"){await saveProfile()}
   else if(a==="expand"){if(!expanded)updateGenerationDate();toggleExpand(!expanded)}
   else if(a==="add"){tasks.push(["","","","",""]);selected=tasks.length-1;dirty();renderList();loadTask();paper();$("#studio-date").focus()}
-  else if(a==="delete"&&tasks.length>1){tasks.splice(selected,1);selected=Math.max(0,selected-1);dirty();renderList();loadTask();paper()}
+  else if(a==="delete"&&tasks.length>1){if(!confirm("Are you sure you want to delete work item "+(selected+1)+"? Its content will be removed from this report."))return;tasks.splice(selected,1);selected=Math.max(0,selected-1);dirty();renderList();loadTask();paper()}
   else if(a==="save"){await saveReport()}
   else if(a==="new-report"){newReport()}
    else if(a==="history"){toggleHistory()}
@@ -1250,7 +1257,7 @@ commit;
   else if(a==="print"){await printPDF()}
   else if(a==="share-native"){nativeShare()}
   else if(a==="share-download"){if(shareFile&&editVersion===shareFile.version)downloadBlob(shareFile.blob,shareFile.filename);else await downloadPDF()}
-  else if(a==="clear-signatures"){if(confirm("Remove all three signature images from this browser?")){for(let i=0;i<3;i++){sigimages[i]=null;sigowners[i]=null;uploadTile(i,null)}await persistSignatureCache();refreshSignatureState();paper();notice("All signature images removed.")}}
+  else if(a==="clear-signatures"){if(confirm("Are you sure you want to remove all saved signature images from this browser?")){for(let i=0;i<3;i++){sigimages[i]=null;sigowners[i]=null;uploadTile(i,null)}await persistSignatureCache({clear:!remember});refreshSignatureState();paper();notice("All signature images removed.")}}
   else if(a==="connect-sql"){if(!busy){setModeBusy(true);try{await connectSQL({url:$("#supabase-url").value.trim(),key:$("#supabase-key").value.trim()})}finally{setModeBusy(false);updateHistoryUI()}}}
   else if(a==="disconnect-sql"){if(!busy){setModeBusy(true);try{await disconnectSQL()}finally{setModeBusy(false);updateHistoryUI()}}}
   else if(a==="admin-login"){await adminLogin()}
