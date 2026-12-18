@@ -27,6 +27,7 @@
 #caat-wfh-app .eyeline svg{height:13px;width:13px}
 #caat-wfh-app h1{font-size:24px;letter-spacing:-.6px;line-height:1.2;margin:0;color:#102d48;font-weight:740}
 #caat-wfh-app .headsub{color:#65798b;font-size:12px;margin:5px 0 0}
+#caat-wfh-app .app-version{display:block;color:#6b7280;font-size:11px;font-weight:400;line-height:1.4;margin-top:4px}
 #caat-wfh-app .draft{display:flex;align-items:center;gap:5px;font-size:12px;color:#68798a;background:#f1f5f9;padding:7px 10px;border-radius:30px}
 #caat-wfh-app .draft:before{content:"";width:8px;height:8px;background:#ac8c47;border-radius:50%}
 #caat-wfh-app .draft.saved:before{background:#27966e}
@@ -289,7 +290,7 @@
     <div class="topactions"><button type="button" class="btnx ghost settings-toggle" data-action="settings"><i data-lucide="settings-2"></i><span id="studio-settings-label">Super Admin</span></button><button type="button" class="btnx ghost" data-action="save"><i data-lucide="save"></i> Save draft</button><button type="button" class="btnx blue" data-action="expand"><i data-lucide="file-text"></i><span class="expandword">Preview PDF</span></button></div>
   </header>
   <div class="headingbar">
-    <div><div class="eyeline"><i data-lucide="briefcase-business"></i> WFH Reporting</div><h1>Work From Home</h1><p class="headsub">แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน</p></div>
+    <div><div class="eyeline"><i data-lucide="briefcase-business"></i> WFH Reporting</div><h1>Work From Home</h1><p class="headsub">แบบรายงานผลการปฏิบัติงานนอกสถานที่ตั้งสำนักงาน</p><small class="app-version">v1.6</small></div>
     <div class="report-state"><span class="connection-chip" id="connection-chip">Local mode</span><div id="studio-draft" class="draft">New report</div><label class="report-date-control" for="report-date">วันที่รายงาน <input id="report-date" type="date" required></label><button type="button" class="btnx" data-action="history" aria-expanded="false" aria-controls="history-panel">Previous Reports (<span id="history-count">0</span>/7)</button><button type="button" class="btnx blue" data-action="new-report">New report</button></div>
   </div>
   <section class="history-panel" id="history-panel" hidden>
@@ -391,7 +392,7 @@
         <div class="connection-actions"><button class="btnx blue" data-action="connect-sql" type="button">Connect Supabase</button><button class="btnx" data-action="disconnect-sql" type="button">Disconnect</button></div>
         <details class="sql-setup"><summary>Database setup instructions and SQL</summary>
          <ol><li>Create a dedicated Supabase project and open SQL Editor.</li><li>Run the updated SQL below (also safe to run after the previous setup). Enable Anonymous Sign-ins for staff. Review RLS and abuse protection before deployment.</li><li>Optional: create a dedicated email/password Super Admin in Authentication &gt; Users and add its UUID to <code>wfh_admins</code>. Until then, the default Manager is locked.</li><li>Enter the project URL and publishable key above, connect, then use the default Manager or sign in as Super Admin to change the Manager’s name and position. Staff save their own and head details from the profile tab.</li><li>For consistent origin-based storage and native file sharing, host this one HTML file on an approved HTTPS origin. To distribute a preconfigured file, edit the <code>defaultConnection</code> values in the source. Staff connect anonymously, without Microsoft accounts.</li></ol>
-         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.5 | Database schema v1.2 (unchanged) | 18 Dec 2026
+         <textarea readonly id="schema-text" class="schema-text" rows="12" aria-label="SQL setup script">-- CAAT WFH Report v1.6 | Database schema v1.2 (unchanged) | 18 Dec 2026
 -- Run in the dedicated WFH Supabase SQL Editor.
 -- *** No existing data is erased; tables and permissions are created or updated. Existing v1.1 report rows are copied, not moved. ***
 begin;
@@ -559,7 +560,7 @@ commit;
       <div id="studio-settings-notice" class="notice" aria-live="polite"></div>
     </div>
   </section>
-  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.5 · 18 Dec 2026</span></div>
+  <div class="footer"><span><i data-lucide="shield-check"></i> Signature images are local to the device; they are never sent to SQL.</span><span>CAAT WFH Report · v1.6 · 18 Dec 2026</span></div>
 </div>
 <script>
 (()=>{
@@ -568,7 +569,7 @@ commit;
  const person={name:"",role:"",dept:"OPS",division:""};
  let tasks=[["","","","",""]];
  let head={name:"",role:""};
- const DEFAULT_MANAGER={manager:{name:"วีระ ชีวะอิสระกุล",role:"ผู้จัดการฝ่ายมาตรฐานปฏิบัติการบิน"}};
+ const DEFAULT_MANAGER={manager:{name:"นายวีระ ชีวะอิสระกุล",role:"ผู้จัดการฝ่ายมาตรฐานปฏิบัติการบิน"}};
  let settings={manager:{...DEFAULT_MANAGER.manager}};
  let draftSettings=null,adminOpen=false;
  const bangkokDate=(when=new Date())=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(when);return ["year","month","day"].map(k=>p.find(x=>x.type===k).value).join("-")};
