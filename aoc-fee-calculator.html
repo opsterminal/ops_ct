@@ -1760,7 +1760,7 @@ body.lk>*:not(#lkr){visibility:hidden}
 /* v3.96: OPS Terminal sign-in gate. Same method as the OPS Onsite Calendar: reads the OPS Terminal session (ackSess), never asks for a PIN here, and now also asks the server (tool_session_check) whether the sign-in is still valid. */
 (function(){
 'use strict';
-var SK='ackSess',HARD=3*36e5,IDLE=30*6e4,OPS='https://opsterminal.github.io/ops_ct/ops_terminal.html',SB='https://xnauczzrkjupjfpolvzr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuYXVjenpya2p1cGpmcG9sdnpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwOTk3OTIsImV4cCI6MjA5NjY3NTc5Mn0.qxyTGXF7DlqhxyR6xyi2inYPEVCgQBVkRM8Ca5zpd3s';
+var SK='ackSess',HARD=3*36e5,IDLE=30*6e4,OPS='ops_terminal.html',SB='https://xnauczzrkjupjfpolvzr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuYXVjenpya2p1cGpmcG9sdnpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwOTk3OTIsImV4cCI6MjA5NjY3NTc5Mn0.qxyTGXF7DlqhxyR6xyi2inYPEVCgQBVkRM8Ca5zpd3s';
 var SES=null,OK=false,LK='',lastW=0,started=false,lastId='',lastBad='',pend=null,busy=false,lastSeen=Date.now();
 var T={
 en:{lT:'You are signed out of OPS Terminal',lP:'The AOC Fee Calculator uses your OPS Terminal sign-in. Sign in there and the calculator opens by itself.',lB:'Sign in at OPS Terminal',
@@ -1824,7 +1824,7 @@ window.AOC_GATE={run:function(fn){pend=fn;go()}};
 
 <header class="hero">
   <div class="grid"></div><div class="aur a1"></div><div class="aur a2"></div>
-  <div class="hero-in hero-back"><a class="backlink" href="https://opsterminal.github.io/ops_ct/ops_terminal.html">
+  <div class="hero-in hero-back"><a class="backlink" href="ops_terminal.html">
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to OPS Terminal</a></div>
   <div class="hero-in">
     <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg></div>
@@ -2633,8 +2633,9 @@ function esc(s){ if(s==null) return ''; return String(s).replace(/&/g,'&amp;').r
 let uid=0; const nid=()=> 't'+(++uid);
 /* ---------- Version (major.minor): change APP_VERSION and APP_DATE, and add an entry to APP_LOG, for every release.
    Minor (1.0 > 1.1) = small change or fix. Major (1.1 > 2.0) = new feature or a rate change. ---------- */
-const APP_VERSION='3.96', APP_DATE='2026-12-17';
+const APP_VERSION='3.97', APP_DATE='2026-12-19';
 const APP_LOG=[
+  {v:'3.97',d:'2026-12-19',en:['Links: the button back to OPS Terminal now stays on the same website as this page, so the calculator works from either web address. All fee results are unchanged.'],th:['ลิงก์: ปุ่มกลับไป OPS Terminal ใช้เว็บไซต์เดียวกับหน้านี้ ทำให้เครื่องคำนวณใช้งานได้จากที่อยู่เว็บทั้งสองแห่ง ผลการคำนวณค่าธรรมเนียมไม่เปลี่ยนแปลง']},
   {v:'3.96',d:'2026-12-17',en:['Sign-in: the calculator now also asks the OPS Terminal server whether your sign-in is still valid, the same way as the OPS Onsite Calendar. A sign-in that the server rejects locks the page. If the server cannot be reached when the page opens, the lock screen has a Try again button. The check repeats every 5 minutes and when you return to the page after a minute away. All fee results are unchanged.'],th:['การเข้าสู่ระบบ: เครื่องคำนวณนี้ตรวจสอบกับเซิร์ฟเวอร์ OPS Terminal ด้วยว่าการเข้าสู่ระบบยังใช้ได้หรือไม่ เช่นเดียวกับ OPS Onsite Calendar หากเซิร์ฟเวอร์ไม่รับรอง หน้านี้จะถูกล็อก หากติดต่อเซิร์ฟเวอร์ไม่ได้ตอนเปิดหน้า หน้าจอล็อกมีปุ่มลองอีกครั้ง ระบบตรวจซ้ำทุก 5 นาที และเมื่อกลับมาที่หน้านี้หลังจากไม่ได้ใช้งานเกิน 1 นาที ผลการคำนวณค่าธรรมเนียมไม่เปลี่ยนแปลง']},
   {v:'3.95',d:'2026-12-17',en:['Sign-in: the calculator now needs your OPS Terminal sign-in, the same way as the OPS Onsite Calendar. If you are signed out, a lock screen with a button to OPS Terminal is shown and nothing else loads. The session ends after 3 hours, or after 30 minutes without use. All fee results are unchanged.'],th:['การเข้าสู่ระบบ: เครื่องคำนวณนี้ต้องใช้การเข้าสู่ระบบ OPS Terminal เช่นเดียวกับ OPS Onsite Calendar หากยังไม่ได้เข้าสู่ระบบ จะแสดงหน้าจอล็อกพร้อมปุ่มไปยัง OPS Terminal และไม่โหลดเนื้อหาอื่น เซสชันสิ้นสุดหลัง 3 ชั่วโมง หรือเมื่อไม่มีการใช้งาน 30 นาที ผลการคำนวณค่าธรรมเนียมไม่เปลี่ยนแปลง']},
   {v:'3.94',d:'2026-12-17',en:['Reports: the “ESTIMATE – NOT AN INVOICE” watermark is now centred on the page in the PDF, the print preview and the printed page, and appears on every page of the PDF.'],th:['รายงาน: ลายน้ำ “ประมาณการ – มิใช่ใบแจ้งหนี้” อยู่กึ่งกลางหน้ากระดาษใน PDF ตัวอย่างก่อนพิมพ์ และหน้าที่พิมพ์ และแสดงทุกหน้าของ PDF']},

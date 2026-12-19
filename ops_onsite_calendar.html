@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- OPS Onsite Calendar v2.9 -->
+<!-- OPS Onsite Calendar v2.10 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -477,7 +477,7 @@ body.selb{padding-bottom:150px}
 @media(max-width:620px){#ab span{display:none}#acc{position:static}#am{left:16px;right:16px;width:auto;max-width:none;top:62px}.hd .tt{order:3;flex-basis:100%}.hd .tl{margin-left:auto}}
 </style>
 <header class="hd"><div class="in">
-<a class="b nav" id="back" href="https://opsterminal.github.io/ops_ct/ops_terminal.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>OPS Terminal</span></a>
+<a class="b nav" id="back" href="ops_terminal.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>OPS Terminal</span></a>
 <div class="tt"><b>OPS Onsite Calendar</b><span class="vr"><span data-t="ver"></span><span id="stat" role="status" aria-live="polite"><span id="conn"></span></span><span id="lu"></span></span></div>
 <div class="tl"><div id="acc"><button class="sq" id="ab" aria-label="Account" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="abn"></span><span id="abq" class="num" aria-hidden="true"></span></button><div id="am" hidden></div></div>
 <button class="sq" id="th" aria-label="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.8M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg></button>
@@ -717,7 +717,7 @@ body.trdrag{-webkit-user-select:none;user-select:none;cursor:grabbing}
 <script>
 {
 const $=i=>document.getElementById(i),R=document.documentElement;
-const T={en:{ver:'CT / OPS · v2.9',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
+const T={en:{ver:'CT / OPS · v2.10',add:'Add my days',illus:'Illustrative model. One person in a window is one person on site, up to 16 per division. Select a person, or drag to turn.',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',gO:'You are on site today!',gW:'You are WFH today!',gI:'You are on inspection today!',gN:'Today is not set yet.',gH:'Today is a holiday.',
 sO:'On site',sW:'WFH',sI:'Inspection',setl:'Set my days',neu:'New entry',det:'Details',detp:'Operator, location or type of inspection',fr:'From',to:'To',skip:'Weekends, holidays and past days are skipped.',save:'Save',clr:'Clear entry',open:'Open this day',myst:'My status',
 vD:'Day',vW:'Work week',vM:'Month',vR:'Roster',dN:'Names',dC:'Counts',dP:'Codes',fp:'Full page',fx:'Exit full page',fa:'Filter applied',fc:'Clear filter',show:'Show',divs:'Divisions',none:'Nobody',ca2:'Clear all',
@@ -738,7 +738,7 @@ aT:'Signed in through OPS Terminal as',so:'Sign out',lT:'You are signed out of O
 f0:'Purpose',f1:'Shows who plans to work at BTS Visionary Park, so divisions can plan meetings and cover.',f2:'Source',f3:'Days entered by each person in this app and stored in the OPS Terminal database. Names come from the OPS Terminal staff list. Holidays follow CAAT and public announcements.',f4:'Limitations',f5:'A day with no entry may be inspection or WFH. Weekends and public holidays are not counted.',
 rT:'Onsite Attendance Report',rM:'Onsite Attendance Metrics',rC:'Onsite Calendar',pr:'Printed',pg:'Page',sam:'CT / OPS',fi:'Findings',key:'Key figures',bas:'Basis of the figures',ppl:'People on site per working day, by month',
 g1:'On average {a} of {t} personnel were on site each working day ({p}%).',g2:'{d} is the fullest weekday with {a} people on average; {e} is the quietest with {b}.',g3:'{v} had the highest share of working days on site ({p}%).',g4:'Every division had someone on site on every working day.',g5:'Days with nobody on site: {l}.',g6:'{n} people have no on-site day recorded in this period.'},
-th:{ver:'CT / OPS · v2.9',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
+th:{ver:'CT / OPS · v2.10',add:'เพิ่มวันของฉัน',illus:'แบบจำลองประกอบ คนในหน้าต่าง 1 คน คือผู้ที่เข้าสำนักงาน 1 คน แสดงได้สูงสุด 16 คนต่อกอง แตะที่คน หรือลากเพื่อหมุน',
 gm:'อรุณสวัสดิ์',ga:'สวัสดีตอนบ่าย',ge:'สวัสดีตอนเย็น',gO:'วันนี้ท่านเข้าสำนักงาน',gW:'วันนี้ท่าน WFH',gI:'วันนี้ท่านออกตรวจ',gN:'ยังไม่ได้ระบุสถานะวันนี้',gH:'วันนี้เป็นวันหยุด',
 sO:'เข้าสำนักงาน',sW:'WFH',sI:'ออกตรวจ',setl:'บันทึกวันของฉัน',neu:'เพิ่มรายการ',det:'รายละเอียด',detp:'ผู้ดำเนินการเดินอากาศ สถานที่ หรือประเภทการตรวจ',fr:'ตั้งแต่',to:'ถึง',skip:'ข้ามวันหยุดและวันที่ผ่านไปแล้ว',save:'บันทึก',clr:'ล้างรายการ',open:'เปิดวันนี้',myst:'สถานะของฉัน',
 vD:'วัน',vW:'สัปดาห์ทำงาน',vM:'เดือน',vR:'ตารางรายชื่อ',dN:'รายชื่อ',dC:'จำนวน',dP:'รหัส',fp:'เต็มหน้า',fx:'ออกจากเต็มหน้า',fa:'กรองอยู่',fc:'ล้างตัวกรอง',show:'แสดง',divs:'กอง',none:'ไม่มี',ca2:'ล้างทั้งหมด',
@@ -775,7 +775,7 @@ xDv:'กอง',xCd:'รหัส',xNm:'ชื่อ',xWd:'วันทำกา
 const TY=[{k:'O',en:'On site',th:'เข้าสำนักงาน',c:'#8f1d33',on:true,core:1},{k:'W',en:'WFH',th:'WFH',c:'#2f6fb3',on:true,core:1},{k:'I',en:'Inspection',th:'ออกตรวจ',c:'#3f7a55',on:true,core:1},
 {k:'LV',en:'Leave-vacation',th:'ลาพักผ่อน',c:'#7d8fa6',on:true},{k:'LP',en:'Leave-Personal',th:'ลากิจส่วนตัว',c:'#959ba5',on:true},{k:'LS',en:'Leave-Sick',th:'ลาป่วย',c:'#6d7a8c',on:true}];
 const isX=x=>!!x&&!['O','W','I'].includes(x);
-Object.assign(T.en,{ver:'CT / OPS · v2.9',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
+Object.assign(T.en,{ver:'CT / OPS · v2.10',sXs:'Leave and other',t10:'Leave and other days',pnd:'Pending',gL:'You are on leave today.',tdy:'Today',
 dr:'{n} on site, {w} WFH, {i} on inspection, {l} leave or other, {x} not specified',
 hN:'Click a day to set your status. Drag across days to set several. Hover to see names.',hT:'Tap a day to see who is in. Press and hold a day to set your status.',
 lkd:'On: staff changes to days before today need approval by their head. Heads, Managers and Super Admins can change them directly. Off: everyone can.',pdn:'You cannot change this day.',
@@ -789,7 +789,7 @@ tyN:'Select a row to edit it. On site, WFH and Inspection are built in. A type t
 mapL:'See Google Map',mapT:'BTS Visionary Park',mapS:'Map from Google, found by name search. Check the location before you travel.',mapE:'If the map does not appear, your network may block Google Maps. Use the button below.',mapO:'Open in Google Maps',
 wkT:'People on site, by day',wkN:'Select a day to show it above. Each bar is split by division.',
 swH:'Slide left or right, then lift your finger to save.',swH2:'Tap a choice to save it.',swC:'Cancel',swD:'Day details'});
-Object.assign(T.th,{ver:'CT / OPS · v2.9',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
+Object.assign(T.th,{ver:'CT / OPS · v2.10',sXs:'ลาและอื่น ๆ',t10:'วันลาและอื่น ๆ',pnd:'รออนุมัติ',gL:'วันนี้ท่านลา',tdy:'วันนี้',
 dr:'เข้าสำนักงาน {n} คน WFH {w} คน ออกตรวจ {i} คน ลาและอื่น ๆ {l} คน ไม่ได้ระบุ {x} คน',
 hN:'คลิกวันเพื่อระบุสถานะ ลากผ่านหลายวันเพื่อระบุพร้อมกัน ชี้ที่วันเพื่อดูรายชื่อ',hT:'แตะวันเพื่อดูรายชื่อ กดค้างที่วันเพื่อระบุสถานะ',
 lkd:'เปิด: บุคลากรที่แก้ไขวันที่ผ่านมาแล้วต้องได้รับอนุมัติจากหัวหน้ากอง หัวหน้ากอง ผู้จัดการ และ Super Admin แก้ไขได้โดยตรง ปิด: ทุกคนแก้ไขได้',pdn:'ท่านไม่สามารถแก้ไขวันนี้ได้',
@@ -821,7 +821,7 @@ cOn:'ออนไลน์',cOff:'ออฟไลน์',cWait:'กำลัง�
 kA:'อนุมัติคำขอ',kR:'ไม่อนุมัติคำขอ',kRj:'ไม่อนุมัติ',kT:'ประเภทกิจกรรม',
 hiN:'แสดง 12 เดือนล่าสุด ไม่เกิน 1000 รายการ ได้แก่ การแก้ไขวันที่ผ่านมาแล้ว คำขอที่อนุมัติและไม่อนุมัติ การแก้ไขแทนผู้อื่น วันหยุด ประเภทกิจกรรม และการตั้งค่า เวลาเป็นเวลากรุงเทพฯ'});
 
-Object.assign(T.en,{ver:'CT / OPS · v2.9',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
+Object.assign(T.en,{ver:'CT / OPS · v2.10',upd_bar:'New version ready. Tap here to update',upd_aria:'New version available. Update now',
 n_tabs:'Sections',n_tCal:'Calendar',n_tMy:'My schedule',n_tMet:'Metrics',
 n_bO:'ON-SITE SCHEDULE',n_bOs:'Who is in the office',n_bW:'WFH SCHEDULE',n_bWs:'Who works from home',n_bI:'INSPECTION SCHEDULE',n_bIs:'Who is out on inspection',n_bX:'LEAVE AND OTHER ABSENCE',n_bXs:'Who is on leave or away',n_bA:'ALL ACTIVITY',n_bAs:'On site, WFH, inspection and leave together',
 n_mO:'On site',n_mW:'WFH',n_mI:'Inspection',n_mX:'Leave',n_mA:'All',n_mdL:'Show on the calendar',
@@ -835,7 +835,7 @@ n_myT:'My schedule',n_my14:'My next 14 days',n_myM:'My month',n_myTot:'{n} worki
 n_icT:'Add to my phone or Outlook calendar',n_icP1:'Next 4 weeks',n_icP2:'Next 3 months',n_icI:'Include',n_icB:'Download calendar file (.ics)',n_icN:'A copy of your days as of now. Download again after you change them.',n_icNo:'No days to add',n_icOk:'Calendar file ready: {n} days',
 n_rq:'My requests',n_rqNo:'No change requests.',n_hi:'History of my changes',n_hiNo:'No changes in the last 12 months.',n_hiNA:'History is not available yet.',n_hiMe:'me',n_hiLoad:'Loading',n_ld:'Loading the months needed',
 n_jump:'Show on the calendar',n_cO:'on site',n_cW:'working from home',n_cI:'on inspection',n_cX:'on leave or away'});
-Object.assign(T.th,{ver:'CT / OPS · v2.9',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
+Object.assign(T.th,{ver:'CT / OPS · v2.10',upd_bar:'มีเวอร์ชันใหม่ แตะที่นี่เพื่ออัปเดต',upd_aria:'มีเวอร์ชันใหม่ อัปเดตตอนนี้',
 n_tabs:'ส่วนต่าง ๆ',n_tCal:'ปฏิทิน',n_tMy:'ตารางของฉัน',n_tMet:'สถิติ',
 n_bO:'ตารางเข้าสำนักงาน',n_bOs:'ใครเข้าสำนักงาน',n_bW:'ตารางทำงานที่บ้าน (WFH)',n_bWs:'ใครทำงานที่บ้าน',n_bI:'ตารางออกตรวจ',n_bIs:'ใครออกตรวจ',n_bX:'ตารางการลาและอื่น ๆ',n_bXs:'ใครลาหรือไม่อยู่',n_bA:'ทุกกิจกรรม',n_bAs:'เข้าสำนักงาน WFH ออกตรวจ และลา รวมกัน',
 n_mO:'เข้าสำนักงาน',n_mW:'WFH',n_mI:'ออกตรวจ',n_mX:'ลา',n_mA:'ทั้งหมด',n_mdL:'แสดงในปฏิทิน',
@@ -1112,7 +1112,7 @@ function goDay(s){S.cd=s;S.m=s.slice(0,7);if(S.v==='mon'||S.v==='ros')S.v='day';
 
 function text(){R.lang=LG;if(window.connDraw)connDraw();updText();document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lg').textContent=LG==='en'?'ไทย':'EN';$('am').innerHTML=`<p>${t('aT')}<br><b>${esc(ME.n)} · ${esc(ME.d.k)}</b><br><small>${t({super:'ra',mgr:'rmg',head:'rh',staff:'rs'}[S.role]||'rs')}</small></p>${S.role==='super'?`<button class="sw" id="lks" role="switch" aria-checked="${S.lock}"><span><b>${t('lk')}</b><small>${t('lkd')}</small></span><i></i></button><button class="b gry mi" data-am="hol">${t('mHol')}</button><button class="b gry mi" data-am="his">${t('mHis')}</button><button class="b gry mi" data-am="exp">${t('mExp')}</button><button class="b gry mi" data-am="typ">${t('mTyp')}</button>`:''}<button class="b gry mi" data-am="req">${t('mReq')}${apList().length?`<span class="bdg num">${apList().length}</span>`:''}</button><button class="b gry" id="so" style="width:100%">${t('so')}</button>`;$('abq').textContent=apList().length||'';
 const f=$('pf').value,s=$('ps').value||'1';$('pf').innerHTML=`<option value="">${t('all')}</option>`+D.filter(d=>MVW()!=='team'||d.p.some(myTeam)).map(d=>`<option value="${d.i}">${d.k}</option>`).join('');$('pf').value=f;$('ps').innerHTML=[1,2,3].map(i=>`<option value="${i}">${t('s'+i)}</option>`).join('');$('ps').value=s;
-$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v2.9 · ${now()}</p>`}
+$('src').innerHTML=`<p><b>${t('f0')}.</b> ${t('f1')}</p><p><b>${t('f2')}.</b> ${t('f3')}</p><p><b>${t('f4')}.</b> ${t('f5')}</p><p class="num">OPS Onsite Calendar · v2.10 · ${now()}</p>`}
 function all(){if(!ME){if(LK)lockUI(LK);return}text();hero();cal();met()}
 $('wk').onclick=e=>{const b=e.target.closest('[data-w]');if(b){S.d=b.dataset.w;hero()}};$('fl').onclick=e=>{const b=e.target.closest('[data-f]');if(b)drawer(S.d,+b.dataset.f)};
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('td').onclick=()=>{S.cd=S.d=TODAY;while(!wk(S.d))S.d=ad(S.d,1);S.cd=S.d;go(TODAY.slice(0,7))};$('we').onclick=()=>{S.we=!S.we;cal()};$('pr').onclick=printer;
@@ -1281,7 +1281,7 @@ setInterval(()=>{if(SES&&!document.hidden&&!INF)refreshReq()},12e4);
 connDraw();
 
 /* ====================== v1.2: tabs, schedule filter, staff picker, My schedule, update bar ====================== */
-const APP_VERSION = '2.9';
+const APP_VERSION = '2.10';
 const X2={in:0,myP:'14',myD:null,hiOpen:false,hi:null,flash:0,nd:0,ics:{p:'4',k:new Set(['O'])}};
 const X2M=['O','W','I','X','A'],X2SH={O:['O'],W:['W'],I:['I'],X:['X'],A:['O','W','I','X']},X2C={O:'#8f1d33',W:'#2f6fb3',I:'#3f7a55',X:'#6d7a8c',A:'#1e4d8c'};
 /* the type being shown: "All" counts people on site and lists the other activity inside each day */
@@ -1504,7 +1504,7 @@ setTimeout(function(){updCheck(true)},3000);setInterval(function(){updCheck(fals
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')updCheck(false)});window.addEventListener('online',function(){updCheck(false)});
 
 /* ====================== LIVE v1.1: OPS Terminal sign-in, database, saving ====================== */
-const SB='https://xnauczzrkjupjfpolvzr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuYXVjenpya2p1cGpmcG9sdnpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwOTk3OTIsImV4cCI6MjA5NjY3NTc5Mn0.qxyTGXF7DlqhxyR6xyi2inYPEVCgQBVkRM8Ca5zpd3s',SK='ackSess',HARD=3*36e5,IDLE=30*6e4,OPS='https://opsterminal.github.io/ops_ct/ops_terminal.html',XSRC=window.__XLSX||'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const SB='https://xnauczzrkjupjfpolvzr.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuYXVjenpya2p1cGpmcG9sdnpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwOTk3OTIsImV4cCI6MjA5NjY3NTc5Mn0.qxyTGXF7DlqhxyR6xyi2inYPEVCgQBVkRM8Ca5zpd3s',SK='ackSess',HARD=3*36e5,IDLE=30*6e4,OPS='ops_terminal.html',XSRC=window.__XLSX||'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const SRV={},NO=Object.freeze({t:''}),HALL=[],LOADED=new Set(),LOADING=new Map(),FAILM=new Set();
 let SES=null,HD='',BOOTED=false,LK='',lastW=0,PQ=[],PT=0,lastSeen=Date.now();
 const ORD=['Manager','Sr. Flight Ops Expert','Specialist','CT','FO','CS','OM','FA','GA','DG','GO'],SHORT={'Manager':'Mgr','Sr. Flight Ops Expert':'Exp','Specialist':'Spc'};
